@@ -1,0 +1,39 @@
+{
+  "title": "What's Really Under the Road Outside Your House",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "lead": 0.3,
+  "outro": 0.4,
+  "gap": 0.18,
+  "music": "bounce",
+  "sources": [
+    "Penn State IEE / The Conversation, 'What are roads made of?' (pavement is built in layers: the existing ground, the subgrade; a layer of unbound soil and stone on top; then the asphalt layers; highway layers combined can be 51 cm or more)",
+    "Wikipedia, 'Subbase (pavement)' (subbase is often the main load-bearing layer; its role is to spread the load evenly over the subgrade)",
+    "Asphalt laying manual (first roller must roll immediately behind the paver while the mat is hot)",
+    "Asphalt Paving Principles (water weakens soils and asphalt pavements; drainage is essential)",
+    "Austroads AGPT04K 1.1.1 (sprayed seal = hot bitumen sprayed then a layer of crushed aggregate; sprayed seals are around 70% of the length of all surfaced roads in Australia; urban areas are mostly asphalt and concrete)"
+  ],
+  "lines": [
+    { "text": "The road outside your house" },
+    { "text": "isn't just a strip of black stuff." },
+    { "text": "It's a stack of layers, and you only ever see the top one." },
+    { "text": "See, first, a crew digs down to the dirt," },
+    { "text": "and squashes it flat so nothing sinks later." },
+    { "text": "Then trucks dump a thick bed of crushed rock," },
+    { "text": "which spreads out the weight of every car" },
+    { "text": "so the ground underneath doesn't crack." },
+    { "text": "Next comes a finer layer of rock," },
+    { "text": "rolled until it's packed rock-hard." },
+    { "text": "Only then does the asphalt show up," },
+    { "text": "poured out hot by a paving machine," },
+    { "text": "with a giant roller squashing it flat while it's still steaming." },
+    { "text": "And it's built curved on purpose, higher in the middle," },
+    { "text": "so rain runs off into the gutters," },
+    { "text": "because water is a road's biggest enemy." },
+    { "text": "Here's the funny part, though." },
+    { "text": "Most sealed roads in Australia aren't asphalt at all." },
+    { "text": "They're just hot bitumen sprayed down, with little stones thrown on top." },
+    { "text": "So next time you hit a pothole," },
+    { "text": "congrats, you're looking at the layers.", "gap": 0.2 }
+  ]
+}
