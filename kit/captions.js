@@ -27,7 +27,8 @@ export function buildCaptions(script) {
       const nm = (w) => String(w).toLowerCase().replace(/[^a-z0-9']+/g, '');
       let from = 0;
       ln.caps.split('|').map((c) => c.trim()).filter(Boolean).forEach((c, j) => {
-        const first = nm(c.split(/\s+/)[0]);
+        const anchor = (c.match(/@(\S+)/) || [])[1]; c = c.replace(/\s*@\S+/, '');     // "1950,@nineteen": show 1950, time it to the spoken "nineteen"
+        const first = nm(anchor || c.split(/\s+/)[0]);
         let idx = j === 0 ? 0 : ws.findIndex((w, k) => k > from && nm(w.w) === first);
         if (idx < 0) idx = Math.min(ws.length - 1, from + 1);
         from = idx; caps.push({ line: i, s: ws[idx].s - 0.03, text: c.replace(/\*/g, '') });

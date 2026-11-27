@@ -8,7 +8,7 @@ Approved, polished pieces from the first video ("What's really under the road", 
 | `road.js` | `src/core/road.js` | `rbox` rounded boxes; machines `digger()` (2-link IK arm, `.reach(u, v, curl, swing)`, `.load()`), `dumpTruck()` (rear-hinged bed, `.tip(k)`), `roller({ big })`, `paver()`, `sprayTruck()` with driver `station`s (`.seat` = seat top; sitting toon feet at seat - 0.39 m, roof clears the head); `layerBlock`, `roadSection`, `pothole`, `holedAsphalt`; effects `puffs`, `rain`; sets `suburb`, `lab`, `bush` |
 | `main.js` | `src/main.js` | fade-in only, hard cut at the end (no end card). **Shot transitions:** every shot change is a 0.22 s dissolve by default; a shot can set `trans: 'cut'` (impacts, smash cuts) \| `'push'` (zoom through into the next shot, 0.35 s) \| `'whip'` (fast blurred slide), and `transDur` |
 | `engine.js` | `src/core/engine.js` | **premium look:** ink outlines on every 3D object (from the depth buffer; `look.ink` 0 to turn off, `inkWidth`, `inkCol`), grade with coloured shadows (`look.tint`, `tintCol`, default navy `#2A2350`), S-curve contrast (`contrast`), film grain + vignette |
-| `captions.js` | `src/core/captions.js` | captions at y 780 (about 40% of the frame height), like the reference Shorts |
+| `captions.js` | `src/core/captions.js` | captions at y 780 (about 40% of the frame height), like the reference Shorts. A `caps` chunk can carry `@word` to time a display text to a different spoken word: `"1950,@nineteen"` shows **1950,** while the voice says "nineteen fifty" |
 | `fx.js` | `src/core/fx.js` | mood + in-world text: `practical('lantern'\|'candle'\|'bulb'\|'lamp'\|'screen')` lights you can see (real PointLight, `.flicker(t)`), `windowGlow`, `shaft` light beams, `dust` motes, `flipBoard(title)` flip-number sign `.set(n)`, `calendar()` tear-off `.set(month, weekday, day, tear)`, `phone()` screen `.set({ title, big, lines })`, `night(scene, sun)` turns a day set into night |
 | `site.js` | `src/core/site.js` | construction site: self-climbing tower `crane()` (`.set({ n, climb, slew, trolley, hookY, tilt })`, `.jibOn()`), rising `building()`, rooftop `derrick()`, builders' `hoist()`, `twoStorey()` house, `site(E)` set. From "How does a crane build itself taller?" (26 Nov 2026) |
 | `tunnel.js` | `src/core/tunnel.js` | tunnelling: `tbm()` boring machine (`.set({ spin, xray, mud, erect, jack, belt })`), lining `ringGroup()`, river cutaway `diorama(E)` (`setDig(P, deep)`, `setRings`), `riverbank(E)` set, `boat()`, `shrine(Toon)`, 2D `confetti()`. Needs `road.js` (rbox). From "How do they dig a tunnel under a river?" (27 Nov 2026) |
@@ -33,3 +33,13 @@ These changes come from a frame-by-frame study of three reference Shorts in the 
 8. **Measure it.** After the final render, run `python3 kit/tools/look_stats.py renders/<name>.mp4`. Targets: near-still frames < 5%, deep darks >= 6%, highlights >= 6%. If a number misses, say so in the report.
 
 `example/premium-test-shots.js` is a small test scene using all of it: a night room with a lantern, candle, flip board, calendar, phone and dust, a push transition, and a night street.
+
+## Voice rule: years and numbers (27 Nov 2026)
+
+The voice reads digits literally: "1950" comes out as "nineteen hundred fifty". Always write years and tricky numbers in a line's `text` the way a person says them, and keep the digits on screen with a `caps` anchor:
+
+```json
+{ "text": "so in nineteen fifty, they lost the name.", "caps": "so in | 1950,@nineteen | they lost | the name." }
+```
+
+`Wd()` lookups then use the spoken word (`Wd('nineteen', 12)`, not `Wd('1950', 12)`). Listen to every year and number in the voice track before building shots.
