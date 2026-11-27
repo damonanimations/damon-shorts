@@ -4,9 +4,12 @@ Approved, polished pieces from the first video ("What's really under the road", 
 
 | file | copy to | what it adds |
 |---|---|---|
-| `toon.js` | `src/core/toon.js` | `hat: 'hardhat'` (symmetric, fully inside the sprite), `pattern: 'hivis'` vest, props `PROPS.shovel / rake / clipboard / thumb / phone` (phone = old telephone receiver; hold with `armR: [110, 60]` so it shows beside the head) |
+| `toon.js` | `src/core/toon.js` | **lit by the scene** (Lambert material + emissive floor `Toon.GLOW` 0.5, so characters take each scene's light colour; `Toon.LIT = false` restores the flat look), glossy vinyl highlight on the body, `hat: 'hardhat'` (symmetric, fully inside the sprite), `pattern: 'hivis'` vest, props `PROPS.shovel / rake / clipboard / thumb / phone` (phone = old telephone receiver; hold with `armR: [110, 60]` so it shows beside the head) |
 | `road.js` | `src/core/road.js` | `rbox` rounded boxes; machines `digger()` (2-link IK arm, `.reach(u, v, curl, swing)`, `.load()`), `dumpTruck()` (rear-hinged bed, `.tip(k)`), `roller({ big })`, `paver()`, `sprayTruck()` with driver `station`s (`.seat` = seat top; sitting toon feet at seat - 0.39 m, roof clears the head); `layerBlock`, `roadSection`, `pothole`, `holedAsphalt`; effects `puffs`, `rain`; sets `suburb`, `lab`, `bush` |
-| `main.js` | `src/main.js` | fade-in only, hard cut at the end (no end card) |
+| `main.js` | `src/main.js` | fade-in only, hard cut at the end (no end card). **Shot transitions:** every shot change is a 0.22 s dissolve by default; a shot can set `trans: 'cut'` (impacts, smash cuts) \| `'push'` (zoom through into the next shot, 0.35 s) \| `'whip'` (fast blurred slide), and `transDur` |
+| `engine.js` | `src/core/engine.js` | **premium look:** ink outlines on every 3D object (from the depth buffer; `look.ink` 0 to turn off, `inkWidth`, `inkCol`), grade with coloured shadows (`look.tint`, `tintCol`, default navy `#2A2350`), S-curve contrast (`contrast`), film grain + vignette |
+| `captions.js` | `src/core/captions.js` | captions at y 780 (about 40% of the frame height), like the reference Shorts |
+| `fx.js` | `src/core/fx.js` | mood + in-world text: `practical('lantern'\|'candle'\|'bulb'\|'lamp'\|'screen')` lights you can see (real PointLight, `.flicker(t)`), `windowGlow`, `shaft` light beams, `dust` motes, `flipBoard(title)` flip-number sign `.set(n)`, `calendar()` tear-off `.set(month, weekday, day, tear)`, `phone()` screen `.set({ title, big, lines })`, `night(scene, sun)` turns a day set into night |
 | `site.js` | `src/core/site.js` | construction site: self-climbing tower `crane()` (`.set({ n, climb, slew, trolley, hookY, tilt })`, `.jibOn()`), rising `building()`, rooftop `derrick()`, builders' `hoist()`, `twoStorey()` house, `site(E)` set. From "How does a crane build itself taller?" (26 Nov 2026) |
 | `tunnel.js` | `src/core/tunnel.js` | tunnelling: `tbm()` boring machine (`.set({ spin, xray, mud, erect, jack, belt })`), lining `ringGroup()`, river cutaway `diorama(E)` (`setDig(P, deep)`, `setRings`), `riverbank(E)` set, `boat()`, `shrine(Toon)`, 2D `confetti()`. Needs `road.js` (rbox). From "How do they dig a tunnel under a river?" (27 Nov 2026) |
 
@@ -14,3 +17,19 @@ Approved, polished pieces from the first video ("What's really under the road", 
 `example/road-shots.js` + `example/road-script.json` are the full approved road video; `example/move-shots.js` is the house-moving video (convoy, cutaway office, sepia flashback helpers), for reference on how shots use the kit (`seatOn`, trench digging, framing).
 
 Rules: if a run improves a kit file or adds a reusable piece, commit the improved file back here (normal commits only).
+
+## Premium pass (27 Nov 2026)
+
+These changes come from a frame-by-frame study of three reference Shorts in the same 3D-with-2D-characters style. The full study is the "What Makes These Shorts Look Premium" doc.
+`engine.js`, `toon.js`, `captions.js` and `main.js` give the look automatically. The rules below are for the shots you write.
+
+1. **One mood light per scene.** At least 40% of shots should NOT be plain midday sun. Use dusk or night (`fx.night`) or interiors with a practical light IN FRAME (lamp, lantern, candle, screen, glowing window). Use a warm key on the subject against a cool fill. Add `dust` in lit interiors.
+2. **A colour chord per set.** Use one dominant hue plus one complementary accent, with the warm colour on the focal point. No neutral greys: tint shadows (`look.tint`) and use navy/plum darks. Keep some clean near-white surfaces (walls, paper, screens) so colours pop.
+3. **Camera always moving, and bold.** Aim for under 5% nearly-still frames. Use close hero shots on a wide lens (fov 55-70, face filling 30-50% of the frame) and blurred foreground framing objects (a door edge, a hand, a lamp). Use top-downs, worm's-eye views and a Dutch tilt on panic beats. Push in on explanations, arc fast on gags. Give impacts a 2-3 frame shake.
+4. **Designed transitions.** Dissolve by default (automatic). Use `push` when going "into" something (a screen, a hole, a window) and `cut` only for smash cuts on an impact word. Aim for one match cut per video, where a shape in one shot becomes a shape in the next.
+5. **Characters touch the world.** They sit, lean, hold and use props, press buttons and react on the stressed word: shock, smug, sly, laugh, sweat. Make the move in 2-3 frames, then hold ~0.3 s. The world can act on them too.
+6. **Numbers live on props.** Use `flipBoard`, `calendar`, `phone`, signs and stamps instead of floating text tags.
+7. **A running gag and a bookend.** Grow one small background gag across the video, and make the last shot echo the first shot's composition with the change visible.
+8. **Measure it.** After the final render, run `python3 kit/tools/look_stats.py renders/<name>.mp4`. Targets: near-still frames < 5%, deep darks >= 6%, highlights >= 6%. If a number misses, say so in the report.
+
+`example/premium-test-shots.js` is a small test scene using all of it: a night room with a lantern, candle, flip board, calendar, phone and dust, a push transition, and a night street.

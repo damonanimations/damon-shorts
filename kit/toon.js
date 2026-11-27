@@ -74,7 +74,7 @@ export function drawToon(g, look = {}, st = {}) {
   drawPattern(g, L, bx, top, bot, bw);
   g.fillStyle = L.shade || shadeOf(L.body, 0.8); g.globalAlpha = 0.85;
   g.beginPath(); g.ellipse(bx + bw + 40, (top + bot) / 2 + 20, 70, 260, 0, 0, Math.PI * 2); g.fill();
-  g.globalAlpha = 0.25; g.fillStyle = '#FFFFFF'; g.beginPath(); g.ellipse(bx - 50, top + 90, 16, 60, 0.2, 0, Math.PI * 2); g.fill();
+  g.globalAlpha = 0.55; g.strokeStyle = '#FFFFFF'; g.lineWidth = 11; g.beginPath(); g.ellipse(bx - 8, (top + bot) / 2 + 10, bw - 30, (bot - top) / 2 - 30, 0, Math.PI * 1.08, Math.PI * 1.42); g.stroke();   // vinyl-toy highlight
   g.globalAlpha = 1; g.restore();
   g.strokeStyle = INK; g.lineWidth = LW; g.stroke(body);
   drawNeckwear(g, L, bx, top);
@@ -339,14 +339,17 @@ function blobTex() {
 
 export class Toon {
   /** height = metres from feet to the top of the head (≈1.75); res = canvas scale (2 = 1024x2048) */
-  constructor(look = {}, { height = 1.75, res = 2, castShadow = true } = {}) {
+  constructor(look = {}, { height = 1.75, res = 2, castShadow = true, lit } = {}) {
     this.look = look; this.res = res;
     this.canvas = document.createElement('canvas'); this.canvas.width = 512 * res; this.canvas.height = 1024 * res;
     this.g = this.canvas.getContext('2d');
     this.tex = new THREE.CanvasTexture(this.canvas); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 4;
     const H = height / 0.96, Wd = H / 2;                       // the head top sits ~4% below the canvas top
     const geo = new THREE.PlaneGeometry(Wd, H); geo.translate(0, H / 2 - H * (24 / 1024), 0);
-    this.mat = new THREE.MeshBasicMaterial({ map: this.tex, transparent: true, alphaTest: 0.04, side: THREE.DoubleSide, toneMapped: false });
+    // lit by the scene (premium pass): takes the scene's light colour and shadows; the emissive floor keeps it readable.
+    // Toon.LIT = false (or { lit: false }) restores the old flat, unlit look.
+    this.mat = (lit ?? Toon.LIT) ? new THREE.MeshLambertMaterial({ map: this.tex, emissive: '#FFFFFF', emissiveMap: this.tex, emissiveIntensity: Toon.GLOW, transparent: true, alphaTest: 0.04, side: THREE.DoubleSide })
+      : new THREE.MeshBasicMaterial({ map: this.tex, transparent: true, alphaTest: 0.04, side: THREE.DoubleSide, toneMapped: false });
     this.mesh = new THREE.Mesh(geo, this.mat);
     this.mesh.castShadow = castShadow;
     this.mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: this.tex, alphaTest: 0.5 });
@@ -366,6 +369,8 @@ export class Toon {
   }
   /** turn the cut-out to face the camera (around the vertical axis only) */
   face(cam) { const p = new THREE.Vector3(); this.group.getWorldPosition(p); this.pivot.rotation.y = Math.atan2(cam.position.x - p.x, cam.position.z - p.z) - this.group.rotation.y; return this; }
+  static LIT = true;
+  static GLOW = 0.5;
   tint(col) { this.mat.color.set(col); return this; }
   /** change the look (e.g. more stamps) and force a redraw */
   restyle(patch) { Object.assign(this.look, patch); this.key = ''; return this; }

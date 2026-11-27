@@ -11,14 +11,32 @@ const cv = document.getElementById('cv'), GL = document.getElementById('gl');
 setCtx(cv.getContext('2d'));
 const OP = (window.OP = { ready: false });
 
+// Shot transitions (premium pass, from the reference study): every shot change is a short DISSOLVE by default.
+// A shot may set  trans: 'cut' (impacts, smash cuts) | 'dissolve' | 'push' (the old shot zooms toward the lens and fades,
+// for "into the screen / into the hole" moves) | 'whip' (fast sideways smear), and transDur (s).
+const TRANS = { dissolve: 0.22, push: 0.35, whip: 0.2 };
+const buf = document.createElement('canvas'); buf.width = W; buf.height = H; const bctx = buf.getContext('2d');
+function drawShot(S, i, t) {
+  const sh = S[i], end = i < S.length - 1 ? S[i + 1].at : T.dur, d = end - sh.at, lt = t - sh.at;
+  const blit = () => ctx.drawImage(GL, 0, 0, W, H);
+  ctx.save(); sh.draw(lt, d, t, blit); ctx.restore();
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
+}
 function draw(t) {
   t = clamp(t, 0, T.dur - 1e-4);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
   const S = OP._shots; let i = S.length - 1; while (i > 0 && S[i].at > t) i--;
-  const sh = S[i], end = i < S.length - 1 ? S[i + 1].at : T.dur, d = end - sh.at, lt = t - sh.at;
-  const blit = () => ctx.drawImage(GL, 0, 0, W, H);
-  ctx.save(); sh.draw(lt, d, t, blit); ctx.restore();
-  ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
+  const sh = S[i], kind = sh.trans || 'dissolve', td = sh.transDur ?? TRANS[kind] ?? 0, k = td > 0 ? (t - sh.at) / td : 1;
+  const mixIn = i > 0 && kind !== 'cut' && k < 1;
+  if (mixIn) { drawShot(S, i - 1, t); bctx.clearRect(0, 0, W, H); bctx.drawImage(cv, 0, 0); }   // the outgoing shot, still moving
+  drawShot(S, i, t);
+  if (mixIn) {
+    const e = k * k * (3 - 2 * k);
+    ctx.save(); ctx.globalAlpha = 1 - e;
+    if (kind === 'push') { const s = 1 + 0.35 * e; ctx.translate(W / 2, H / 2); ctx.scale(s, s); ctx.translate(-W / 2, -H / 2); }
+    if (kind === 'whip') { ctx.filter = `blur(${Math.round(18 * e)}px)`; ctx.translate(-W * 0.35 * e, 0); }
+    ctx.drawImage(buf, 0, 0); ctx.restore(); ctx.globalAlpha = 1; ctx.filter = 'none';
+  }
   const fade = clamp(t / 0.25);                                   // fade in only: the film hard-cuts at the end
   if (fade < 1) { ctx.fillStyle = '#000'; ctx.globalAlpha = 1 - fade; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
   drawCaption(t);
