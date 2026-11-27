@@ -6,3 +6,4 @@ One line per video: date | topic | style | title | YouTube link. The daily task 
 2026-11-26 | How a tower crane climbs itself taller (and gets down) | Tall Tale 3D | How does a crane build itself taller? #shorts | https://www.youtube.com/watch?v=7vOYoBTwJ6k | private
 2026-11-27 | How tunnel boring machines dig under rivers (and get women's names) | Tall Tale 3D | How do they dig a tunnel under a river? #shorts | https://www.youtube.com/watch?v=oQf-7rq8sE4 | private
 2026-11-27 | How a whole house is moved (beams, jacks, cribbing, dollies; 1930 building moved with staff inside) | Tall Tale 3D | How do you move a whole house without breaking it? #shorts | https://www.youtube.com/watch?v=h_fgGUIAeac | private
+2026-11-28 | Where escalator steps go (two-track step loop; 'escalator' trademark lost in 1950) | Tall Tale 3D (premium pass, 2K) | Where do escalator steps go when they vanish? #shorts | https://www.youtube.com/watch?v=bfSvPwDG6d8 | public
