@@ -6,6 +6,7 @@ import { T, loadTiming } from './core/timing.js';
 import { buildCaptions, drawCaption, captionList } from './core/captions.js';
 import { makeEngine, RES, AA } from './core/engine.js';
 import { buildShots } from './shots.js';
+import { QA } from './core/qa.js';
 
 const cv = document.getElementById('cv'), GL = document.getElementById('gl');
 setCtx(cv.getContext('2d'));
@@ -37,7 +38,7 @@ function draw(t) {
     if (kind === 'whip') { ctx.filter = `blur(${Math.round(18 * e)}px)`; ctx.translate(-W * 0.35 * e, 0); }
     ctx.drawImage(buf, 0, 0); ctx.restore(); ctx.globalAlpha = 1; ctx.filter = 'none';
   }
-  const fade = clamp(t / 0.25);                                   // fade in only: the film hard-cuts at the end
+  const fade = clamp(t / 0.1);   // 3-frame fade-in, then hard cut at the end                                   // fade in only: the film hard-cuts at the end
   if (fade < 1) { ctx.fillStyle = '#000'; ctx.globalAlpha = 1 - fade; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
   drawCaption(t);
 }
@@ -59,6 +60,8 @@ function draw(t) {
     OP.shots = () => shots.map((s, i) => ({ id: s.id, at: +s.at.toFixed(3), end: +(i < shots.length - 1 ? shots[i + 1].at : T.dur).toFixed(3), note: s.note || '' }));
     OP.captions = () => captionList().map((c) => ({ s: +c.s.toFixed(3), e: +c.e.toFixed(3), text: c.words.map((w) => (w.hi ? '*' : '') + w.txt).join(' ') }));
     OP.cues = () => cues.slice().sort((a, b) => a.t - b.t);
+    // QA gate: window.QA(t) draws frame t with every shot's qa() checks armed and returns the failures
+    OP.qa = window.QA = (t) => { QA.armed = true; QA.fails = []; QA.t = t; try { draw(t); } finally { QA.armed = false; } return QA.fails; };
     OP.ready = true;
     const q = new URLSearchParams(location.search);
     if (!q.has('capture')) {

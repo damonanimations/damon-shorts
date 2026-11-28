@@ -1,0 +1,73 @@
+{
+  "title": "How do traffic lights know you're waiting?",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "lead": 0.3,
+  "outro": 0.4,
+  "gap": 0.18,
+  "music": "bounce",
+  "sources": [
+    "US Federal Highway Administration, Traffic Detector Handbook (3rd ed., FHWA-HRT-06-108), ch. 2: an inductive loop is wire laid in a saw cut in the pavement and sealed; an electronics unit drives it at a set frequency; the metal of a vehicle over the loop lowers its inductance and the detector unit in the roadside cabinet reports the vehicle to the signal controller",
+    "HowStuffWorks, 'How do the sensors that trigger traffic lights work?': the loop of wire is cut into the road; a car's metal changes the loop's inductance; the detector senses it and the controller changes the light; other methods include cameras",
+    "Wikipedia, 'Induction loop' / 'Loop detector': vehicle detection by inductive loops; alternatives include video and radar detection",
+    "Transport for NSW, 'Bicycle detection at traffic lights' and NZ Transport Agency cycle-detection guidance: loops detect metal, bicycles have little metal and may not be detected; riders are advised to stop with their wheels over the loop's cut lines",
+    "City of San Diego, 'Bicycle detection at signals': position the bicycle over the saw-cut line of the loop to be detected"
+  ],
+  "lines": [
+    {
+      "text": "How does a traffic light know you're waiting at it?",
+      "caps": "How | does a | traffic | light | know | you're | waiting | at it?"
+    },
+    {
+      "text": "See, look down at the road,"
+    },
+    {
+      "text": "at that thin rectangle cut into it."
+    },
+    {
+      "text": "Hidden inside is a loop of wire."
+    },
+    {
+      "text": "Electricity runs round and round it,"
+    },
+    {
+      "text": "making an invisible magnetic field."
+    },
+    {
+      "text": "Then a car rolls on top,"
+    },
+    {
+      "text": "and all that metal disturbs the field,"
+    },
+    {
+      "text": "so the signal in the wire changes."
+    },
+    {
+      "text": "A box on the corner feels the change,"
+    },
+    {
+      "text": "and tells the lights a car is waiting."
+    },
+    {
+      "text": "Some crossings use cameras or radar instead,"
+    },
+    {
+      "text": "but the loop is the classic."
+    },
+    {
+      "text": "Here's the funny part."
+    },
+    {
+      "text": "A bicycle has so little metal,"
+    },
+    {
+      "text": "the loop often can't feel it at all."
+    },
+    {
+      "text": "So clever riders stop right on top of the cut line."
+    },
+    {
+      "text": "So the light can't see you at all. It feels your metal."
+    }
+  ]
+}
