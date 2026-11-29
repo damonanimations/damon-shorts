@@ -35,6 +35,7 @@ const INK = {
     void main(){ vec4 col = texture2D(tDiffuse, vUv); vec2 px = uWidth / uRes; float c = lin(vUv);
       float e = max(edge(px, c), edge(px * 0.5, c));
       e *= 1.0 - 0.55 * smoothstep(35.0, 220.0, c);
+      e *= 1.0 - smoothstep(260.0, 420.0, c);   // no ink at the far clip (big sea / seabed planes would draw a stray horizon line)
       col.rgb = mix(col.rgb, uInk, e * uStr); gl_FragColor = col; if (uDbg > 0.5) gl_FragColor = vec4(vec3(c / 60.0), 1.0); if (uDbg > 1.5) gl_FragColor = vec4(texture2D(tDiffuse, vUv).rgb, 1.0); }`,
 };
 class InkPass extends ShaderPass {

@@ -1,0 +1,35 @@
+{
+  "title": "How does a submarine sink and float back up? #shorts",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "lead": 0.3,
+  "outro": 0.4,
+  "gap": 0.18,
+  "music": "bounce",
+  "sources": [
+    "HowStuffWorks, 'How Submarines Work' (Craig Freudenrich & Robert Lamb): ballast tanks and trim tanks between the inner and outer hulls; to dive, vents open and air escapes while water floods the ballast tanks; to surface, compressed air from air flasks is blown into the tanks and forces the water out; hydroplanes (diving planes) angle the sub; oxygen is made by electrolysis of water, with oxygen candles as backup",
+    "Wikipedia, 'Submarine' and 'Ballast tank': main ballast tanks open to the sea at the bottom (flood holes) and closed by vent valves at the top; opening the vents lets air out and water in; blowing high-pressure air into the tanks expels the water and the boat surfaces",
+    "Wikipedia, 'Vent (submarine)': vent valves at the top of the main ballast tanks are opened to dive; air escapes, often in a visible spray, as seawater enters from below",
+    "Cosmos Magazine, 'Oxygen generators and carbon dioxide scrubbers explained': nuclear submarines make breathable oxygen by electrolysis, splitting water (H2O) into oxygen and hydrogen with electricity; the water comes from the sea and is purified first",
+    "Britannica, 'Submarine': nuclear submarines can stay submerged for months, limited mainly by food supplies, because they make their own air and fresh water"
+  ],
+  "lines": [
+    { "text": "How does a giant steel submarine sink on purpose, then float back up?" },
+    { "text": "See, between its two hulls are huge ballast tanks." },
+    { "text": "On the surface, they're full of air," },
+    { "text": "so the sub floats like a pool toy." },
+    { "text": "To dive, vents on top pop open." },
+    { "text": "Air rushes out, and seawater floods in from below." },
+    { "text": "Now it's heavy enough to sink," },
+    { "text": "and little wings called diving planes tilt it down." },
+    { "text": "To come back up, it blasts compressed air into the tanks," },
+    { "text": "which shoves the water out the bottom," },
+    { "text": "and up it pops." },
+    { "text": "Here's the funny part." },
+    { "text": "Down there for months, the crew still needs fresh air," },
+    { "text": "so the sub makes its own oxygen," },
+    { "text": "by zapping water from the sea with electricity." },
+    { "text": "So a submarine sinks by breathing out," },
+    { "text": "and floats by breathing in." }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "How does a zipper actually zip? #shorts",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "lead": 0.3,
+  "outro": 0.4,
+  "gap": 0.18,
+  "music": "bounce",
+  "sources": [
+    "HowStuffWorks, 'How Zippers Work': two rows of teeth on fabric tapes; each tooth has a hook (bump) on top and a hollow underneath; the slider is a Y-shaped channel that brings the two rows together at an angle so each hook slides into the hollow of the next tooth; a wedge in the slider separates them when it is pulled down",
+    "Wikipedia, 'Zipper': the teeth on the two sides are offset (staggered) so each tooth fits between two teeth on the opposite side; the slider's Y-shaped channel meshes or separates the rows",
+    "Smithsonian Magazine, 'One Japanese Company Makes Half the World's Zippers' (2015): YKK makes about half of the world's zippers",
+    "Marketplace, 'Why does my zipper say YKK?' (2014): the letters stand for the company that makes the zipper, the world's largest zipper maker",
+    "Veritasium, 'Making a giant zipper to explain how it works': the interlocking hook-and-hollow of each element, nested at an angle by the slider"
+  ],
+  "lines": [
+    { "text": "How does a zipper actually zip shut, and then come apart again?" },
+    { "text": "See, look closely at the teeth." },
+    { "text": "Each one has a little bump on top," },
+    { "text": "and a matching hollow underneath." },
+    { "text": "The two rows are staggered," },
+    { "text": "so every tooth sits between two teeth on the other side." },
+    { "text": "The slider is the trick." },
+    { "text": "Inside, it's shaped like a Y." },
+    { "text": "Pull it up, and the Y squeezes both rows together at an angle," },
+    { "text": "so each bump snaps into the next hollow, like spoons stacking." },
+    { "text": "Pull it down, and a little wedge in the middle pries them apart again." },
+    { "text": "Here's the funny part." },
+    { "text": "Check the slider on almost any zip." },
+    { "text": "See those three letters? Y, K, K.", "caps": "See those | three | letters? | Y, | K, | K." },
+    { "text": "That one company makes about half the zippers in the world." },
+    { "text": "So every zip is a tiny Y, stacking spoons, all day long." }
+  ]
+}
