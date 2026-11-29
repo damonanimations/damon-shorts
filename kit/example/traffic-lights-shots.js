@@ -39,23 +39,27 @@ export function buildShots(E) {
   const bk = J.bike('#F2C230'); sc.add(bk); bk.name = 'bike';
   const kid = markToon(new Toon({ ...LOOK.kid, extra: [...LOOK.kid.extra] }, { height: 1.4 }), { ground: 0.15 }); kid.qaName = 'Damon'; sc.add(kid.group);
   const rider = markToon(new Toon({ ...LOOK.rider, extra: [] }, { height: 1.75 }), { ground: 0 }); rider.qaName = 'cyclist'; sc.add(rider.group);
+  const carMats = []; car.traverse((o) => { if (o.isMesh) { o.material = Array.isArray(o.material) ? o.material.map((m) => m.clone()) : o.material.clone(); (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => carMats.push(m)); } });
+  X.loop.decal.renderOrder = 2;   // fix: draw the saw-cut decal after the (transparent-capable) road from every side
+  const ghostCar = (k) => carMats.forEach((m) => { const tr = k < 0.999; if (m.transparent !== tr) m.needsUpdate = true; m.transparent = tr; m.opacity = k; m.depthWrite = !tr; });   // x-ray see-through car
   const fill = new THREE.PointLight('#FFC88A', 0, 6, 1.5); sc.add(fill);                       // warm key on Damon (a shop-window spill)
   const DUSK = { tint: 0.4, tintCol: '#2A2350', bloom: 0.45, bloomThreshold: 0.75 };
   const NIGHT = { tint: 0.55, tintCol: '#1D2A6B', bloom: 0.6, bloomThreshold: 0.7, exposure: 1.15 };
   const XRAY = { tint: 0.45, tintCol: '#1D2A6B', bloom: 0.7, bloomThreshold: 0.6, exposure: 1.2, aperture: 0, ink: 0.5 };
 
   // ── timelines (pure functions of film time) ──
-  const tGreen1 = Wd('waiting', 10) + 0.05, tRed2 = L(13) - 0.04, tGreen2 = Wd('all', 17) + 0.12;
+  const tGreen1 = Wd('waiting', 10) + 0.05, tRed2 = L(13) - 0.04, tGreen2 = Wd('it', 17) - 0.1;   // fix (review 6): stays red through "can't see you at all", green from the payoff shot
   const lightAt = (t) => (t < tGreen1 ? 'red' : t < tRed2 ? 'green' : t < tGreen2 ? 'red' : 'green');
   const tArrive0 = L(6) - 0.05, tArrive1 = Wd('top', 6) + 0.35, tGo = tGreen1 + 0.5, CARZ = 2.75;
   const carZ = (t) => (t < tArrive0 ? 60 : t < tArrive1 ? lerp(8.2, CARZ, eo(clamp((t - tArrive0) / (tArrive1 - tArrive0)))) : t < tGo ? CARZ : CARZ - 5.0 * (t - tGo) ** 2 - 2.0 * (t - tGo));
   const carOn = (t) => t >= tArrive0 && t < tRed2;
   const squashAt = (t, z = carZ(t)) => (carOn(t) ? clamp(1 - Math.abs(z - LP.z) / 3.2) : 0);
   // the cyclist: where he and his bike are, and how fed up he is (the running gag)
-  const RID = { x: 2.95, z: 1.15 }, BIKE = { x: 2.6, z: 2.95 };
+  const RID = { x: 2.95, z: 1.15 }, BIKE = { x: 2.3, z: 2.0 };   // fix (review 5): bike parked clear of the lead-in cut (z 3.3) so no glow crosses its tyres
   const gag = (t) => (t < L(3) ? 0 : t < L(6) ? 1 : t < L(9) ? 2 : t < tGreen1 ? 3 : t < tRed2 ? 4 : 5);
+  // fix (review 7): the mustache is first seen in S14, after the long wait
   const riderSet = (t, over = {}) => {
-    const g = gag(t), m = g >= 2; if (rider.look.extra.includes('mustache') !== m) rider.restyle({ extra: m ? ['mustache'] : [] });
+    const g = gag(t), m = g >= 5; if (rider.look.extra.includes('mustache') !== m) rider.restyle({ extra: m ? ['mustache'] : [] });
     const st = [
       { mood: 'worried', look: [-0.3, -0.8], armL: [15, 10], armR: [15, 10] },
       { mood: 'tired', armR: [20, 10], armL: [15, 10], look: [-0.4, -0.6] },
@@ -100,7 +104,7 @@ export function buildShots(E) {
   const shake = (t, t0, amp = 0.05) => { const f = Math.round((t - t0) * 30); return f >= 0 && f < 7 ? (f % 2 ? -1 : 1) * amp * (1 - f / 7) : 0; };
 
   // points for framing and detail checks
-  const DAM = V3(4.7, 0.15, 3.4);
+  const DAM = V3(4.7, 0.15, 3.4), DAM14 = V3(5.2, 0.15, 3.4);   // DAM14: S14 only, clear of the signal pole behind him
   const person = (p, h, w = 0.32) => [V3(p.x, p.y + 0.02, p.z), V3(p.x, p.y + h + 0.08, p.z), V3(p.x - w, p.y + h * 0.55, p.z), V3(p.x + w, p.y + h * 0.55, p.z)];
   const loopPts = () => J.loopPath(0.01).filter((_, i) => i % 2 === 0);
   const headPts = (h) => { h.updateWorldMatrix(true, true); return [[-0.2, 0.6], [0.2, 0.6], [-0.2, -0.6], [0.2, -0.6]].map(([x, y]) => V3(x, y, 0.16).applyMatrix4(h.matrixWorld)); };
@@ -127,7 +131,7 @@ export function buildShots(E) {
     add({ id: 'S02', at: s0, note: 'Damon points down at the road; the camera cranes up and tilts down to the road surface', draw(lt, d, t, blit) {
       gt = t; X.mode('dusk'); place(t); kid.group.visible = true; kid.at(DAM.x, DAM.y, DAM.z); riderSet(t);
       fill.position.set(DAM.x + 1.2, 1.8, DAM.z + 1.5); fill.intensity = 2.5;
-      kid.set({ mood: 'smug', look: [-0.6, 0.9], armL: [50, 0], armR: [20, 10], blink: blink(t) });
+      kid.set({ mood: 'smug', look: [-0.6, 0.9], armL: [38, -25], armR: [20, 10], blink: blink(t) });
       const k = mv(lt, d); shoot('S02', S02.from, S02.to, S02.at, S02.at2, k, { ...DUSK, fov: 58 }); blit();
     } });
     cue(s0, 'whoosh', { gain: 0.4 }); cue(wd, 'pop', { gain: 0.4 }); }
@@ -188,10 +192,11 @@ export function buildShots(E) {
 
   // ══ 8 · "and all that metal disturbs the field," ══
   car.position.set(0, 0, CARZ); const CARP = carPts();
-  const S08 = orbit([...CARP, V3(0, 0, LP.z - 1.6), V3(0, 0, LP.z + 1.6), ...person(V3(RID.x, 0, RID.z), 1.75, 0.45)], [-1.6, -1.75], [0.04, 0.03], 54, [60, 1000, 1020, 1800]);
+  const S08 = orbit([...CARP, V3(0, 0, LP.z - 1.6), V3(0, 0, LP.z + 1.6)], [-1.6, -1.75], [0.04, 0.03], 54, [60, 1000, 1020, 1800]);
   { const s0 = cut(7), wd = Wd('disturbs', 7);
     add({ id: 'S08', at: s0, note: 'x-ray, camera low at road level beside the car: under it the field is pressed into a flat glowing pancake between the wheels, flaring hot pink and wobbling on "disturbs"', draw(lt, d, t, blit) {
       gt = t; X.mode('xray'); place(t); kid.group.visible = false; X.loop.wire.cu.emissiveIntensity = 1.4; riderSet(t);
+      rider.group.visible = false; bk.visible = false;   // fix (review 4): his feet lined up with the bonnet edge from this low angle
       const wk = eo(clamp((t - Wd('metal', 7) + 0.1) / 0.9)); X.loop.field.set({ on: 1, squash: 1, t: t * (1 + 2 * wk), warmK: 0.25 + 0.75 * wk, alpha: 1.6 }); X.loop.wire.hot(wk);
       const k = mv(lt, d), sk = shake(t, wd, 0.04); shoot('S08', S08.from.clone().setY(S08.from.y + sk), S08.to.clone().setY(S08.to.y + sk), S08.at, S08.at2, k, { ...XRAY, fov: 54 }, undefined, () => [D('car', carPts(), car)]); blit();
     } });
@@ -202,9 +207,9 @@ export function buildShots(E) {
   const S09 = orbit([...CARP, V3(LP.x + LP.w / 2 + 0.1, 0, LP.z + LP.l / 2 - 0.5), V3(3.3, 0, LP.z + LP.l / 2 - 0.5), ...cabFront(), ...person(V3(RID.x, 0, RID.z), 1.75, 0.45), ...headPts(X.over)], [0.42, 0.54], [0.7, 0.66], 60, [70, 120, 1010, 1800]);
   { const s0 = cut(8), wc = Wd('changes', 8);
     add({ id: 'S09', at: s0, note: 'x-ray from above the corner: the loop under the car and its lead-in wire glow pink, current racing to the kerb toward the corner box', draw(lt, d, t, blit) {
-      gt = t; X.mode('xray'); place(t); kid.group.visible = false; X.loop.wire.cu.emissiveIntensity = 1.6; riderSet(t);
+      gt = t; X.mode('xray'); place(t); kid.group.visible = false; X.loop.wire.cu.emissiveIntensity = 1.6; riderSet(t); ghostCar(0.3);   // fix (review 5): x-ray car so the loop under it shows
       X.loop.field.set({ on: 1, squash: 1, t: t * 3, warmK: 1 }); X.loop.wire.hot(1); X.loop.wire.update(t, 3, '#FFB3D8');
-      const k = mv(lt, d); shoot('S09', S09.from, S09.to, S09.at, S09.at2, k, { ...XRAY, fov: 58, roll: 0.04 }, undefined, () => [D('car', carPts(), car), D('lead-in wire', [V3(LP.x + LP.w / 2 + 0.1, 0, LP.z + LP.l / 2 - 0.5), V3(3.3, 0, LP.z + LP.l / 2 - 0.5)], X.loop.wire), D('corner box', cabFront(), X.cab)]); blit();
+      const k = mv(lt, d); shoot('S09', S09.from, S09.to, S09.at, S09.at2, k, { ...XRAY, fov: 58, roll: 0.04 }, undefined, () => [D('car', carPts(), car), D('lead-in wire', [V3(LP.x + LP.w / 2 + 0.1, 0, LP.z + LP.l / 2 - 0.5), V3(3.3, 0, LP.z + LP.l / 2 - 0.5)], X.loop.wire), D('corner box', cabFront(), X.cab)]); ghostCar(1); blit();
     } });
     cue(s0, 'whoosh', { gain: 0.45 }); cue(Wd('signal', 8), 'zip', { gain: 0.35 }); cue(wc, 'pop', { gain: 0.5 }); }
 
@@ -237,7 +242,7 @@ export function buildShots(E) {
   const S12 = orbit([...armPts(), ...CARP, ...cabBody()], [0.15, 0.32], [0.66, 0.6], 54, [120, 960, 960, 1760]);
   { const s0 = cut(11), wc = Wd('cameras', 11), wr = Wd('radar', 11);
     add({ id: 'S12', at: s0, note: 'over the mast arm: a little camera and a radar box light up, each sweeping a cone over the approach lane while the red car drives off up the road', draw(lt, d, t, blit) {
-      gt = t; X.mode('night'); place(t); kid.group.visible = false; riderSet(t);
+      gt = t; X.mode('night'); place(t); kid.group.visible = false; riderSet(t); rider.group.visible = bk.visible = false;   // fix (review 5): no cyclist ignoring a green
       X.camCone.visible = t > wc; X.camCone.material.opacity = 0.07 * clamp((t - wc) / 0.3); X.camCone.rotation.y = -0.22 + 0.06 * Math.sin(t * 2.2);
       X.radCone.visible = t > wr; X.radCone.material.opacity = 0.07 * clamp((t - wr) / 0.3); X.radCone.rotation.y = -0.4 + 0.06 * Math.sin(t * 2.6 + 1);
       const k = mv(lt, d); shoot('S12', S12.from, S12.to, S12.at, S12.at2, k, { ...NIGHT, fov: 54, aperture: 0 }, undefined, () => [D('camera + radar', armPts(), X.sig)]); blit();
@@ -245,10 +250,10 @@ export function buildShots(E) {
     cue(s0, 'whoosh', { gain: 0.4 }); cue(wc, 'pop', { gain: 0.45 }); cue(wr, 'pop', { gain: 0.45 }); cue(s0 + 0.3, 'slide', { dur: 1.6, gain: 0.25 }); }
 
   // ══ 13 · "but the loop is the classic." ══
-  const S13 = orbit([...person(DAM, 1.4, 0.55), ...loopPts(), ...person(V3(RID.x, 0, RID.z), 1.75, 0.5)], [0.5, 0.64], [0.42, 0.38], 66, [90, 900, 990, 1800]);
+  const S13 = orbit([...person(DAM, 1.4, 0.55), ...loopPts()], [0.5, 0.64], [0.42, 0.38], 66, [90, 900, 990, 1800]);
   { const s0 = cut(12), wc = Wd('classic', 12);
     add({ id: 'S13', at: s0, note: 'the empty loop glows in the road; Damon gives it a proud thumbs-up from the corner on "classic"', draw(lt, d, t, blit) {
-      gt = t; X.mode('night'); place(t); X.loop.decal.set({ trace: 2, glow: 0.8 });
+      gt = t; X.mode('night'); place(t); X.loop.decal.set({ trace: 2, glow: 0.8 }); rider.group.visible = bk.visible = false;
       kid.group.visible = true; kid.at(DAM.x, DAM.y, DAM.z); fill.position.set(DAM.x + 1.2, 1.8, DAM.z + 1.5); fill.intensity = 2.5;
       const th = t > wc - 0.2; kid.set({ mood: th ? 'proud' : 'happy', look: [-0.8, 0.4], armR: th ? [120, 40] : [20, 10], holdR: th ? THUMB : null, v: th ? 'thumb2' : '', armL: [20, 10], blink: blink(t) });
       const k = mv(lt, d); shoot('S13', S13.from, S13.to, S13.at, S13.at2, k, { ...NIGHT, fov: 66 }); blit();
@@ -256,13 +261,13 @@ export function buildShots(E) {
     cue(s0, 'whoosh', { gain: 0.4 }); cue(wc, 'ding', { gain: 0.4 }); }
 
   // ══ 14 · "Here's the funny part." ══
-  const S14 = orbit([...person(DAM, 1.4, 0.4), ...person(V3(RID.x, 0, RID.z), 1.75, 0.45), ...bikeAt(BIKE.x, BIKE.z, Math.PI), ...headPts(X.over), ...cabBody()], [0.12, 0.26], [-0.1, -0.08], 60, [110, 120, 970, 1800]);
+  const S14 = orbit([...person(DAM14, 1.4, 0.4), ...person(V3(RID.x, 0, RID.z), 1.75, 0.45), ...bikeAt(BIKE.x, BIKE.z, Math.PI), ...headPts(X.over), ...cabBody()], [0.12, 0.26], [-0.1, -0.08], 60, [110, 120, 970, 1800]);
   { const s0 = cut(13), wf = Wd('funny', 13);
     add({ id: 'S14', at: s0, note: 'night: Damon on the corner cracking up on "funny"; behind him the mustached cyclist is STILL stuck at the red', draw(lt, d, t, blit) {
       gt = t; X.mode('night'); place(t); riderSet(t);
-      kid.group.visible = true; kid.at(DAM.x, DAM.y, DAM.z); fill.position.set(DAM.x + 0.8, 2.2, DAM.z + 1.4); fill.intensity = 2.2;
+      kid.group.visible = true; kid.at(DAM14.x, DAM14.y, DAM14.z); fill.position.set(DAM14.x + 0.8, 2.2, DAM14.z + 1.4); fill.intensity = 2.2;
       kid.set({ mood: t > wf ? 'laugh' : 'sly', armL: [40, -60], armR: [40, -60], bob: t > wf ? Math.abs(Math.sin(t * 14)) * 10 : 0, blink: blink(t) });
-      const k = mv(lt, d); shoot('S14', S14.from, S14.to, S14.at, S14.at2, k, { ...NIGHT, fov: 62, aperture: 0.0014 }); blit();
+      const k = mv(lt, d); shoot('S14', S14.from, S14.to, S14.at, S14.at2, k, { ...NIGHT, fov: 62, aperture: 0.0005 }); blit();
     } });
     cue(s0, 'whoosh', { gain: 0.5 }); cue(wf, 'boing', { gain: 0.55 }); }
 
@@ -291,17 +296,16 @@ export function buildShots(E) {
     cue(s0, 'whoosh', { gain: 0.45 }); cue(wa, 'plop', { gain: 0.4 }); }
 
   // ══ 17 · "So clever riders stop right on top of the cut line." ══
-  const BX1 = LP.x + LP.w / 2, RX1 = BX1 + 0.85;
-  const S17 = orbit([...DOME, V3(BX1, 0, LP.z + 1.0), ...person(V3(BX1 + 0.98, 0, LP.z - 0.1), 1.75, 0.45), ...person(V3(BC.bx + 0.98, 0, BC.bz - 0.2), 1.75, 0.45), V3(BX1, 1.0, LP.z)], [0.1, 0.0], [0.5, 0.56], 52, [80, 960, 1000, 1760]);
-  { const s0 = cut(16), ws = Wd('stop', 16), wl = Wd('line', 16), wr = Wd('riders', 16);
-    add({ id: 'S17', at: s0, note: 'x-ray: holding the bars, the cyclist wheels his bike over until its tyres sit right on top of the wire at the edge of the loop; the field squashes flat and turns pink, the wire flares on "line"', draw(lt, d, t, blit) {
-      gt = t; X.mode('xray'); const u = eio(clamp((t - wr) / (ws - wr + 0.5)));
-      place(t, { riderAt: [lerp(BC.bx + 0.98, BX1 + 0.98, u), lerp(BC.bz - 0.2, LP.z - 0.1, u)], bikeAt: [lerp(BC.bx, BX1, u), lerp(BC.bz, LP.z + 0.1, u)], bikeRot: Math.PI - 0.9 }); kid.group.visible = false;
-      X.loop.decal.set({ trace: 1.0 * eio(clamp((t - wl + 0.2) / 0.5)), glow: 0.7 * clamp((t - wl + 0.2) / 0.3) }); X.loop.wire.cu.emissiveIntensity = 1.4;
-      const on = clamp((u - 0.75) / 0.25); X.loop.field.set({ on: 1, squash: 1.0 * eo(on), t: t * (1 + on), warmK: 0.85 * on, alpha: 0.5 }); X.loop.wire.hot(t > wl ? 1 : 0);
-      riderSet(t, { mood: t > ws + 0.3 ? 'smug' : 'proud', legs: u > 0 && u < 1 ? 'walk' : 'stand', phase: t * 9, armL: [88, 8], armR: [88, 8], look: [-0.5, 0.8] });
-      fill.color.set('#9FF3FF'); fill.position.set(2.2, 2.2, LP.z + 1.2); fill.intensity = 1.0;
-      const k = mv(lt, d); shoot('S17', S17.from, S17.to, S17.at, S17.at2, k, { ...XRAY, fov: 52 }, undefined, () => [D('bike', bikePts(), bk)]); fill.color.set('#FFC88A'); blit();
+  const BX1 = LP.x + LP.w / 2, RX1 = BX1 + 0.85, ROFF = [0.45, -1.65], BZ1 = LP.z;   // fix (reviews 4-6): normal night road, bike parked lengthwise ON the right-hand saw cut
+  const S17 = orbit([...loopPts(), ...bikeAt(BX1, BZ1, Math.PI), ...person(V3(BX1 + ROFF[0], 0, BZ1 + ROFF[1]), 1.75, 0.45)], [-1.42, -1.22], [0.74, 0.78], 52, [80, 960, 1000, 1760]);
+  { const s0 = cut(16), ws = Wd('stop', 16), wl = Wd('line', 16);
+    add({ id: 'S17', at: s0, note: 'night, high three-quarter view from across the loop: the cyclist has parked his bike lengthwise on the loop\'s far saw cut (the edge nearest the kerb, where the lead-in joins), both tyres on the cut line; the loop glows brighter on "line"; he stands just ahead of the bike looking smug', draw(lt, d, t, blit) {
+      gt = t; X.mode('night');
+      place(t, { riderAt: [BX1 + ROFF[0], BZ1 + ROFF[1]], bikeAt: [BX1, BZ1], bikeRot: Math.PI }); kid.group.visible = false;
+      X.loop.decal.set({ trace: 2, glow: 0.3 + 0.6 * clamp((t - wl + 0.2) / 0.25) });
+      riderSet(t, { mood: t > ws + 0.3 ? 'smug' : 'proud', armL: [60, 0], armR: [20, 10], look: [-0.7, 0.3] });
+      fill.color.set('#FFD9A8'); fill.position.set(BX1 - 0.6, 1.6, BZ1); fill.intensity = 2.0;
+      const k = mv(lt, d); shoot('S17', S17.from, S17.to, S17.at, S17.at2, k, { ...NIGHT, fov: 52, bloom: 0.25, bloomThreshold: 0.9 }, undefined, () => [D('bike', bikePts(), bk)]); fill.color.set('#FFC88A'); blit();
     } });
     cue(s0, 'whoosh', { gain: 0.45 }); cue(ws, 'pop', { gain: 0.4 }); cue(wl, 'sparkle', { gain: 0.5 }); }
 
@@ -309,20 +313,19 @@ export function buildShots(E) {
   const S18 = orbit(headPts(X.head), [-0.05, -0.28], [-0.52, -0.62], 52, [260, 980, 820, 1600], [220, 950, 860, 1640]);
   { const s0 = cut(17);
     add({ id: 'S18', at: s0, trans: 'cut', note: 'night, worm\'s-eye again (echo of S11): still red ... it flips to GREEN for the bike at the end of the line', draw(lt, d, t, blit) {
-      gt = t; X.mode('night'); place(t, { riderAt: [BX1 + 0.98, LP.z - 0.1], bikeAt: [BX1, LP.z + 0.1], bikeRot: Math.PI - 0.9 }); kid.group.visible = false; riderSet(t, { mood: 'happy' });
+      gt = t; X.mode('night'); place(t, { riderAt: [BX1 + ROFF[0], BZ1 + ROFF[1]], bikeAt: [BX1, BZ1], bikeRot: Math.PI }); kid.group.visible = false; riderSet(t, { mood: 'happy' });
       const k = mv(lt, d), sk = shake(t, tGreen2, 0.03); shoot('S18', S18.from.clone().setX(S18.from.x + sk), S18.to.clone().setX(S18.to.x + sk), S18.at, S18.at2, k, { ...NIGHT, fov: 52, aperture: 0 }, undefined, () => [D('signal lenses', headPts(X.head), X.head)]); blit();
     } });
     cue(s0, 'whoosh', { gain: 0.4 }); cue(Math.max(tGreen2, s0 + 0.05), 'ding', { gain: 0.6 }); }
 
-  const S19 = orbit([...person(DAM, 1.4, 0.4), ...headPts(X.over), ...person(V3(1.6, 0, 1.8), 1.75, 0.5), V3(0.7, 0, 2.6), V3(0.7, 0, 0.6)], [0.36, 0.47], [-0.3, -0.3], 66, [90, 120, 990, 1860]);
+  const S19 = orbit([...person(DAM, 1.4, 0.4), ...headPts(X.over), ...bikeAt(BX1, BZ1, Math.PI), ...person(V3(BX1 + ROFF[0], 0, BZ1 + ROFF[1]), 1.75, 0.5)], [0.36, 0.47], [0.12, 0.12], 60, [90, 150, 990, 1860]);   // fix (review 6): S01's angle, bike still parked on the loop's cut line
   // ══ 19 · "It feels your metal." — bookend of S01 at night, the light green, the cyclist finally on his way ══
   { const s0 = Wd('it', 17) - 0.1, wc = Wd('metal', 17);
     add({ id: 'S19', at: s0, note: 'S01\'s camera again, now at night: green light; holding the bars, the mustached cyclist finally wheels his bike off toward the green while Damon stands smug, hands on hips; hard cut on "metal"', draw(lt, d, t, blit) {
-      gt = t; X.mode('night'); const w = Math.max(0, t - s0 - 0.3) * 0.35;
-      const wz = 2.7 - w * 1.6; place(t, { riderAt: [3.15, wz - 0.25], bikeAt: [2.55, wz] }); riderSet(t, { mood: 'happy', legs: 'walk', phase: t * 9, armL: [88, 8], armR: [88, 8], look: [-0.3, 0.2] });
+      gt = t; X.mode('night'); place(t, { riderAt: [BX1 + ROFF[0], BZ1 + ROFF[1]], bikeAt: [BX1, BZ1], bikeRot: Math.PI }); X.loop.decal.set({ trace: 2, glow: 0.35 }); riderSet(t, { mood: 'laugh', armL: [150, 15], armR: [150, 15], look: [-0.3, 0.6], bob: Math.abs(Math.sin(t * 12)) * 8 });   // fix (review 5): he cheers the green beside his parked bike
       kid.group.visible = true; kid.at(DAM.x, DAM.y, DAM.z); fill.position.set(DAM.x + 1.2, 1.8, DAM.z + 1.5); fill.intensity = 2.5;
-      kid.set({ mood: t > Wd('feels', 17) ? 'smug' : 'happy', armL: [70, -110], armR: [70, -110], look: [-0.6, -0.2], blink: blink(t) });
-      const k = mv(lt, d); shoot('S19', S01.from, S01.to, S01.at, S01.at2, k, { ...NIGHT, fov: 62 }, undefined, () => [D('signal head', headPts(X.head), X.head)]); blit();
+      const th = t > Wd('feels', 17); kid.set({ mood: th ? 'smug' : 'happy', armL: [20, 10], armR: th ? [120, 40] : [20, 10], holdR: th ? THUMB : null, v: th ? 'thumb2' : '', look: [-0.6, -0.2], blink: blink(t) });
+      const k = mv(lt, d); shoot('S19', S19.from, S19.to, S19.at, S19.at2, k, { ...NIGHT, fov: 62 }, undefined, () => [D('signal head', headPts(X.head), X.head)]); blit();
     } });
     cue(s0, 'whoosh', { gain: 0.35 }); cue(wc, 'boing', { gain: 0.45 }); }
 
