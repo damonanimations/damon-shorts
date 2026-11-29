@@ -57,8 +57,8 @@ export function buildShots(E) {
     const h = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.05, 0.22), spoonM); h.position.set(-1.72, 0.0, 0); g.add(h);   /* handle starts outside the bowl's radius (0.6) */ g.traverse((o) => { o.castShadow = true; }); return g; };
   const spoons = [0, 1, 2].map(() => { const s = spoon(); sp.add(s); return s; });
 
-  const NIGHT = { tint: 0.5, tintCol: '#1D2A6B', bloom: 0.4, bloomThreshold: 0.93, exposure: 1.05 };
-  const XRAY = { tint: 0.4, tintCol: '#1D2A6B', bloom: 0.4, bloomThreshold: 0.85, exposure: 1.05, aperture: 0, ink: 0.6 };
+  const NIGHT = { tint: 0.5, tintCol: '#1D2A6B', bloom: 0.45, bloomThreshold: 0.9, exposure: 1.4 };
+  const XRAY = { tint: 0.35, tintCol: '#1D2A6B', bloom: 0.4, bloomThreshold: 0.9, exposure: 1.2, aperture: 0, ink: 0.6 };
 
   // ── the slider's journey (pure function of film time) ──
   const T1 = Wd('zip', 0) - 0.15, T2 = Wd('shut', 0) + 0.35, T3 = Wd('apart', 0) - 0.1, T4 = Wd('again', 0) + 0.3;
@@ -73,7 +73,7 @@ export function buildShots(E) {
   // ── camera ──
   const shoot = (id, sc, from, to, at, at2, k, look = {}, details = [], people = []) => {
     const fov = look.fov || 50; if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
-    cam.position.copy(mix(from, to, k)); const tgt = at2 ? mix(at, at2, k) : at;
+    const tgt = at2 ? mix(at, at2, k) : at; cam.position.copy(mix(from, to, k)).lerp(tgt, (look.push ?? 0.08) * k);   /* premium pass: every shot also dollies in (no near-still frames) */
     cam.up.set(Math.sin(look.roll || 0), Math.cos(look.roll || 0), 0); if (look.upZ) cam.up.set(0, 0, -1); cam.lookAt(tgt); cam.updateMatrixWorld();
     people.forEach((p) => p.face(cam));
     if (QA.armed) people.forEach((p) => { if (!p.group.visible || !p.hands) return; Object.entries(p.hands).forEach(([k, [hx, hy]]) => { if (hx < 28 || hx > 484 || hy < 28) QA.fails.push(`${QA.t.toFixed(2)} ${id}: ${p.qaName}'s ${k} hand is cut off at the cut-out's edge (${hx | 0}, ${hy | 0})`); }); });
@@ -119,7 +119,7 @@ export function buildShots(E) {
     add({ id: 'S02', at: s0, note: 'low along the open rows of brass teeth, the desk lamp glowing behind; Damon leans in and points at the teeth on "closely"', draw(lt, d, t, blit) {
       gt = t; resetD(t, -3); kid.group.visible = true; kid.at(DAM2.x, 0, DAM2.z); warm.position.set(DAM2.x + 1, 2.2, DAM2.z + 1.4); warm.intensity = 2.5;
       kid.set({ mood: t > wt - 0.1 ? 'smug' : 'happy', lean: -8, armR: t > Wd('closely', 1) - 0.1 ? [160, -20] : [20, 10], armL: [20, 10], look: [-0.9, 0.6], blink: blink(t) });
-      const k = mv(lt, d); shoot('S02', ds, S02.from, S02.to, S02.at, S02.at2, k, { ...NIGHT, fov: 54 }, () => [D('teeth', zip.rowPts(-1.5, 0.2), zip)], [kid]); blit();
+      const k = mv(lt, d); shoot('S02', ds, S02.from, S02.to, S02.at, S02.at2, k, { ...NIGHT, fov: 54, push: 0 }, () => [D('teeth', zip.rowPts(-1.5, 0.2), zip)], [kid]); blit();
     } });
     cue(s0, 'whoosh', { gain: 0.4 }); cue(wt, 'pop', { gain: 0.45 }); }
 
@@ -243,7 +243,7 @@ export function buildShots(E) {
     add({ id: 'S13', at: s0, note: 'the camera pushes in over Damon onto the top of the slider; he points down at it on "Check"', draw(lt, d, t, blit) {
       gt = t; resetD(t, XS13, 0.35); bugOnPlate(bugs[0], XS13, 0.5, 0.78, 0.3, t); bugOnPlate(bugs[1], XS13, 0.5, -0.78, -0.3, t + 1); kid.group.visible = true; kid.at(DAM13.x, 0, DAM13.z); warm.position.set(DAM13.x + 1, 2.2, DAM13.z + 1.4); warm.intensity = 2.5;
       kid.set({ mood: 'smug', armL: t > wc - 0.1 ? [160, -20] : [20, 10], armR: [20, 10], look: [-0.7, 0.8], blink: blink(t) });
-      const k = mv(lt, d); shoot('S13', ds, S13.from, S13.to, S13.at, S13.at2, k, { ...NIGHT, fov: 54 }, () => [D('slider', zip.sliderPts(), zip.slider)], [kid]); blit();
+      const k = mv(lt, d); shoot('S13', ds, S13.from, S13.to, S13.at, S13.at2, k, { ...NIGHT, fov: 54, push: 0 }, () => [D('slider', zip.sliderPts(), zip.slider)], [kid]); blit();
     } });
     cue(s0, 'whoosh', { gain: 0.4 }); cue(wc, 'pop', { gain: 0.4 }); }
 
@@ -275,7 +275,7 @@ export function buildShots(E) {
       gt = t; resetD(t, XS16, 0.0); [0, 1, 2].forEach((i) => bugOnTab(bugs[i], i, t + i));
       kid.group.visible = true; kid.at(DAM.x, 0, DAM.z); warm.position.set(DAM.x + 1.2, 2.4, DAM.z + 1.6); warm.intensity = 3;
       const th = t > wy - 0.1; kid.set({ mood: th ? 'smug' : 'happy', armL: [20, 10], armR: th ? [120, 40] : [20, 10], holdR: th ? THUMB : null, v: th ? 'thumb' : '', look: [-0.8, 0.1], blink: blink(t) });
-      const k = mv(lt, d), tc = zip.tabPts()[0].lerp(V3(DAM.x, 0.8, DAM.z), 0.5); shoot('S16', ds, S01.from, S01.from.clone().lerp(tc, 0.16), S01.at, S01.at.clone().lerp(tc, 0.35), k, { ...NIGHT, fov: 60 }, () => [D('slider front', zip.sliderPts().slice(2), zip.slider)], [kid]); blit();
+      const k = mv(lt, d), tc = zip.tabPts()[0].lerp(V3(DAM.x, 0.8, DAM.z), 0.5); shoot('S16', ds, S01.from, S01.from.clone().lerp(tc, 0.16), S01.at, S01.at.clone().lerp(tc, 0.35), k, { ...NIGHT, fov: 60, push: 0 }, () => [D('slider front', zip.sliderPts().slice(2), zip.slider)], [kid]); blit();
     } });
     cue(s0, 'whoosh', { gain: 0.35 }); cue(wy, 'pop', { gain: 0.4 }); cue(Wd('long', 15) - 0.05, 'ding', { gain: 0.45 }); }
 

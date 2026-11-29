@@ -35,7 +35,7 @@ const wedgeHW = (u) => Math.max(0, ZP.G1 * Math.pow(u, 1.3) - (ZP.TL / 2 - ZP.Z0
 function toothMats(xray, hu = 0.5) {
   const hol = canvasTex('zhollow' + xray + hu, 128, 128, (c) => { c.fillStyle = xray ? '#7FD8FF' : BRASS; c.fillRect(0, 0, 128, 128);
     c.fillStyle = xray ? '#FF8A3A' : '#5A3A12'; c.beginPath(); c.ellipse(128 * hu, 64, 13, 30, 0, 0, 7); c.fill(); c.strokeStyle = xray ? '#FFFFFF' : '#2A1A08'; c.lineWidth = 5; c.stroke(); });
-  const base = xray ? new THREE.MeshStandardMaterial({ color: '#7FD8FF', emissive: '#2A7FD0', emissiveIntensity: 0.5, roughness: 0.3 }) : mat({ color: BRASS, metalness: 0.3, roughness: 0.58 });
+  const base = xray ? new THREE.MeshStandardMaterial({ color: '#A8E6FF', emissive: '#5FC0F0', emissiveIntensity: 0.6, roughness: 0.3 }) : mat({ color: BRASS, metalness: 0.3, roughness: 0.58 });
   const hm = base.clone(); hm.map = hol; hm.color.set('#FFFFFF'); if (xray) { hm.emissive = new THREE.Color('#FF8A3A'); hm.emissiveMap = hol; hm.emissiveIntensity = 0.6; }
   return { base, hm };
 }
@@ -179,7 +179,7 @@ export function desk(E, zip) {
   const base = new THREE.Mesh(new THREE.CylinderGeometry(4, 4.5, 1.2, 32), lm); base.position.y = 0.6; lamp.add(base);
   const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 18, 12), lm); arm.position.set(2, 9, 0); arm.rotation.z = -0.25; lamp.add(arm);
   const shade = new THREE.Mesh(new THREE.ConeGeometry(5, 5, 32, 1, true), new THREE.MeshStandardMaterial({ color: '#2E8A8A', side: THREE.DoubleSide, roughness: 0.4 })); shade.position.set(6, 17, 6); shade.rotation.x = 0.6; lamp.add(shade);
-  const bulb = new THREE.Mesh(new THREE.SphereGeometry(1.8, 16, 12), glow('#FFE2A8', 2.4)); bulb.position.set(6, 15.4, 7.2); lamp.add(bulb);
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(2.4, 16, 12), glow('#FFF1D0', 3.2)); bulb.position.set(6, 15.4, 7.2); lamp.add(bulb);
   const pl = new THREE.PointLight('#FFC88A', 150, 70, 1.5); pl.position.set(6, 14, 9); lamp.add(pl);
   // a pencil and a button lying on the desk for scale
   const pencil = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 40, 6), mat({ color: '#F2B632' })); pencil.rotation.z = Math.PI / 2; pencil.rotation.y = 0.3; pencil.position.set(4, 0.35, -22); scene.add(pencil);
