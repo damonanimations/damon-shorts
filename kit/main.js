@@ -38,7 +38,7 @@ function draw(t) {
     if (kind === 'whip') { ctx.filter = `blur(${Math.round(18 * e)}px)`; ctx.translate(-W * 0.35 * e, 0); }
     ctx.drawImage(buf, 0, 0); ctx.restore(); ctx.globalAlpha = 1; ctx.filter = 'none';
   }
-  const fade = clamp(t / 0.1);   // 3-frame fade-in, then hard cut at the end                                   // fade in only: the film hard-cuts at the end
+  const fade = 1;   // no fade: frame 1 must be fully bright (viral format, 30 Nov 2026); the film hard-cuts at the end                                   // fade in only: the film hard-cuts at the end
   if (fade < 1) { ctx.fillStyle = '#000'; ctx.globalAlpha = 1 - fade; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
   drawCaption(t);
 }

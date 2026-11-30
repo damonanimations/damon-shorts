@@ -90,7 +90,7 @@ export function drawToon(g, look = {}, st = {}) {
     g.strokeStyle = INK; g.lineWidth = 14;
     g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(ex, ey, hx, hy); g.stroke();
     if (hold) { g.save(); hold(g, hx, hy, side * (a + e) * R2D, side); g.restore(); }
-    g.fillStyle = INK; g.beginPath(); g.ellipse(hx, hy, 15, 17, 0, 0, Math.PI * 2); g.fill();
+    if (!(hold && hold.cover)) { g.fillStyle = INK; g.beginPath(); g.ellipse(hx, hy, 15, 17, 0, 0, Math.PI * 2); g.fill(); }   // a prop with .cover = true (mittens) replaces the ink hand
     hands[side < 0 ? 'L' : 'R'] = [hx, hy];
   };
   arm(-1, S.armL, S.holdL); arm(1, S.armR, S.holdR);

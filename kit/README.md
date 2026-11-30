@@ -77,3 +77,13 @@ From a frame-by-frame study of a Short in this same style that got 1M views ("Wh
 - **Premium rule 1 is relaxed:** the hook shots must be bright and saturated (never a dark, night or murky first frame); mood lighting is optional later; keep most of the runtime bright, with a new set per "that's why" scene.
 - **Recurring rival Rex:** `{ body: '#E07A2E', hat: 'beanie', hatCol: '#2E8B57', pattern: 'plain', extra: ['glasses'] }`, height 1.6. He mocks the thing early in one quoted line and is proven wrong at the payoff.
 - **Story-explainer shape:** oddity hook with a character in frame, Rex's jab by ~7 s, 2-3 scenes where the mechanism saves the day, two everyday comparisons, two quoted lines, a physical running gag paid off in the last shot, end on a laugh.
+
+## Touchscreens (1 Dec 2026): first viral-format video
+
+| file | copy to | what it adds |
+|---|---|---|
+| `touch.js` | `src/core/touch.js` | bright snowy street `snowStreet(E)` (bus shelter with wide-set posts and no bench, BUS sign `.signPole`, snowy pines, houses, a SAUSAGE PHONE PEN stall with a readable WORKS IN GLOVES! banner `.stall.pts()/.banPts()`, falling snow `.snow(t)` / `.flakes`, boot prints `.prints`), giant `bigPhone()` (chat / incoming-call / connected screens, missed-call badge, handset icons, `.screenUV(u, v)`, `.pts('screen'|'top'|'body')`), `hand3D('mitten'|'ink')`, `sausage3D()`, x-ray `touchRig()` (wire grid + charge dots, drained crossings turn grey, scan bar, target ring, sparks), `finger3D()` (`.solid(true)` plain finger for touch shots, `.solid(false)` x-ray). Needs `road.js` (rbox), `sub.js` (blueprint room) |
+
+- `toon.js`: a hold prop with `.cover = true` (mittens) replaces the ink hand dot.
+- `main.js`: no fade-in at all now: frame 1 must be fully bright (viral format).
+- Lessons from 3 review rounds: (1) bench legs behind standing characters read as a third leg: no benches behind people; (2) props hovering over a surface must keep a clear air gap on screen, not just in 3D (a sausage tip "on" the far rim reads as touching); (3) a see-through mitten reads as "under the glass": keep it opaque and lift it away to reveal the result; (4) drained crossings must stay visible (grey), not vanish; (5) higher camera pitch on wide crowd/stall shots stops background trees "growing out of" hats and roofs; (6) frame tall props (a sausage) with their top point in the fitCam list so captions never cross them.

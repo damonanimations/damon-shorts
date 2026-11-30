@@ -1,0 +1,74 @@
+{
+  "title": "How does your phone know where your finger is? 📱 #shorts",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "lead": 0.3,
+  "outro": 0.4,
+  "gap": 0.18,
+  "music": "bounce",
+  "sources": [
+    "TED-Ed, 'Why a sausage can do what your gloves cannot' (Charles Wallace & Sajan Saini): capacitive touchscreens use a grid of transparent electrodes holding an electric field; a conductive finger draws charge away where it touches and the phone measures which crossing changed; gloves are insulators so nothing changes; a sausage conducts, so it works",
+    "MIT School of Engineering, 'Ask an Engineer: How do touch-sensitive screens work?': capacitive screens sense the change in charge caused by a conductive object such as a finger, which is why they don't respond to ordinary gloves",
+    "HowStuffWorks, 'How the iPhone Works: Multi-touch Systems': a layer of capacitive material arranged in a grid of rows and columns; the controller scans the grid to find the exact location of the change",
+    "Engadget (5 Mar 2010) 'Sausage stylus comes to the US' and Popular Science (2010) 'Meat the iPhone Sausage Stylus': people tapping phones with snack sausages in cold weather were widely reported, and a sausage-shaped phone stylus was then sold"
+  ],
+  "lines": [
+    {
+      "text": "He's texting with a sausage."
+    },
+    {
+      "text": "And it works."
+    },
+    {
+      "text": "\"Gross,\" says Rex. \"Watch a pro.\""
+    },
+    {
+      "text": "But his thick gloves do nothing."
+    },
+    {
+      "text": "See, under the glass is a grid of see-through wires,"
+    },
+    {
+      "text": "each crossing holding a tiny charge, like static on a balloon."
+    },
+    {
+      "text": "Your finger is salty water, so it conducts electricity."
+    },
+    {
+      "text": "Touch the glass, and it steals a little charge underneath."
+    },
+    {
+      "text": "The phone checks every crossing, many times a second,"
+    },
+    {
+      "text": "and the spot that lost charge is you, like a footprint in snow."
+    },
+    {
+      "text": "Gloves don't conduct, so they leave no footprint."
+    },
+    {
+      "text": "But anything salty and wet does..."
+    },
+    {
+      "text": "like a sausage."
+    },
+    {
+      "text": "Here's the funny part."
+    },
+    {
+      "text": "So many people tapped phones with sausages,"
+    },
+    {
+      "text": "a company started selling sausage phone pens."
+    },
+    {
+      "text": "And Rex's phone won't stop buzzing."
+    },
+    {
+      "text": "\"Need a hand?\" says Damon."
+    },
+    {
+      "text": "So the pro answers it... with a sausage."
+    }
+  ]
+}
