@@ -61,7 +61,7 @@ The voice reads digits literally: "1950" comes out as "nineteen hundred fifty". 
 - `engine.js`: ink outlines now fade out between 260 and 420 m, so huge sea/seabed planes don't draw a stray horizon line at the far clip.
 - Lessons: (1) a Toon's hand drawn past the cut-out canvas edge simply vanishes and reviewers read it as "hand inside a prop": keep pointing arms raised (e.g. `[160, -20]`), never horizontal; the zipper shots check `toon.hands` every frame. (2) Never put a `//` comment in a replacement mid-line: it swallowed code and the page failed to boot silently (use `/* */`). (3) Things that only touch on screen (fish behind a sail, bugs beside a tab) still read as phasing to viewers: keep a visible gap in screen space too, not only in 3D.
 
-## Submarines run, 30 Nov 2026 (NOT published: failed the 3-round QA limit)
+## Submarines run, 30 Nov 2026 (published at the user's request with the open defects below; https://www.youtube.com/watch?v=5Q1QNbIzjAE)
 
 `example/submarines-shots.js` + `sub.js` are the state after three fix rounds; automated QA (439 frames) and the sound check pass, but the 3rd independent review still found must-fix issues. Next run: fix these, then a fresh review:
 1. S07 / S16 fish: after moving the sub 1.3 m out from the pier (`SZ = -1.3`, so water shows between hull and pier), the fish positions (world z 0.6 / 0.4+) now overlap the bow (S07) and the school overlaps itself and the propeller on screen (S16). Place fish relative to `SZ`, and add a SCREEN-space overlap check (projected bounding boxes), not only the 3D distance check.
