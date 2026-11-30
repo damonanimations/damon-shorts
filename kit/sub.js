@@ -103,11 +103,12 @@ export function submarine({ xray = false } = {}) {
     // compressed-air flasks + pipes up to both tank tops
     const flaskM = mat({ color: '#3DBE6A', roughness: 0.35, map: canvasTex('flask', 256, 64, (c) => { c.fillStyle = '#3DBE6A'; c.fillRect(0, 0, 256, 64); c.fillStyle = '#F4EFE4'; c.font = '900 40px Inter'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('AIR', 128, 34); }) });
     const flasks = new THREE.Group(); g.add(flasks);
-    [[-0.3, -0.42], [0.3, -0.42], [0, -0.1]].forEach(([z, y]) => { const f = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 1.6, 6, 16), flaskM); f.rotation.z = Math.PI / 2; f.rotation.x = Math.PI / 2; f.position.set(-0.4, y, z); f.name = 'air flask'; flasks.add(f); });
+    [[-0.3, -0.42], [0.3, -0.42], [0, -0.1]].forEach(([z, y]) => { const f = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 1.1, 6, 16), flaskM); f.rotation.z = Math.PI / 2; f.rotation.x = Math.PI / 2; f.position.set(-0.4, y, z); f.name = 'air flask'; flasks.add(f); });
     const pipeM = glow('#7CF0B0', 0.4), paths = [];
     [SUB.TF, SUB.TA].forEach(([a, b]) => { const m = (a + b) / 2, sgn = Math.sign(m);
-      const curve = new THREE.CatmullRomCurve3([V3(-0.4 + sgn * 0.9, -0.1, 0), V3(sgn * 0.9, 0.55, 0), V3(m - sgn * 0.6, 0.8, 0), V3(m, 1.08, 0)]);
-      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.05, 8), pipeM); tube.name = 'air pipe'; g.add(tube); paths.push(curve); });
+      const curve = new THREE.CatmullRomCurve3([V3(-0.4 + sgn * 0.9, -0.1, 0), V3(sgn * 0.9, 0.55, 0), V3(m - sgn * 0.6, 0.78, 0), V3(m, 0.93, 0)]);
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.05, 8), pipeM); tube.name = 'air pipe'; g.add(tube); paths.push(curve);
+      const fit = cyl(0.12, 0.12, 0.08, pipeM, m, 0.95, 0, g, 16); fit.name = 'air fitting'; });   // the pipe ends in a fitting on the inner hull (tank floor), never loose inside the tank
     const dots = []; for (let i = 0; i < 24; i++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), glow('#E8FFF0', 2.2)); d.userData.noSolid = true; g.add(d); dots.push(d); }
     // flood arrows (under the tanks) and escaping-air bubbles (above the vents)
     const arrowM = glow('#7FD8FF', 1.4), arrows = [];
@@ -159,13 +160,13 @@ export function bubbles(scene, n = 40) {
 /** spray / splash: particles thrown up and out from points, then falling. .update(t, t0, srcs, { up, out, size, life }) */
 export function splash(scene, n = 60) {
   const list = []; for (let i = 0; i < n; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex(), color: '#FFFFFF', transparent: true, alphaTest: 0.45, depthWrite: true })); s.userData.noSolid = true; scene.add(s); list.push(s); }   // solid cartoon puffs: in the depth buffer, so they get ink outlines and hide what is behind them
-  return { list, update(t, t0, srcs, { up = 5, out = 1.5, size = 0.45, life = 1.1, loop = false, floor = -0.1 } = {}) {
+  return { list, update(t, t0, srcs, { up = 5, out = 1.5, size = 0.45, life = 1.1, loop = false, floor = -0.1, cull = null } = {}) {   // cull(pos, size) -> true hides a puff (e.g. inside a hull)
     list.forEach((s, i) => { const src = srcs[i % Math.max(1, srcs.length)]; let age = (t - t0 - rnd(i * 1.7) * 0.25) / life; if (loop) age = ((t - t0) / life + rnd(i * 2.3)) % 1;
       s.visible = !!src && age > 0 && age < 1; if (!s.visible) return;
       const a = rnd(i * 4.4) * Math.PI * 2, v = (0.5 + rnd(i * 9) * 0.6), T = age * life;
       const y = src.y + up * v * T - 9.8 * 0.5 * T * T; s.visible = y > floor;
       s.position.set(src.x + Math.cos(a) * out * v * T, y, src.z + Math.sin(a) * out * v * T);
-      const sc = size * (0.6 + rnd(i * 3) * 0.8) * (0.7 + 0.6 * age) * Math.min(1, (1 - age) * 4); s.scale.set(sc, sc, 1); if (y - sc * 0.45 < floor + 0.02) s.visible = false; }); } };
+      const sc = size * (0.6 + rnd(i * 3) * 0.8) * (0.7 + 0.6 * age) * Math.min(1, (1 - age) * 4); s.scale.set(sc, sc, 1); if (y - sc * 0.45 < floor + 0.02 || sc < 0.14 || (cull && cull(s.position, sc))) s.visible = false; }); } };
 }
 
 /** a little cartoon fish facing +x */
@@ -270,7 +271,7 @@ export function interior(E) {
   // pipes along the ceiling
   [['#D8343F', 0.9], ['#F2B632', 0.6], ['#3DBE6A', 0.3]].forEach(([col, z], i) => { const p = cyl(0.07, 0.07, 14, mat({ color: col, roughness: 0.4 }), 0, 3.3 - i * 0.05, z - 0.3, scene, 10); p.rotation.z = Math.PI / 2; p.name = 'pipe'; });
   // warm hanging bulbs
-  const bulbs = []; [-3, 0.2, 3.2].forEach((x) => { const b = practical('bulb', { col: '#FFB45A', i: 8, dist: 7 }); b.position.set(x, 3.6, 0.2); scene.add(b); bulbs.push(b); });
+  const bulbs = []; [-3, 0.2, 3.2].forEach((x) => { const b = practical('bulb', { col: '#FFB45A', i: 8, dist: 7 }); b.position.set(x, 3.6, -0.75); scene.add(b); bulbs.push(b); });   // hung clear of the ceiling pipes (z 0..0.6)
   // back-wall panel with dials (painted)
   const pan = canvasTex('subpanel', 512, 256, (c) => { c.fillStyle = '#E8E2D0'; c.fillRect(0, 0, 512, 256); c.strokeStyle = INK; c.lineWidth = 8; c.strokeRect(4, 4, 504, 248);
     for (let i = 0; i < 4; i++) { const x = 70 + i * 124; c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(x, 100, 46, 0, 7); c.fill(); c.lineWidth = 6; c.stroke(); c.strokeStyle = RED; c.beginPath(); c.moveTo(x, 100); c.lineTo(x + 30 * Math.cos(-0.8 + i), 100 + 30 * Math.sin(-0.8 + i)); c.stroke(); c.strokeStyle = INK; }
