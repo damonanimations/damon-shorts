@@ -70,3 +70,10 @@ The voice reads digits literally: "1950" comes out as "nineteen hundred fifty". 
 4. S11: a pier piling lines up with the surfacing sub's deck; S17: Damon's thumbs-up hand touches his own head outline (use `armR: [150, -20]`); S01 3.2 s the propeller looks detached from the stern (add a visible shaft/hub).
 5. Underwater light shafts read as flat-topped boxes above a hard seam in S07/S08/S16: fade their tops or hide them when the camera sees the seam.
 Lessons: (a) a Toon's right hand at mid arm angles sits at x ~500 of the 512 px canvas, so any prop drawn to its right is sliced: carry props inside the canvas (`armR: [22, 6]`, prop hanging below the hand). (b) `splash().update` now takes `cull(pos, size)` so puffs never show inside a hull, and hides puffs smaller than 0.14 (they rendered as dark ink specks). (c) The shots' `shoot()` QA now fails on spray puffs or bubbles inside the hull or sail. (d) Every repositioning fix needs a fresh full-frame look: three of the round-3 defects were regressions from round-2 fixes.
+
+## Viral format (30 Nov 2026): overrides parts of the Premium pass
+
+From a frame-by-frame study of a Short in this same style that got 1M views ("Why do trucks raise and lower their lift axles?") against the same creator's 1.7K-view WWII-submarine story: same art, voice, captions and loudness, so the gap came from topic, hook and story. Full rules are in the shorts skill (sections 2-3) and the daily task.
+- **Premium rule 1 is relaxed:** the hook shots must be bright and saturated (never a dark, night or murky first frame); mood lighting is optional later; keep most of the runtime bright, with a new set per "that's why" scene.
+- **Recurring rival Rex:** `{ body: '#E07A2E', hat: 'beanie', hatCol: '#2E8B57', pattern: 'plain', extra: ['glasses'] }`, height 1.6. He mocks the thing early in one quoted line and is proven wrong at the payoff.
+- **Story-explainer shape:** oddity hook with a character in frame, Rex's jab by ~7 s, 2-3 scenes where the mechanism saves the day, two everyday comparisons, two quoted lines, a physical running gag paid off in the last shot, end on a laugh.
