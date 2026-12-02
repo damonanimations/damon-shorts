@@ -22,13 +22,18 @@ norm = lambda w: re.sub(r"[^a-z']", '', w.lower())
 ok = bad = 0
 for li, ln in enumerate(L):
     ws = [w for w in W if w['line'] == li]
-    words = [norm(w['w']) for w in ws]
+    groups = [[norm(t) for t in re.split(r'[-\u2010-\u2014]', w['w']) if norm(t)] or [norm(w['w'])] for w in ws]   # split hyphenated words for the dictionary
+    words = [t for g in groups for t in g]
     a, b = max(0, int((ln['start'] - 0.12) * 16000)), int((ln['end'] + 0.12) * 16000)
     try:
         d = Decoder(); d.set_align_text(' '.join(words)); d.start_utt(); d.process_raw(pcm[a:b].tobytes(), full_utt=True); d.end_utt()
         segs = [(s.word, s.start_frame, s.end_frame) for s in d.seg() if s.word not in ('<s>', '</s>', '<sil>', '[NOISE]')]
     except Exception as e:
         print(f'line {li}: align failed ({e}); keeping spread times'); bad += len(ws); continue
+    if len(segs) == len(words) and len(words) != len(ws):   # merge hyphen pieces back into one word
+        out, k = [], 0
+        for g in groups: out.append((segs[k][0], segs[k][1], segs[k + len(g) - 1][2])); k += len(g)
+        segs = out
     if len(segs) != len(ws): print(f'line {li}: got {len(segs)} of {len(ws)} words; keeping spread times'); bad += len(ws); continue
     for w, (sw, f0, f1) in zip(ws, segs):
         w['s'] = round(ln['start'] - 0.12 + f0 / 100 if a > 0 else f0 / 100, 3); w['e'] = round(ln['start'] - 0.12 + (f1 + 1) / 100 if a > 0 else (f1 + 1) / 100, 3)

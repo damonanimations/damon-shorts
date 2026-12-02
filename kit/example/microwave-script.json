@@ -1,0 +1,39 @@
+{
+  "title": "Why is microwave food still frozen in the middle? #shorts",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "lead": 0.3,
+  "outro": 0.4,
+  "gap": 0.18,
+  "music": "bounce",
+  "sources": [
+    "HyperPhysics (Georgia State University), 'Microwave Ovens': ovens run at 2,450 MHz, wavelength about 12 cm; heating is dielectric heating of water; penetration depth in water at 25 C about 1.4 cm",
+    "IEEE TechNav, 'Microwave ovens': most ovens run at 2.45 GHz and a magnetron vacuum tube makes the microwaves",
+    "Make Tech Easier, 'How microwave ovens heat food': the field flips 2.45 billion times a second and water molecules twist back and forth, friction becomes heat; waves bounce off the metal box into a standing-wave pattern of hot and cold spots a few cm apart, and the turntable moves food through them; ice absorbs far less than liquid water",
+    "Live Science, 'What's the difference between a microwave and an oven?': hot and cold spots, the turntable adds agitation; waves penetrate only about a centimetre, so lasagne has cooked edges and a frozen centre",
+    "Explain That Stuff, 'Microwave ovens': 'cooks from the inside out' is not correct; microwaves can't penetrate more than a centimetre or two into food",
+    "xkcd What If 131 (Randall Munroe): standing waves leave dead spots, which is why ovens have rotating platters; ice absorbs microwaves poorly",
+    "Lemelson-MIT, 'Percy Spencer'; History.com, 'The microwave oven was invented by accident'; IEEE Spectrum, 'A history of the microwave oven': Raytheon engineer Percy Spencer noticed a chocolate/candy bar in his pocket melting near a working magnetron (a radar part), which led to the microwave oven (year given as 1945 or 1946, so not stated)"
+  ],
+  "lines": [
+    { "text": "Boiling lava on the edges. Solid ice in the middle." },
+    { "text": "\"Microwaves cook from the inside, genius,\" says Rex." },
+    { "text": "Nope. A tube in the back fires invisible waves," },
+    { "text": "that flip the water in your food back and forth," },
+    { "text": "two point four five billion times a second.", "caps": "2.45@two | billion | times a | second." },
+    { "text": "That wiggling turns into heat, like rubbing your hands together." },
+    { "text": "Your plate has almost no water, so it stays cool." },
+    { "text": "But the waves only reach a centimetre or two in," },
+    { "text": "like a sunburn that only gets your skin." },
+    { "text": "So the middle has to wait for heat to creep inward." },
+    { "text": "And the waves bounce off the walls, leaving hot spots and cold spots." },
+    { "text": "That's why the plate spins," },
+    { "text": "dragging your food through the hot spots, like a merry-go-round past a sprinkler." },
+    { "text": "Here's the funny part." },
+    { "text": "It was discovered when a chocolate bar melted in an engineer's pocket," },
+    { "text": "right next to a radar part." },
+    { "text": "So: short bursts, stir, then wait." },
+    { "text": "Rex didn't wait." },
+    { "text": "\"Inside first, huh?\" says Damon." }
+  ]
+}
