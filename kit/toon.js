@@ -107,9 +107,25 @@ export function drawToon(g, look = {}, st = {}) {
   g.strokeStyle = INK; g.lineWidth = LW + 1; g.stroke(head);
   drawFace(g, L, S, hx, hy);
   drawHat(g, L, hx, hy, r);
+  if (S.phones) drawPhones(g, hx, hy, r, S.phones === true ? {} : S.phones);
   g.restore();
   g.restore();
   return hands;
+}
+
+// over-ear headphones (st.phones = true | { col, cup, foam, lift }): band over the head, cups on both sides. lift 0..1 raises the right cup.
+function drawPhones(g, hx, hy, r, o) {
+  const col = o.col || '#2B2E3A', cup = o.cup || '#3C6FB6', lift = o.lift || 0;
+  g.save(); g.lineCap = 'round';
+  g.strokeStyle = INK; g.lineWidth = 30; g.beginPath(); g.arc(hx, hy + 6, r + 16, Math.PI * 1.06, Math.PI * 1.94); g.stroke();
+  g.strokeStyle = col; g.lineWidth = 18; g.stroke();
+  const cupAt = (side, dy, rot) => { g.save(); g.translate(hx + side * (r + 10), hy + 18 + dy); g.rotate(rot);
+    if (o.foam) { g.fillStyle = o.foam; g.beginPath(); g.ellipse(0, 0, 36, 52, 0, 0, Math.PI * 2); g.fill(); g.strokeStyle = INK; g.lineWidth = 8; g.stroke(); }
+    else { g.fillStyle = cup; g.strokeStyle = INK; g.lineWidth = 8; g.beginPath(); g.roundRect(-30, -62, 60, 124, 26); g.fill(); g.stroke();
+      g.fillStyle = col; g.beginPath(); g.roundRect(-14 + side * 8, -40, 22, 80, 10); g.fill(); }
+    g.restore(); };
+  cupAt(-1, 0, 0); cupAt(1, -lift * 70, -lift * 0.6);
+  g.restore();
 }
 
 function drawPattern(g, L, bx, top, bot, bw) {

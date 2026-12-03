@@ -96,3 +96,14 @@ From a frame-by-frame study of a Short in this same style that got 1M views ("Wh
 
 - `tools/align_words.py`: hyphenated words ("merry-go-round") are now split for the PocketSphinx dictionary and merged back, instead of failing the whole line.
 - Lessons: (1) the QA gate fails any character partly out of frame, including legs below the bottom edge when hidden behind a table, so frame people full-body and let the props in front give the close-up feeling; (2) a fork or steam in front of a face in a two-shot hides it: move the character sideways (`DM2`) rather than hiding the prop; (3) `blink(t)` blinks at t = 0, so give frame-1 characters an offset (`blink(t, 1.2)`); (4) a stack of thin discs reads as pancakes: build machine parts as a box with a glowing window; (5) an ink-black 3D hand in a bright macro reads as a blob: show "stays cool" with a colour change on the object instead.
+
+## Headphones (3 Dec 2026): first video on the user's own ElevenLabs voice
+
+| file | copy to | what it adds |
+|---|---|---|
+| `hp.js` | `src/core/hp.js` | `backyard(E)` (+ `.leaves(t, from, to, power)` leaf-blower stream), `cupRig()` (giant earcup cut open: mic, chip, speaker, ear, noise/anti/sum wave ribbons), `waveRig()` (NOISE + ANTI waves merge into a flat line), `tugRig()`, `sandRig()` (pile shovelled into a hole), `street(E)` (bus `.busAt(x)`, plane), `bubble(text)` (comic speech bubble), `cabin(E)` (1978 airliner: flat walls, window row, seat rows, `.seat(r, x)`) |
+| `toon.js` | `src/core/toon.js` | `st.phones = true \| { cup, col, foam, lift }`: over-ear headphones on any character (`lift` raises the right cup; `foam` = old airline foam pads) |
+| `tools/align_full.py` | `tools/align_full.py` | OWN VOICE FILE without Whisper: put the audio in `data/narration.wav`, the exact words in `script.json` lines, run it: one PocketSphinx pass over the whole file writes `lines.json` + `words.json`. Add unknown words to `ALIASES` (e.g. "deafened", "Damon's"). |
+
+- Own-voice workflow: the user generates the script in ElevenLabs and sends an MP3. Tighten its pauses and lift the pace (`silenceremove=stop_periods=-1:stop_duration=0.16:stop_threshold=-38dB:stop_silence=0.15,rubberband=tempo=1.05`: 54.4 s became 47.8 s), add 0.25 s lead + 0.45 s tail of silence, then `align_full.py`.
+- Lessons: (1) a sitting cut-out must stand at the FRONT edge of its seat (seat z + 0.3) and the seats beside it hidden, or it intersects the cushions when it turns to face the camera; (2) a half-cylinder "fuselage" renders as a broken wedge: build cabins from flat walls; (3) wave ribbons must sit in front of any cut-open model (z beyond its radius) or they vanish inside it.

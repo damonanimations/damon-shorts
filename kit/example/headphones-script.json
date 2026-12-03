@@ -1,0 +1,32 @@
+{
+  "title": "How do noise-cancelling headphones delete sound? #shorts",
+  "voice": "ElevenLabs: Akira - Bright, Warm, Clear (user's file; pauses tightened, tempo x1.05)",
+  "own_audio": true,
+  "music": "bounce",
+  "sources": [
+    "Wikipedia, 'Active noise control': a noise-cancelling speaker emits a wave with the same amplitude but inverted phase (antiphase); destructive interference; most effective on low-frequency sounds",
+    "Sonos, 'How do noise-cancelling headphones work?': microphones identify the frequency and amplitude of outside sound and ANC creates the exact opposite wave (tug-of-war analogy); excels at low-frequency sounds like a plane's hum or an engine's drone; you'll still hear some muffled chatter",
+    "Built In, 'How does noise cancelling work?': anti-sound wave 180 degrees out of phase, played through the speakers in sync",
+    "How It Works (2022) / Bose history / AIN Online (2026): in 1978 Amar Bose, on a Swissair flight from Zurich to Boston, found the engine noise drowned out the airline headphones; he had a rough design by the time he landed"
+  ],
+  "lines": [
+    { "text": "Rex is blasting a leaf blower at Damon's head." },
+    { "text": "He can't hear it." },
+    { "text": "\"Headphones can't delete sound,\" says Rex." },
+    { "text": "\"Adding sound never makes things quieter.\"" },
+    { "text": "Wrong! Tiny microphones on the outside listen to the noise," },
+    { "text": "and a chip plays the exact opposite sound wave:" },
+    { "text": "a dip for every bump." },
+    { "text": "Bump plus dip equals flat. Silence!" },
+    { "text": "Like two equal teams in a tug of war: the rope doesn't move." },
+    { "text": "Or filling a hole with a pile of sand: nothing left over." },
+    { "text": "It works best on steady rumbles, like engines and buses." },
+    { "text": "Voices change too fast, so some still sneak through." },
+    { "text": "Here's the funny part:" },
+    { "text": "the inventor came up with it on a flight in nineteen seventy-eight,", "caps": "the | inventor | came up | with it | on a | flight | in | 1978@nineteen" },
+    { "text": "when the engines drowned out his free airline headphones." },
+    { "text": "So Rex cranked his leaf blower to max..." },
+    { "text": "and only deafened himself." },
+    { "text": "\"Quieter, huh?\" says Damon." }
+  ]
+}
