@@ -1,0 +1,27 @@
+{
+  "title": "How does a fridge stay cold in a warm kitchen? #shorts",
+  "voice": "ElevenLabs: Carl - Upbeat, Crisp, Friendly (user's file; pauses tightened, tempo x1.05)",
+  "own_audio": true,
+  "music": "bounce",
+  "sources": [
+    "Penn State EGEE 102, 'How a refrigerator works': refrigerant evaporates in the evaporator coils and absorbs heat from inside the fridge; the compressor makes it hotter than the kitchen; the condenser at the back gives the heat to the kitchen air",
+    "Danfoss, 'How a refrigerator works': a fridge transfers heat from inside to outside, which is why the back near the pipes feels warm",
+    "HowStuffWorks, 'How refrigerators work': evaporating liquid absorbs heat, like alcohol cooling your skin",
+    "Wikipedia / Scientific American (Dannen 1997): the Einstein-Szilard refrigerator, invented 1926, US patent 1,781,541 granted 11 Nov 1930",
+    "Thermodynamics: an open fridge only moves heat around the room and its compressor adds heat, so the room warms overall"
+  ],
+  "lines": [
+    { "text": "This fridge is freezing inside... and red-hot at the back." },
+    { "text": "\"It's broken,\" says Rex." },
+    { "text": "Nope. A fridge doesn't make cold. It moves heat." },
+    { "text": "A special liquid flows through pipes inside and evaporates," },
+    { "text": "soaking up the heat from your food, like sweat drying on your skin." },
+    { "text": "A pump squeezes that warm gas to the back," },
+    { "text": "and the coils dump the heat into your kitchen." },
+    { "text": "That hot back? That's the heat from your food!" },
+    { "text": "Here's the funny part: Albert Einstein once invented a fridge." },
+    { "text": "So Rex left the door open to cool down the kitchen..." },
+    { "text": "and made it hotter." },
+    { "text": "\"Now the kitchen's broken,\" says Damon." }
+  ]
+}

@@ -107,3 +107,11 @@ From a frame-by-frame study of a Short in this same style that got 1M views ("Wh
 
 - Own-voice workflow: the user generates the script in ElevenLabs and sends an MP3. Tighten its pauses and lift the pace (`silenceremove=stop_periods=-1:stop_duration=0.16:stop_threshold=-38dB:stop_silence=0.15,rubberband=tempo=1.05`: 54.4 s became 47.8 s), add 0.25 s lead + 0.45 s tail of silence, then `align_full.py`.
 - Lessons: (1) a sitting cut-out must stand at the FRONT edge of its seat (seat z + 0.3) and the seats beside it hidden, or it intersects the cushions when it turns to face the camera; (2) a half-cylinder "fuselage" renders as a broken wedge: build cabins from flat walls; (3) wave ribbons must sit in front of any cut-open model (z beyond its radius) or they vanish inside it.
+
+## Fridge (4 Dec 2026)
+
+| file | copy to | what it adds |
+|---|---|---|
+| `fridge.js` | `src/core/fridge.js` | everything in PROFILE (front -x, back +x): `fridge()` (`.set({ door, fog, hot })`: icy fog out of the front, glowing red condenser coils + heat shimmer at the back, door hinged on the far side so it never blocks the camera), `fridgeXray()` (cut-away loop: food heat specks into the evaporator, compressor throbs, dots turn red, coils dump heat out the back; `.set({ flow, absorb, squeeze, dump, food })`), `thermo()` (wall thermometer, `.set(k)`), `patentDesk(E)` (1930 study: chalkboard + pinned patent drawing; no real person shown) |
+
+- Lessons: (1) a fridge seen dead side-on reads as a box: angle the camera to the front (yaw about -0.4) so the lit, open fridge reads, and let the back's glow light up the character beside it; (2) wall props in the kitchen must sit below the upper cabinets (y < 2.1) and away from the open door's sightline, or QA flags them as blocked; (3) a desk lamp light close to a paper prop blows it out: keep lights 0.6 m+ away and bloomThreshold near 0.97 for paper.
