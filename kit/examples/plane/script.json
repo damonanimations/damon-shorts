@@ -1,0 +1,29 @@
+{
+  "title": "How does a plane that heavy stay in the air? #shorts",
+  "voice": "ElevenLabs: Akira - Bright, Warm, Clear & Friendly (eleven_v4; pauses tightened)",
+  "own_audio": true,
+  "music": "bounce",
+  "sources": [
+    "Scientific American, 'No one can explain why planes stay in the air': a wing keeps a plane up by pushing air down; by Newton's third law the air pushes the wing up (lift); like tilting your hand out of a moving car",
+    "NASA Glenn, 'Angle of attack': tilt your hand up out of a fast car window and it rises; the greater the angle of attack, the greater the lift",
+    "Smithsonian NASM, How Things Fly, 'Subsonic wings': faster airflow increases the pressure difference and the lifting force",
+    "Boeing / FlightGlobal (2010): in the 787 ultimate-load test the wings were flexed upward about 7.6 m (25 ft) at 150% of the most extreme in-service loads"
+  ],
+  "lines": [
+    { "text": "Rex is hanging off a jumbo jet's wheel..." },
+    { "text": "and it's still taking off!" },
+    { "text": "\"Metal that heavy can't fly,\" says Rex." },
+    { "text": "Wrong! The wings are tilted," },
+    { "text": "so they shove tonnes of air down," },
+    { "text": "and the air shoves the plane back up." },
+    { "text": "Stick your hand out a car window and tilt it. Same thing!" },
+    { "text": "The faster you go, the harder the push." },
+    { "text": "That's why the engines blast it down the runway first." },
+    { "text": "Here's the funny part:" },
+    { "text": "in one test, a jet's wings were bent up almost eight metres..." },
+    { "text": "and they didn't snap." },
+    { "text": "Meanwhile, the wheels folded up into the plane." },
+    { "text": "With Rex still on them." },
+    { "text": "\"I don't wanna say I told you so... but I told you so,\" says Damon." }
+  ]
+}

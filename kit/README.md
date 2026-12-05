@@ -126,3 +126,9 @@ Full notes: "claude/monetization-playbook.md" in the claude.ai "Youtube" project
 6. Value: one real fact the viewer didn't know + one laugh. Facts stay sourced.
 7. Title = the plain question; say that phrase aloud early; natural description; few hashtags.
 8. Quality over volume; never delete and re-upload a flop; posting time doesn't matter.
+
+## Plane lessons (2026-12-05)
+- Hanging characters: `markToon(rex, { airborne: true })` and pin him to a point on the model (`J.nosePt`) with a fixed drop, so he moves with the jet.
+- Shoot hanging shots from below with the sky behind the character; a ground-level camera makes him look like he's standing.
+- Keep a character's points in the camera framing for every shot he's in, or `fitCam` crops him.
+- Big jets hide things: film gear and nose from the front quarter, never past an engine nacelle.
