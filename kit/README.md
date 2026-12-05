@@ -115,3 +115,14 @@ From a frame-by-frame study of a Short in this same style that got 1M views ("Wh
 | `fridge.js` | `src/core/fridge.js` | everything in PROFILE (front -x, back +x): `fridge()` (`.set({ door, fog, hot })`: icy fog out of the front, glowing red condenser coils + heat shimmer at the back, door hinged on the far side so it never blocks the camera), `fridgeXray()` (cut-away loop: food heat specks into the evaporator, compressor throbs, dots turn red, coils dump heat out the back; `.set({ flow, absorb, squeeze, dump, food })`), `thermo()` (wall thermometer, `.set(k)`), `patentDesk(E)` (1930 study: chalkboard + pinned patent drawing; no real person shown) |
 
 - Lessons: (1) a fridge seen dead side-on reads as a box: angle the camera to the front (yaw about -0.4) so the lit, open fridge reads, and let the back's glow light up the character beside it; (2) wall props in the kitchen must sit below the upper cabinets (y < 2.1) and away from the open door's sightline, or QA flags them as blocked; (3) a desk lamp light close to a paper prop blows it out: keep lights 0.6 m+ away and bloomThreshold near 0.97 for paper.
+
+## Channel rules from the monetization playbook (5 Dec 2026) — apply to EVERY video
+Full notes: "claude/monetization-playbook.md" in the claude.ai "Youtube" project.
+1. Frame 1 = the danger / surprise / rule-breaking thing ALREADY happening, characters big. Never a character standing next to an object (fridge 55.5% vs headphones 66.6%).
+2. Opening line leads with the weird part, not the known part.
+3. A new idea every 10-15 s (new place, reveal or gag), not just a new angle.
+4. Fix one thing at a time: low stayed-to-watch -> change only the hook; low avg % viewed -> change only the script/pacing. Keep the voice fixed while testing (Akira).
+5. Keep the fingerprint every time: Damon + Rex, "Here's the funny part", Rex proven wrong, bookend final shot, our sound set, our own jokes.
+6. Value: one real fact the viewer didn't know + one laugh. Facts stay sourced.
+7. Title = the plain question; say that phrase aloud early; natural description; few hashtags.
+8. Quality over volume; never delete and re-upload a flop; posting time doesn't matter.
