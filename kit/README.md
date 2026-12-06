@@ -132,3 +132,11 @@ Full notes: "claude/monetization-playbook.md" in the claude.ai "Youtube" project
 - Shoot hanging shots from below with the sky behind the character; a ground-level camera makes him look like he's standing.
 - Keep a character's points in the camera framing for every shot he's in, or `fitCam` crops him.
 - Big jets hide things: film gear and nose from the front quarter, never past an engine nacelle.
+
+## Fizz lessons (2026-12-06)
+- Bleeped swear: keep the raw take as data/narration_raw.wav, find the word by energy (the "f" fricative is quiet high-frequency hiss before the vowel), mute from the vowel onset to the end of the word and lay a 1 kHz tone at the voice's RMS there. Caption it with `caps` and an anchor: `"What the | F#%K!" @fuck` (asterisks are stripped by captions.js).
+- Keep the user's natural spacing on ElevenLabs takes when they ask: pad only, no silenceremove.
+- Props held by toons: draw them in 2D with holdR, then find world points with `toonPt(toon, cx, cy)` (after .face) to attach 3D effects (spray, straw).
+- A 3D straw/rod in front of a cut-out: offset its ends ~5-9 cm toward the camera so the head doesn't swallow it.
+- Factory conveyors: solve the belt phase so a bottle sits exactly under the machine at the cue word.
+- sound_check allows at most 1 multi-note chime: "bubbles" and "sparkle" both count; use "sizzle" for fizz.
