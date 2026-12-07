@@ -1,0 +1,72 @@
+{
+  "title": "How do texts reach you from across the world? #shorts",
+  "voice": "ElevenLabs: Akira (eleven_v4; user's file, natural spacing kept)",
+  "own_audio": true,
+  "music": "bounce",
+  "sources": [
+    "UN News (Feb 2026): about 99% of international internet traffic goes through submarine cables; over 500 commercial cables",
+    "TeleGeography (2023 mythbusting): confirms submarine cables carry over 99% of intercontinental data traffic",
+    "APNIC 'Submarine Cables 101': near shore cables are buried under the seabed; in the deep sea they lie directly on the ocean floor; lasers fire down thin glass fibres",
+    "EarthDate 'Light Speed, Under the Sea': optical fibres are about the diameter of a human hair and carry pulses of light",
+    "Light in optical fibre travels at roughly 200,000 km/s (about two-thirds of c), so half the planet (~20,000 km) takes about 0.1 s"
+  ],
+  "lines": [
+    {
+      "text": "\"I CAN'T get away from this guy!\""
+    },
+    {
+      "text": "Damon flew across the WORLD to escape Rex..."
+    },
+    {
+      "text": "and Rex is STILL texting him."
+    },
+    {
+      "text": "Rex even explains it:"
+    },
+    {
+      "text": "\"lol, it's satellites, genius.\""
+    },
+    {
+      "text": "WRONG!"
+    },
+    {
+      "text": "Your text leaves your phone as radio waves,"
+    },
+    {
+      "text": "to the nearest tower."
+    },
+    {
+      "text": "It gets chopped into tiny packets..."
+    },
+    {
+      "text": "and then it dives UNDER the ocean!"
+    },
+    {
+      "text": "Almost every message between continents travels through cables on the sea floor,"
+    },
+    {
+      "text": "as flashes of light inside glass threads about as thin as a hair."
+    },
+    {
+      "text": "Light is so fast,"
+    },
+    {
+      "text": "it crosses the planet in about a tenth of a second."
+    },
+    {
+      "text": "Then a tower on the other side beams it to your phone,"
+    },
+    {
+      "text": "and the packets snap back together."
+    },
+    {
+      "text": "So Damon texted back:"
+    },
+    {
+      "text": "\"lol, it's CABLES, genius.\""
+    },
+    {
+      "text": "Then he blocked him."
+    }
+  ]
+}

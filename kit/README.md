@@ -140,3 +140,11 @@ Full notes: "claude/monetization-playbook.md" in the claude.ai "Youtube" project
 - A 3D straw/rod in front of a cut-out: offset its ends ~5-9 cm toward the camera so the head doesn't swallow it.
 - Factory conveyors: solve the belt phase so a bottle sits exactly under the machine at the cue word.
 - sound_check allows at most 1 multi-note chime: "bubbles" and "sparkle" both count; use "sizzle" for fizz.
+
+## Texts lessons (2026-12-07)
+- texts.js: beach, underwater (cable + pulses + fish + coral + a big shark), chatPhone (readable chat UI + BLOCKED stamp), bubbleSign, globe (pins, route, plane, timer), tower, rings, packets, cableCut (with a hair for scale).
+- Chat bubble billboards must use alphaTest (not transparent/depthWrite false) or the ink pass draws outlines of things behind them through the bubble.
+- Keep floating bubbles below the caption band: frame the character lower (box y0 1200) and put the bubble ~0.4 m above the head.
+- Objects shared between shots (the jet) must be hidden in every other shot's reset; a frame rendered on its own starts from defaults, not the previous shot.
+- Lathe-built bodies (the shark): colour by vertex position (vertexColors) rather than a gradient map; lathe UVs make "top" hard to aim.
+- mix.py cue names: no 'buzz' or 'splash' — use chug / plop + whoosh.
