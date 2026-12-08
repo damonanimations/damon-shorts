@@ -24,7 +24,7 @@ If it doesn't hold up, use a different true twist on the same topic. Keep the gl
 | [ ] | Steel ships | How does a giant steel ship float? | Why a heavy ship floats when a steel bolt sinks | The same steel squashed into a solid block would sink straight away: a hull is mostly air |
 | [ ] | Toilets | Where does it all go when you flush? | How the flush works and what stops the smell coming back | The bend under every toilet holds a plug of water that blocks sewer smells, patented in 1775 |
 | [ ] | Elevators | How does a lift know which floor to stop at? | How it senses floors and why the cable snapping isn't a disaster | The inventor of the elevator safety brake proved it by having the rope cut while he stood on the platform |
-| [ ] | Automatic doors | How do automatic doors know you're coming? | What kind of sensor sees you | Many use radar, the same Doppler trick as a speed gun |
+| [x] 2026-12-08 | Automatic doors | How do automatic doors know you're coming? | What kind of sensor sees you | Many use radar, the same Doppler trick as a speed gun |
 | [ ] | Airbags | How does an airbag inflate that fast? | How the car knows it crashed and fills the bag | It fills in about 30 milliseconds, faster than you can blink |
 | [ ] | Barcodes | How does a barcode scanner know the price? | What the stripes really say | The first product ever scanned at a checkout, in 1974, was a pack of chewing gum |
 | [ ] | Ballpoint pens | How does a pen write without leaking? | How the tiny ball spreads the ink | The little hole in many pen caps is there so someone who swallows one can still breathe |
