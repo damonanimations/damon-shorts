@@ -16,7 +16,7 @@ for li, ln in enumerate(S['lines']):
 sr, x = wavfile.read(P / 'data/narration.wav'); x = x.astype(np.float32); x = x.mean(1) if x.ndim > 1 else x
 dur = len(x) / sr; x = resample_poly(x, 16000, sr) if sr != 16000 else x; x = x / (np.abs(x).max() + 1e-9) * 0.8
 pcm = (x * 32767).astype(np.int16)
-ALIASES = {"damon's": 'D EY M AH N Z', 'damons': 'D EY M AH N Z', 'deafened': 'D EH F AH N D'}
+ALIASES = {"bat's": 'B AE T S', "damon's": 'D EY M AH N Z', 'damons': 'D EY M AH N Z', 'deafened': 'D EH F AH N D'}
 d = Decoder()
 for t in {p for _, _, ps in toks for p in ps}:
     if d.lookup_word(t) is None:

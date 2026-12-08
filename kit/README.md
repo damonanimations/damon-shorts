@@ -156,3 +156,9 @@ Full notes: "claude/monetization-playbook.md" in the claude.ai "Youtube" project
 - Telephoto (fov ~30) from far away makes a background (the entrance doors) look big behind a close subject.
 - A gauge or prop behind a steering wheel is invisible from the driver's view: put it on the centre console.
 - Speech bubbles in tight shots: keep them on the side away from props (steering wheel, windshield frame), clear of the caption band, w ~0.7 m.
+
+## Doors lessons (2026-12-08)
+- doors.js: supermarket shopfront with sliding glass doors, sensor box + LED, radar shells, echo rings, IR curtain; windy 1950s Texas street (sepia) with a swing door, dust and tumbleweeds.
+- "Invisible" character: Toon.mat is transparent, so fade with toon.mat.opacity (reset to 1 in every shot).
+- Translucent shells read poorly against bright daylight; keep normal blending, a saturated colour and a bright rim ring.
+- mix.py has no 'rumble': use repeated 'whoosh' for wind. align_full.py needs ALIASES for possessives like "bat's".

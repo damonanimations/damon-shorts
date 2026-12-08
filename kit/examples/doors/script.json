@@ -1,0 +1,67 @@
+{
+  "title": "How do automatic doors know you're coming? #shorts",
+  "voice": "ElevenLabs: Akira (eleven_v4, s35 sim75; user's file, natural spacing kept)",
+  "own_audio": true,
+  "music": "bounce",
+  "sources": [
+    "Opening sensors for automatic sliding doors: a microwave (Doppler radar) activation sensor detects movement toward the door; it only fires on motion, so a person standing still in the field is invisible (studiomatrx guide; CDVI: stand perfectly still in a microwave/IR field and the sensor deactivates)",
+    "Safety sensors: active-infrared presence curtains across the threshold; if any beam is broken the door holds open or reverses (studiomatrx; Pepperl+Fuchs MotionScan radar + infrared; ASSA ABLOY opening + safety sensors)",
+    "Horton Automatics: Lew Hewitt and Dee Horton invented the automatic sliding door in the mid-1950s (1954) because wind made swing doors difficult to operate in Corpus Christi, Texas; first one installed 1960"
+  ],
+  "lines": [
+    {
+      "text": "This door can't see Rex..."
+    },
+    {
+      "text": "and he's standing RIGHT in front of it."
+    },
+    {
+      "text": "Then Damon walks up, and it flies open."
+    },
+    {
+      "text": "Rex is fuming: \"It's broken. Obviously.\""
+    },
+    {
+      "text": "WRONG!"
+    },
+    {
+      "text": "See that little box above the door?"
+    },
+    {
+      "text": "It's firing invisible radar waves at you, like a bat's echo."
+    },
+    {
+      "text": "When you move, the echo changes,"
+    },
+    {
+      "text": "and the door goes: someone's coming!"
+    },
+    {
+      "text": "But stand perfectly still..."
+    },
+    {
+      "text": "and the echo stays exactly the same."
+    },
+    {
+      "text": "To the door, Rex basically doesn't exist."
+    },
+    {
+      "text": "Then a second sensor shines a curtain of infrared beams across the doorway,"
+    },
+    {
+      "text": "so if you stop halfway, the door won't close on you."
+    },
+    {
+      "text": "Here's the funny part:"
+    },
+    {
+      "text": "the automatic sliding door was invented because the wind in one Texas town made normal doors too hard to open."
+    },
+    {
+      "text": "So now Rex has a new trick..."
+    },
+    {
+      "text": "he dances his way into every shop."
+    }
+  ]
+}
