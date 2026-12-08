@@ -148,3 +148,11 @@ Full notes: "claude/monetization-playbook.md" in the claude.ai "Youtube" project
 - Objects shared between shots (the jet) must be hidden in every other shot's reset; a frame rendered on its own starts from defaults, not the previous shot.
 - Lathe-built bodies (the shark): colour by vertex position (vertexColors) rather than a gradient map; lathe UVs make "top" hard to aim.
 - mix.py cue names: no 'buzz' or 'splash' — use chug / plop + whoosh.
+
+## Mall lessons (2026-12-08)
+- Hook rule from the numbers: fizz kept 80% of the people who stayed (35 s of 43.6) but only 55.5% stayed; texts 52.4%; headphones 66.6%. The body works; the first 2 s decide it. Open on something that looks impossible in frame 1 (headphones: leaf blower, can't hear it), not on emotion or an ordinary action.
+- mall.js: mall atrium (night mode), convertible car (hood/battery/fuel gauge/sealed cap), dock (roller door, people door, freight lift cut-away), checklist card, ghost outline.
+- Seated toon in an open car: legs 'sit', at(seat - 0.39 m), markToon ground = that height, and include the feet point in the framing so QA sees the whole toon.
+- Telephoto (fov ~30) from far away makes a background (the entrance doors) look big behind a close subject.
+- A gauge or prop behind a steering wheel is invisible from the driver's view: put it on the centre console.
+- Speech bubbles in tight shots: keep them on the side away from props (steering wheel, windshield frame), clear of the caption band, w ~0.7 m.
