@@ -1,0 +1,66 @@
+{
+  "title": "Can your phone really blow up a petrol station? #shorts",
+  "voice": "ElevenLabs: Akira (eleven_v4, s35 sim75; user's file, natural spacing kept)",
+  "own_audio": true,
+  "music": "none",
+  "sources": [
+    "Petroleum Equipment Institute (via IEEE Spectrum, HowStuffWorks): no documented case of a cell phone causing a fire at a gas station",
+    "MythBusters (2010) could not ignite petrol vapour with a mobile phone in a fume-filled chamber",
+    "PEI / ABC News: static electricity is the real culprit in refuelling fires; charge builds up getting in and out of the vehicle (fire marshal Jim Farr); touching the nozzle can spark and ignite vapour",
+    "Fire marshal Jim Farr: up to ~60,000 volts of static from getting in and out of a vehicle (script says 'thousands of volts')",
+    "GSMA / Australian Transport Safety Bureau 'Static Fires at Retail Petrol Stations': phone-fire stories unverified; follow station rules anyway"
+  ],
+  "lines": [
+    {
+      "text": "Rex thinks this phone is about to blow up the whole petrol station."
+    },
+    {
+      "text": "But Damon just keeps texting."
+    },
+    {
+      "text": "\"Put it AWAY! You'll kill us ALL!\""
+    },
+    {
+      "text": "WRONG!"
+    },
+    {
+      "text": "The fuel-pump experts have never found a single fire started by a phone at a petrol station."
+    },
+    {
+      "text": "MythBusters even tried to blow one up in a box full of petrol fumes..."
+    },
+    {
+      "text": "nothing."
+    },
+    {
+      "text": "So what's the real danger?"
+    },
+    {
+      "text": "YOU."
+    },
+    {
+      "text": "Every time you slide in and out of your car seat,"
+    },
+    {
+      "text": "your body can build up thousands of volts of static."
+    },
+    {
+      "text": "Touch the metal nozzle, and SNAP!"
+    },
+    {
+      "text": "One tiny spark can light the fumes."
+    },
+    {
+      "text": "So Rex hops back in his car to stay \"safe\"..."
+    },
+    {
+      "text": "climbs out, grabs the nozzle..."
+    },
+    {
+      "text": "SNAP!"
+    },
+    {
+      "text": "\"Still think it's the phone?\""
+    }
+  ]
+}

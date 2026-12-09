@@ -167,3 +167,8 @@ Full notes: "claude/monetization-playbook.md" in the claude.ai "Youtube" project
 - NO background music bed: set "music": "none" in script.json (sound effects + voice only).
 - Ishaan posts the videos himself from the YouTube app and adds a trending song from the Shorts audio library muted to 0%. So: hand him the MP4 + title/description/tags; don't upload unless he asks.
 - Testing a myth-busting niche next (Rex believes the myth, Damon tests it).
+
+## station.js (petrol myth, 2026-12-09)
+- forecourt(E): canopy, pump island (z 2.1), pumps at x ±1.75 with NO MOBILE PHONES signs on the -z (car) face, shop, pylon, bin. Pumps sit between a +z camera and the car: shoot nozzle/flap shots from the side (yaw about -1.2) and hide pump B + the near canopy column for wide shots.
+- nozzle(), spark(), crackles(), fumes() (ignite = orange flash), card(title, big), chamber() (phone in a glass box of fumes).
+- Myth-busting format: Rex believes the myth, Damon says WRONG straight after Rex's shout, the real danger lands as the twist, Rex is caught by it at the payoff, Damon smirks on the last line (no spoken attribution).
