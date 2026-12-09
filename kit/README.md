@@ -162,3 +162,8 @@ Full notes: "claude/monetization-playbook.md" in the claude.ai "Youtube" project
 - "Invisible" character: Toon.mat is transparent, so fade with toon.mat.opacity (reset to 1 in every shot).
 - Translucent shells read poorly against bright daylight; keep normal blending, a saturated colour and a bright rim ring.
 - mix.py has no 'rumble': use repeated 'whoosh' for wind. align_full.py needs ALIASES for possessives like "bat's".
+
+## Standing rules (from Ishaan, 2026-12-09)
+- NO background music bed: set "music": "none" in script.json (sound effects + voice only).
+- Ishaan posts the videos himself from the YouTube app and adds a trending song from the Shorts audio library muted to 0%. So: hand him the MP4 + title/description/tags; don't upload unless he asks.
+- Testing a myth-busting niche next (Rex believes the myth, Damon tests it).
