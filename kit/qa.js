@@ -71,7 +71,7 @@ export function qa(id, scene, cam, { details = [], ignore = [], capOK = [] } = {
     if (L.x > b.min.x + e && L.x < b.max.x - e && L.y > b.min.y + e && L.y < b.max.y - e && L.z > b.min.z + e && L.z < b.max.z - e) { F(`camera inside ${m.name || m.parent?.name || m.geometry.type} (cam ${cam.position.x.toFixed(2)}, ${cam.position.y.toFixed(2)}, ${cam.position.z.toFixed(2)}; mesh at ${m.getWorldPosition(new THREE.Vector3()).toArray().map((v) => v.toFixed(2)).join(', ')})`); break; } } }
   for (const tn of toons) {
     const nm = tn.qaName || 'character', s = toonSamples(tn); if (!s.pts.length) continue;
-    const [u0, v0, u1, v1] = s.bb, corners = [[u0, v0], [u1, v0], [u0, v1], [u1, v1], [(u0 + u1) / 2, v0], [(u0 + u1) / 2, v1], [u0, (v0 + v1) / 2], [u1, (v0 + v1) / 2]].map(([u, v]) => toPx(toonWorld(tn, u, v), cam));
+    const [u0, v0, u1, v1] = s.bb, corners = [[u0, v0], [u1, v0], [u0, v1], [u1, v1], [(u0 + u1) / 2, v0], [(u0 + u1) / 2, v1], [u0, (v0 + v1) / 2], [u1, (v0 + v1) / 2]].map(([u, v]) => toonWorld(tn, u, v)).filter((w) => tn.qaBuryY == null || w.y > tn.qaBuryY).map((w) => toPx(w, cam));   // qaBuryY: parts below this height are buried (rice, water) and may leave the frame
     const inF = corners.filter((p) => !p.behind && p.x >= 0 && p.x <= QA.W && p.y >= 0 && p.y <= QA.H).length;
     if (inF > 0 && inF < corners.length) F(`${nm} partly outside the frame (${corners.filter((p) => p.behind || p.x < 0 || p.x > QA.W || p.y < 0 || p.y > QA.H).map((p) => `${p.x | 0},${p.y | 0}`).join(' ')})`);
     if (inF > 0) { const head = [[u0, v0], [u1, v0], [u0, v0 + (v1 - v0) * 0.3], [u1, v0 + (v1 - v0) * 0.3]].map(([u, v]) => toPx(toonWorld(tn, u, v), cam));

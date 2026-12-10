@@ -172,3 +172,9 @@ Full notes: "claude/monetization-playbook.md" in the claude.ai "Youtube" project
 - forecourt(E): canopy, pump island (z 2.1), pumps at x ±1.75 with NO MOBILE PHONES signs on the -z (car) face, shop, pylon, bin. Pumps sit between a +z camera and the car: shoot nozzle/flap shots from the side (yaw about -1.2) and hide pump B + the near canopy column for wide shots.
 - nozzle(), spark(), crackles(), fumes() (ignite = orange flash), card(title, big), chamber() (phone in a glass box of fumes).
 - Myth-busting format: Rex believes the myth, Damon says WRONG straight after Rex's shout, the real danger lands as the twist, Rex is caught by it at the payoff, Damon smirks on the last line (no spoken attribution).
+
+## rice.js (rice myth, 2026-12-10)
+- bedroom(E): Rex's room filled with rice; setLevel(h), stream.set(k,t) pours through the window, spray.set(c,k,t) for digging.
+- phoneProp(caseCol), plug(), portXray() (rotate x -90 deg so the port faces the camera), fan(), drops().
+- qa.js: toon.qaBuryY = height below which a character is buried (rice/water); those parts may leave the frame without failing QA.
+- Framing lesson: fitCam fits the WIDEST constraint; for a big face in frame 1, keep the pts narrow (w 0.3) and the person close to camera with the set behind.

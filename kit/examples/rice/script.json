@@ -1,0 +1,29 @@
+{
+  "title": "Does putting a wet phone in rice actually work? #shorts",
+  "voice": "ElevenLabs: Akira (eleven_v4, s50 sim75; user's file, natural spacing kept)",
+  "own_audio": true,
+  "music": "none",
+  "sources": [
+    "Apple Support, 'If you see a liquid-detection alert on your iPhone' (updated Feb 2024): don't put your iPhone in a bag of rice; small particles of rice could damage it",
+    "Apple Support: tap the iPhone gently against your hand with the connector facing down to remove excess liquid, then leave it in a dry area with some airflow; it may take up to a day to fully dry",
+    "Coverage: Macworld, 9to5Mac, NPR, CBS News (Feb 2024)"
+  ],
+  "lines": [
+    { "text": "Rex filled his ENTIRE room with rice..." },
+    { "text": "to save ONE phone." },
+    { "text": "\"Hang on, buddy! The rice will suck the water out!\"" },
+    { "text": "WRONG!" },
+    { "text": "Apple straight up tells you: DON'T put your phone in rice!" },
+    { "text": "Tiny bits of rice can get stuck inside the charging port..." },
+    { "text": "and actually damage it." },
+    { "text": "So what does Damon do with HIS wet phone?" },
+    { "text": "Taps it gently, port facing down, to shake the water out..." },
+    { "text": "then just leaves it somewhere dry, with a bit of airflow." },
+    { "text": "That's it!" },
+    { "text": "It can take up to a day... but that's the whole trick." },
+    { "text": "Meanwhile, Rex finally digs his phone out..." },
+    { "text": "plugs it in..." },
+    { "text": "nothing. The port is PACKED with rice." },
+    { "text": "\"Should've just left it on the table.\"" }
+  ]
+}
