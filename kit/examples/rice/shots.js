@@ -37,7 +37,7 @@ export function buildShots(E) {
   const B = blueprint(E), xs = B.scene; B.waterline(false);
   const PX = RC.portXray(); PX.rotation.x = -Math.PI / 2; xs.add(PX);
   const PXP = (sx = 2.6, y0 = -1.4, y1 = 1.6) => [V3(-sx, y0, 0), V3(sx, y0, 0), V3(-sx, y1, 0), V3(sx, y1, 0)];
-  const RP = RC.phoneProp('#E07A2E'); bs.add(RP); const PL = RC.plug(); bs.add(PL);
+  const RP = RC.phoneProp('#1C1C22'); bs.add(RP); const PL = RC.plug(); bs.add(PL);
   const RDR = RC.drops(8); bs.add(RDR);
   const TOP = 0.78, DPH = RC.phoneProp(); ks.add(DPH); DPH.position.set(0.3, TOP + 0.43, 0.72); DPH.rotation.set(-0.12, -0.35, 0); DPH.set({ lit: 1 });
   const FAN = RC.fan(); ks.add(FAN); FAN.position.set(-0.32, TOP, 0.72); FAN.rotation.y = 0.2;
@@ -184,7 +184,7 @@ export function buildShots(E) {
     add({ id: 'S10', at: s0, trans: 'cut', note: 'Damon\'s phone stands on the table next to a little desk fan blowing a gentle breeze across it', draw(lt, d, t, blit) {
       gt = t; reset(); DPH.set({ lit: 1, wet: 1, t });
       const pts = [...DPH.pts(), V3(-0.5, TOP, 0.72), V3(-0.5, TOP + 0.55, 0.72), V3(0.6, TOP, 0.72)];
-      const c = orbit(pts, [0.25, 0.1], [0.12, 0.08], 44, [100, 900, 980, 1800]);
+      const c = orbit(pts, [0.45, 0.05], [0.16, 0.06], 44, [160, 960, 920, 1760], [60, 880, 1020, 1840]);
       const k = mv(lt, d); shoot('S10', ks, c.from, c.to, c.at, c.at2, k, { ...DAY, fov: 44 }, []); blit();
     } });
     cue(cut(9) + 0.1, 'whoosh', { gain: 0.25 }); }
@@ -202,8 +202,8 @@ export function buildShots(E) {
   { const s0 = cut(11), wdy = Wd('day', 11);
     add({ id: 'S12', at: s0, trans: 'cut', note: 'the phone drying by the fan; a card pops up: DRYING TIME, 1 DAY (up to)', draw(lt, d, t, blit) {
       gt = t; reset(); DPH.set({ lit: 1, wet: 0, t });
-      const CP = V3(0.95, TOP + 0.75, 0.72);
-      const pts = [...DPH.pts(), V3(-0.5, TOP, 0.72), CP.clone().add(V3(0.5, 0.45, 0)), CP.clone().add(V3(0.5, -0.45, 0))];
+      const CP = V3(1.05, TOP + 0.62, 0.95);
+      const pts = [...DPH.pts(), V3(-0.5, TOP, 0.72), CP.clone().add(V3(0.62, 0.5, 0)), CP.clone().add(V3(0.62, -0.5, 0))];
       const c = orbit(pts, [0.05, -0.05], [0.1, 0.08], 44, [80, 900, 1000, 1800]);
       const k = mv(lt, d); shoot('S12', ks, c.from, c.to, c.at, c.at2, k, { ...DAY, fov: 44, pre: (cm) => { cDay.position.copy(CP); cDay.show(pop(t, wdy - 0.15, 0.25)); cDay.face(cm); } }, []); blit();
     } });

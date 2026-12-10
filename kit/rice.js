@@ -151,7 +151,7 @@ export function portXray() {
   for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(grainGeo(7), gm); m.userData.noSolid = true; g.add(m);
     const end = V3(-0.7 + rnd(i * 3) * 1.4, 0.12 + rnd(i * 7) * 0.45, (rnd(i * 11) - 0.5) * 0.25), start = V3((rnd(i * 13) - 0.5) * 5, -2.6 - rnd(i * 17) * 1.5, 1.2 + rnd(i * 19) * 1.2);
     grains.push({ m, end, start, d: rnd(i * 23) * 0.5, rot: V3(rnd(i) * 6, rnd(i + 1) * 6, rnd(i + 2) * 6) }); }
-  const label = (txt) => { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#BFE8FF'; x.font = '900 64px Inter'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 256, 64);
+  const label = (txt) => { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#BFE8FF'; x.font = '900 52px Inter'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 256, 64);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.33), new THREE.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false, depthWrite: false })); m.userData.noSolid = true; return m; };
   const lab = label('CHARGING PORT'); lab.position.set(0, -0.3, 0.75); lab.rotation.x = Math.PI / 2; g.add(lab);
   g.set = ({ k = 0, dmg = 0, t = 0 } = {}) => {
@@ -173,9 +173,9 @@ export function fan() {
   const blades = new THREE.Group(); blades.position.y = 0.04; hd.add(blades);
   for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.01, 0.15), mat({ color: '#BFE8FF', roughness: 0.3 })); b.position.set(Math.sin(i * 2.09) * 0.08, 0, Math.cos(i * 2.09) * 0.08); b.rotation.y = i * 2.09; blades.add(b); }
   const sm = new THREE.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: 0.6, toneMapped: false, depthWrite: false }), streaks = [];
-  for (let i = 0; i < 6; i++) { const s = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.012, 0.012), sm.clone()); s.userData.noSolid = true; s.castShadow = false; g.add(s); streaks.push(s); }
+  for (let i = 0; i < 6; i++) { const s = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.022, 0.022), sm.clone()); s.userData.noSolid = true; s.castShadow = false; g.add(s); streaks.push(s); }
   g.traverse((o) => { if (o.isMesh) o.userData.noSolid = true; });
-  g.set = ({ on = 1, t = 0 } = {}) => { blades.rotation.y = t * 22 * on; streaks.forEach((s, i) => { const ph = (t * 1.3 + i / 6) % 1; s.visible = on > 0; s.position.set(0.2 + ph * 0.9, 0.36 + Math.sin(i * 1.7) * 0.1, Math.cos(i * 2.3) * 0.1); s.material.opacity = 0.7 * Math.sin(ph * Math.PI); }); };
+  g.set = ({ on = 1, t = 0 } = {}) => { blades.rotation.y = t * 22 * on; streaks.forEach((s, i) => { const ph = (t * 1.3 + i / 6) % 1; s.visible = on > 0; s.position.set(0.2 + ph * 0.9, 0.36 + Math.sin(i * 1.7) * 0.1, Math.cos(i * 2.3) * 0.1); s.material.opacity = 0.95 * Math.sin(ph * Math.PI); }); };
   g.set({});
   return g;
 }
