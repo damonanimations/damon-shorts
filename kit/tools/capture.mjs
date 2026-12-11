@@ -88,7 +88,8 @@ else {
       console.log(bad || P.logs.length ? 'CHECK FAILED' : 'CHECK OK');
     } else if (mode === 'qa') {
       const step = +(rest[0] || 0.1); let n = 0, frames = 0; const seen = new Map();
-      for (let t = 0; t < dur; t += step) { frames++; const f = await P.ev(`OP.qa(${t.toFixed(3)})`); for (const m of f) { n++; console.log('FAIL ' + m); } }
+      const qa0 = +(rest[1] || 0), qa1 = Math.min(dur, +(rest[2] || dur));   // optional range: qa <step> <from> <to>
+      for (let t = qa0; t < qa1; t += step) { frames++; const f = await P.ev(`OP.qa(${t.toFixed(3)})`); for (const m of f) { n++; console.log('FAIL ' + m); } }
       if (P.logs.length) console.log(P.logs.join('\n'));
       console.log(`QA: ${frames} frames checked every ${step} s, ${n} failures` + (n ? '' : ' - QA PASSED'));
     } else if (mode === 'eval') { console.log(JSON.stringify(await P.ev(rest.join(' ')), null, 1));

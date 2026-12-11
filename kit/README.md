@@ -178,3 +178,9 @@ Full notes: "claude/monetization-playbook.md" in the claude.ai "Youtube" project
 - phoneProp(caseCol), plug(), portXray() (rotate x -90 deg so the port faces the camera), fan(), drops().
 - qa.js: toon.qaBuryY = height below which a character is buried (rice/water); those parts may leave the frame without failing QA.
 - Framing lesson: fitCam fits the WIDEST constraint; for a big face in frame 1, keep the pts narrow (w 0.3) and the person close to camera with the set behind.
+
+## cabin.js (plane-door myth, 2026-12-11)
+- cabin(E): airliner interior, plug door in the left wall with lever, EXIT sign, .door.set({handle,inward,swing,strain}), .ground(on) shows airstairs/tarmac; skyHigh(E); doorXray(); tubXray(); driveway(E) with .pile(k) bag mountain; bags2D/juice2D hand props.
+- Tight interiors: fitCam pushes the camera through walls. Hand-place cabin cameras (M(from,to,at)) near the ceiling (y ~2.1, clear of the bins) looking down, so faces sit ABOVE the caption band (y 700-862) and seated people BELOW it.
+- capture.mjs qa <step> <from> <to> checks just a time range (fast iteration).
+- Big hand-prop drawings get clipped at the top of the toon canvas; keep them at or below hand height.

@@ -1,0 +1,34 @@
+{
+  "title": "Could someone really open a plane door mid-flight? #shorts",
+  "voice": "ElevenLabs: Akira (eleven_v4, s50 sim75; user's file, natural spacing kept)",
+  "own_audio": true,
+  "music": "none",
+  "sources": [
+    "Fortune (2017): opening a door at cruise means overcoming more than 24,000 pounds of pressure (about six cars); most airliners use plug-type doors",
+    "SmarterTravel / pilot Duke Armitage: more than 20,000 pounds of force at a typical cruise altitude; pilot Patrick Smith: a door is like a drain plug held in by cabin pressure, and almost all exits open inward first",
+    "TravelPulse / Capt. Meryl Gattine: plug-type doors are larger than the openings when closed",
+    "AirlineRatings: the higher the cabin pressure, the more tightly the door is sealed",
+    "Note: doors have occasionally been opened at low altitude on descent (Asiana 2023); the script says 35,000 feet."
+  ],
+  "lines": [
+    { "text": "Rex is trying to open the plane door..." },
+    { "text": "at thirty-five thousand feet." },
+    { "text": "\"Relax, it's just a door! I'll have it open in two seconds!\"" },
+    { "text": "WRONG!" },
+    { "text": "Up here, the air inside the plane is pushing on that door" },
+    { "text": "with over ten thousand kilos of force." },
+    { "text": "That's like trying to carry ALL the groceries in from the car in one trip..." },
+    { "text": "a MILLION times over." },
+    { "text": "And here's the funny part..." },
+    { "text": "the door is actually BIGGER than the hole." },
+    { "text": "It works like the plug in a bathtub." },
+    { "text": "It has to move INWARD before it can open..." },
+    { "text": "and the harder the air pushes, the tighter it seals." },
+    { "text": "So Rex pulls... and pulls... and PULLS..." },
+    { "text": "nothing." },
+    { "text": "Then the plane lands..." },
+    { "text": "a flight attendant pops the door open with one finger..." },
+    { "text": "and Rex falls straight out onto the stairs." },
+    { "text": "\"Should've waited for the ground.\"" }
+  ]
+}
