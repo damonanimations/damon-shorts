@@ -6,6 +6,12 @@
 //   - a key detail partly outside the frame, or with something solid in front of any of its points (raycast)
 //   - a character intersecting a solid mesh in 3D (opaque pixels inside any mesh's box), feet below or above its ground,
 //     or two characters overlapping in depth
+//   - (11 Dec 2026, after the plane-door misses) a character's head or upper body HIDDEN by something at almost the same depth:
+//     the cut-out has gone into a wall, window, seat, car or stairs. Thin planes (walls) and decals (windows) count, noSolid or not.
+//     Parts below toon.qaBuryY are skipped (buried in rice/water on purpose). Never silence this by marking props noSolid: move the character.
+//   - a character's drawing touching its canvas edge (lean/arm/prop too big): that part is silently missing on screen
+//   - continuity: a character in the same set may not jump > 0.5 m between samples or > 0.25 m across a cut (toon.qaMoveOK to allow)
+//   - grips: [{ toon, hand: 'R'|'L', target: V3, tol: px }] - the hand must actually reach what it holds/pulls (lever, nozzle...)
 // Usage in shots.js:
 //   import { QA, qa, fitCam, markToon } from './core/qa.js';
 //   markToon(toon, { ground: 0.15 })          // once per cut-out (ground = the height its feet stand on)
@@ -15,7 +21,7 @@
 //   fitCam({ pts, dir, fov, up, box }) -> { pos, at }   frames the points inside a safe box (pixels) below the captions
 import * as THREE from 'three';
 
-export const QA = { armed: false, fails: [], t: 0, CAP: { x0: 180, x1: 900, y0: 700, y1: 862 }, W: 1080, H: 1920 };
+export const QA = { armed: false, fails: [], t: 0, last: new Map(), CAP: { x0: 180, x1: 900, y0: 700, y1: 862 }, W: 1080, H: 1920 };
 const ray = new THREE.Raycaster(), tmp = new THREE.Vector3(), inv = new THREE.Matrix4();
 
 export function markToon(toon, { ground = 0, airborne = false } = {}) { toon.mesh.userData.toon = toon; toon.qaGround = ground; toon.qaAir = airborne; return toon; }
@@ -58,7 +64,7 @@ function blocked(scene, cam, p, own, ignore) {
 }
 
 /** check the frame just rendered. id = shot id; details = [{ name, pts, obj }] */
-export function qa(id, scene, cam, { details = [], ignore = [], capOK = [] } = {}) {
+export function qa(id, scene, cam, { details = [], ignore = [], capOK = [], grips = [] } = {}) {
   if (!QA.armed) return;
   const F = (msg) => QA.fails.push(`${QA.t.toFixed(2)} ${id}: ${msg}`), C = QA.CAP, ign = new Set(ignore);
   cam.updateMatrixWorld(); scene.updateMatrixWorld(true);
@@ -71,6 +77,11 @@ export function qa(id, scene, cam, { details = [], ignore = [], capOK = [] } = {
     if (L.x > b.min.x + e && L.x < b.max.x - e && L.y > b.min.y + e && L.y < b.max.y - e && L.z > b.min.z + e && L.z < b.max.z - e) { F(`camera inside ${m.name || m.parent?.name || m.geometry.type} (cam ${cam.position.x.toFixed(2)}, ${cam.position.y.toFixed(2)}, ${cam.position.z.toFixed(2)}; mesh at ${m.getWorldPosition(new THREE.Vector3()).toArray().map((v) => v.toFixed(2)).join(', ')})`); break; } } }
   for (const tn of toons) {
     const nm = tn.qaName || 'character', s = toonSamples(tn); if (!s.pts.length) continue;
+    { const wp = tn.group.getWorldPosition(new THREE.Vector3()), prev = QA.last.get(tn);   // continuity: no teleporting between QA samples / across a cut
+      if (prev && QA.t > prev.t && QA.t - prev.t <= 0.3 && prev.scene === scene && !tn.qaMoveOK) { const dd = wp.distanceTo(prev.p), lim = prev.id === id ? 0.5 : 0.25;
+        if (dd > lim) F(`${nm} jumps ${dd.toFixed(2)} m ${prev.id === id ? 'between frames' : `across the cut from ${prev.id}`} (continuity)`); }
+      QA.last.set(tn, { t: QA.t, p: wp, id, scene }); }
+    { const [a0, b0, a1] = s.bb; if (a0 < 0.015 || a1 > 0.985 || b0 < 0.01) F(`${nm}'s drawing is cut off by its own canvas edge (too much lean, or an arm/prop reaching past the cut-out): part of the body is missing`); }
     const [u0, v0, u1, v1] = s.bb, corners = [[u0, v0], [u1, v0], [u0, v1], [u1, v1], [(u0 + u1) / 2, v0], [(u0 + u1) / 2, v1], [u0, (v0 + v1) / 2], [u1, (v0 + v1) / 2]].map(([u, v]) => toonWorld(tn, u, v)).filter((w) => tn.qaBuryY == null || w.y > tn.qaBuryY).map((w) => toPx(w, cam));   // qaBuryY: parts below this height are buried (rice, water) and may leave the frame
     const inF = corners.filter((p) => !p.behind && p.x >= 0 && p.x <= QA.W && p.y >= 0 && p.y <= QA.H).length;
     if (inF > 0 && inF < corners.length) F(`${nm} partly outside the frame (${corners.filter((p) => p.behind || p.x < 0 || p.x > QA.W || p.y < 0 || p.y > QA.H).map((p) => `${p.x | 0},${p.y | 0}`).join(' ')})`);
@@ -85,7 +96,21 @@ export function qa(id, scene, cam, { details = [], ignore = [], capOK = [] } = {
         if (L.x > b.min.x + e && L.x < b.max.x - e && L.y > b.min.y + e && L.y < b.max.y - e && L.z > b.min.z + e && L.z < b.max.z - e) { F(`${nm} intersects ${m.name || m.parent?.name || m.geometry.type} at (${P.x.toFixed(2)}, ${P.y.toFixed(2)}, ${P.z.toFixed(2)})`); hit = true; break; } } }
     if (lo < g - 0.03) F(`${nm}'s feet below the ground (${lo.toFixed(2)} < ${g})`);
     if (!tn.qaAir && lo > g + 0.08) F(`${nm} floating (${lo.toFixed(2)} > ${g})`);
+    // phasing: upper 60% of the drawing must not be hidden by anything within 0.6 m of it in depth (walls, windows, seats, cars...)
+    { const vCut = v0 + (v1 - v0) * 0.6, up = s.pts.filter(([u, v]) => v <= vCut), stp = Math.max(1, Math.floor(up.length / 48)); let n = 0, hid = 0; const by = {};
+      for (let i = 0; i < up.length; i += stp) { const w = toonWorld(tn, up[i][0], up[i][1]); if (tn.qaBuryY != null && w.y <= tn.qaBuryY) continue;
+        const sp = toPx(w, cam); if (sp.behind || sp.x < 0 || sp.x > QA.W || sp.y < 0 || sp.y > QA.H) continue; n++;
+        const dir = w.clone().sub(cam.position), dist = dir.length(); ray.set(cam.position, dir.normalize()); ray.near = 0.05; ray.far = dist - 0.01;
+        for (const h of ray.intersectObject(scene, true)) { const o = h.object; if (!o.isMesh || o.isInstancedMesh || o === tn.mesh || o.userData.toon || !visibleChain(o)) continue;
+          let skip = false; for (let q = o; q; q = q.parent) if (q.userData && q.userData.noOcclude) skip = true; if (skip) continue;
+          const m = Array.isArray(o.material) ? o.material[0] : o.material; if (m.blending === THREE.AdditiveBlending || (m.transparent && m.opacity < 0.6)) continue;
+          if (dist - h.distance < 0.6) { hid++; const k = o.name || o.parent?.name || o.geometry.type; by[k] = (by[k] || 0) + 1; } break; } }
+      if (n >= 6 && hid / n > 0.12) F(`${nm} phasing: ${Math.round(100 * hid / n)}% of head/upper body hidden inside ${Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k]) => k).slice(0, 2).join(' / ')}`); }
   }
+  // grips: the hand must reach the thing it holds
+  for (const gp of grips) { const tn = gp.toon; if (!tn || !visibleChain(tn.mesh)) continue; const hp = tn.hands?.[gp.hand || 'R']; if (!hp) continue;
+    const hw = toPx(toonWorld(tn, hp[0] / 512, hp[1] / 1024), cam), tg = toPx(gp.target, cam), dd = Math.hypot(hw.x - tg.x, hw.y - tg.y);
+    if (dd > (gp.tol || 45)) F(`${tn.qaName || 'character'}'s ${gp.hand || 'R'} hand misses its grip by ${dd | 0}px`); }
   for (let i = 0; i < toons.length; i++) for (let j = i + 1; j < toons.length; j++) { const a = toons[i].group.getWorldPosition(new THREE.Vector3()), b = toons[j].group.getWorldPosition(new THREE.Vector3());
     if (Math.hypot(a.x - b.x, a.z - b.z) < 0.55) F(`${toons[i].qaName} and ${toons[j].qaName} overlap in depth`); }
   // key details

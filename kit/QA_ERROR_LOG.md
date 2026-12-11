@@ -1,0 +1,50 @@
+---
+summary: Every defect that reached a posted Damon Animations video, with time, cause and the check that now catches it. Read before QA.
+tags: [damon, qa, log]
+updated: 2026-12-11
+---
+# QA Error Log
+Append-only. Each entry: what slipped through, where, why my QA missed it, and the check that now catches it. The rules that came out of it live in [[QA Checklist]].
+
+## 2026-12-11 - "Could someone really open a plane door mid-flight?" (posted public, 24 errors found by Ishaan's complaint, not by QA)
+Link: https://www.youtube.com/watch?v=tHNzxK5i6FA
+
+### Characters phasing into objects
+1. Rex's head looks like it goes through the cabin window (0-2.0 s, 7.75-8.75, 33-36.75, 37-42.25); at 34.75-36 his head is gone. Real cause: his lean was so big that the drawing ran off the edge of his own cut-out, so half his head was never drawn and the window behind showed through. Now caught: canvas-edge check.
+2. Damon looks like only a head on the seat (0-2.0, 9-10, 21.5-22.75, 37-37.75, 46-end). Cause: his blue shirt is the same blue as the seats, so his body vanished into them. Now caught: contrast rule (manual), seats must not share Damon's or Rex's colours.
+3. Rex standing inside the car (15.75-17.0). Cause: the car was marked "not solid" so QA ignored it. Now caught: phasing check (counts props even when marked not solid).
+4. Grocery bags appear in the sky and pass through the house roof (19.75-20.0); the "mountain" was floating bags. Cause: instanced props are never checked. Now caught: manual frame-by-frame review.
+5. Windsock pole through the jet's tail (38.25-38.5). Cause: set dressing not checked against vehicles. Now caught: manual review.
+6. The opening door swings through the flight attendant (40.75-42.25). Cause: the door was marked "not solid". Now caught: rule - moving set pieces are never marked not solid; phasing check.
+7. Rex's legs sink into the stair platform (43.25-43.5), then he's buried in the stairs (44.25-45.75). Cause: stairs marked "not solid". Now caught: phasing check.
+
+### Things cut off
+8. Damon's beret cut off at the top (9.0-9.75, 21.5-21.75).
+9. Rex's hat cut at the top (33.75-34.0); his head missing at 36.0-36.75 (same canvas-edge cause as 1).
+10. Jet nose/tail cut at the frame edge (3.75-4.5, 38.0-39.25).
+11. Rex cut in half by the door edge (43.75-44.0).
+12. "10,000" touching its card edges; the line under it unreadable (14.5-15.75).
+13. Bathtub sides out of frame, so it didn't read as a tub (25.5-27.25).
+14. X-ray door swings out through the bottom of the frame (29.5-29.75).
+Now caught: canvas-edge check, plus manual review of every frame at 4 per second for props and diagrams.
+
+### Doesn't match the story
+15. Rex's hand never touches the lever; the lever floats (4.75-8.75, 33-36.75). Now caught: grip check (hand must be within 45 px of what it holds).
+16. Sweat drops fall from the door, not from Rex (0-2.0, 33-36.75). Manual review.
+17. Damon's juice missing in most shots (only visible 9-10). Manual review: props a character "has" must be in every shot of them.
+18. "Has to move inward before it can open" - the diagram swung the door further into the cabin, never out (27.5-29.75). Manual review: each diagram checked against its line.
+19. Rex teleports from the wall to the doorway and hops up instead of falling out with the door (42.5-43.0). Now caught: continuity check (no jumps between frames or across a cut).
+20. "The plane lands" showed a plane already rolling, no touchdown (38-39.5). Manual review.
+21. On the groceries line Rex stands still instead of staggering (15.75-19.5). Manual review.
+
+### Hard to read
+22. "DOOR", "HOLE", "OUTSIDE: THIN AIR", "PLUG" labels too small for a phone (10-12.75, 22.75-27.25). Rule: on-screen text at least 48 px tall at 1080x1920.
+23. The airstairs read as a white box with a yellow top, not stairs (43-45.75). Manual review: would a stranger name the object?
+24. The open door was a white slab covering a third of the frame (42.75-45.75). Rule: no foreground object may cover more than 20% of the frame unless it is the subject.
+
+### Why QA missed them
+- I marked seats, stairs, the car and the door "not solid" so characters would stop failing the collision check, instead of fixing their positions. That switched off exactly the checks that would have caught 3, 6 and 7.
+- The automated checker had no test for a drawing running off its own cut-out, for hands reaching props, for continuity, or for colour clashes.
+- My own review used 1-frame-per-second thumbnails and I looked mainly at what the checker flagged.
+- The Haiku viewer pass only saw 2-per-second thumbnails and was asked about the story, not glitches.
+- The checker's "pass" was treated as the finish line. It isn't: it is the first of four gates in [[QA Checklist]].
