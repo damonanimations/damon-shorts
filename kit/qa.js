@@ -64,7 +64,7 @@ function blocked(scene, cam, p, own, ignore) {
 }
 
 /** check the frame just rendered. id = shot id; details = [{ name, pts, obj }] */
-export function qa(id, scene, cam, { details = [], ignore = [], capOK = [], grips = [] } = {}) {
+export function qa(id, scene, cam, { details = [], ignore = [], capOK = [], grips = [] } = {}) { ray.camera = arguments[2];
   if (!QA.armed) return;
   const F = (msg) => QA.fails.push(`${QA.t.toFixed(2)} ${id}: ${msg}`), C = QA.CAP, ign = new Set(ignore);
   cam.updateMatrixWorld(); scene.updateMatrixWorld(true);
@@ -81,8 +81,8 @@ export function qa(id, scene, cam, { details = [], ignore = [], capOK = [], grip
       if (prev && QA.t > prev.t && QA.t - prev.t <= 0.3 && prev.scene === scene && !tn.qaMoveOK) { const dd = wp.distanceTo(prev.p), lim = prev.id === id ? 0.5 : 0.25;
         if (dd > lim) F(`${nm} jumps ${dd.toFixed(2)} m ${prev.id === id ? 'between frames' : `across the cut from ${prev.id}`} (continuity)`); }
       QA.last.set(tn, { t: QA.t, p: wp, id, scene }); }
-    { const [a0, b0, a1] = s.bb; if (a0 < 0.015 || a1 > 0.985 || b0 < 0.01) F(`${nm}'s drawing is cut off by its own canvas edge (too much lean, or an arm/prop reaching past the cut-out): part of the body is missing`); }
-    const [u0, v0, u1, v1] = s.bb, corners = [[u0, v0], [u1, v0], [u0, v1], [u1, v1], [(u0 + u1) / 2, v0], [(u0 + u1) / 2, v1], [u0, (v0 + v1) / 2], [u1, (v0 + v1) / 2]].map(([u, v]) => toonWorld(tn, u, v)).filter((w) => tn.qaBuryY == null || w.y > tn.qaBuryY).map((w) => toPx(w, cam));   // qaBuryY: parts below this height are buried (rice, water) and may leave the frame
+    { const [a0, b0, a1] = s.bb; if (a0 < 0.015 || a1 > 0.985 || b0 < 0.01) F(`${nm}'s drawing is cut off by its own canvas edge (too much lean, or an arm/prop reaching past the cut-out): part of the body is missing [${s.bb.map((v) => v.toFixed(3)).join(",")}]`); }
+    const [u0, v0, u1, v1] = s.bb, corners = [[u0, v0], [u1, v0], [u0, v1], [u1, v1], [(u0 + u1) / 2, v0], [(u0 + u1) / 2, v1], [u0, (v0 + v1) / 2], [u1, (v0 + v1) / 2]].map(([u, v]) => toonWorld(tn, u, v)).filter((w) => (tn.qaBuryY == null || w.y > tn.qaBuryY) && (tn.qaCropY == null || w.y > tn.qaCropY))   /* qaCropY: deliberate medium/close framing - parts below this height may leave the frame BOTTOM; the head must still be fully in frame */.map((w) => toPx(w, cam));   // qaBuryY: parts below this height are buried (rice, water) and may leave the frame
     const inF = corners.filter((p) => !p.behind && p.x >= 0 && p.x <= QA.W && p.y >= 0 && p.y <= QA.H).length;
     if (inF > 0 && inF < corners.length) F(`${nm} partly outside the frame (${corners.filter((p) => p.behind || p.x < 0 || p.x > QA.W || p.y < 0 || p.y > QA.H).map((p) => `${p.x | 0},${p.y | 0}`).join(' ')})`);
     if (inF > 0) { const head = [[u0, v0], [u1, v0], [u0, v0 + (v1 - v0) * 0.3], [u1, v0 + (v1 - v0) * 0.3]].map(([u, v]) => toPx(toonWorld(tn, u, v), cam));

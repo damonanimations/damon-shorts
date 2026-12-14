@@ -25,6 +25,15 @@ export function shadeOf(hex, k = 0.78) {
   return '#' + ((1 << 24) + (f(r) << 16) + (f(gg) << 8) + f(b)).toString(16).slice(1);
 }
 
+let _fab = null;
+function fabricTile() {   // 64x64 woven-cloth tile (light grey, multiplied over the body colour)
+  if (_fab) return _fab; const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
+  x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, 64, 64);
+  for (let i = 0; i < 64; i += 4) { x.fillStyle = 'rgba(90,90,90,0.35)'; x.fillRect(0, i, 64, 1); x.fillStyle = 'rgba(90,90,90,0.25)'; x.fillRect(i, 0, 1, 64); }
+  let s = 7; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(60,60,60,${0.12 + r() * 0.2})`; x.fillRect(r() * 64, r() * 64, 1 + r() * 2, 1); }
+  return (_fab = c);
+}
 // ---------- the drawing ----------
 export function drawToon(g, look = {}, st = {}) {
   const L = { body: '#E8734A', head: '#F7F7FA', hat: 'none', neck: 'none', pattern: 'plain', extra: [], ...look };
@@ -72,6 +81,17 @@ export function drawToon(g, look = {}, st = {}) {
   g.fillStyle = L.body; g.fill(body);
   g.save(); g.clip(body);
   drawPattern(g, L, bx, top, bot, bw);
+  if (L.fabric !== false) {   // quality pass (14 Dec 2026, Ricks Clips study): woven fabric grain + seams/pockets so clothes read as cloth, not flat colour
+    g.globalAlpha = 0.28; g.globalCompositeOperation = 'multiply'; g.fillStyle = g.createPattern(fabricTile(), 'repeat'); g.fillRect(bx - bw - 20, top - 20, bw * 2 + 40, bot - top + 60);
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+    const dark = shadeOf(L.body, 0.62); g.strokeStyle = dark; g.lineWidth = 5;
+    if (L.details !== 'none') {
+      g.beginPath(); g.moveTo(bx, top + 14); g.lineTo(bx, bot - 30); g.stroke();                       // front seam / zip
+      [[-1], [1]].forEach(([sd]) => { const px = bx + sd * 46; g.beginPath(); g.roundRect(px - 24, top + 70, 48, 40, 6); g.stroke();   // chest pockets
+        g.beginPath(); g.moveTo(px - 24, top + 84); g.lineTo(px + 24, top + 84); g.stroke(); g.fillStyle = dark; g.beginPath(); g.arc(px, top + 77, 5, 0, 7); g.fill(); });
+      g.lineWidth = 7; g.beginPath(); g.moveTo(bx - bw + 8, bot - 70); g.quadraticCurveTo(bx, bot - 58, bx + bw - 8, bot - 70); g.stroke();   // hem / belt line
+    }
+  }
   g.fillStyle = L.shade || shadeOf(L.body, 0.8); g.globalAlpha = 0.85;
   g.beginPath(); g.ellipse(bx + bw + 40, (top + bot) / 2 + 20, 70, 260, 0, 0, Math.PI * 2); g.fill();
   g.globalAlpha = 0.55; g.strokeStyle = '#FFFFFF'; g.lineWidth = 11; g.beginPath(); g.ellipse(bx - 8, (top + bot) / 2 + 10, bw - 30, (bot - top) / 2 - 30, 0, Math.PI * 1.08, Math.PI * 1.42); g.stroke();   // vinyl-toy highlight
@@ -261,7 +281,15 @@ function drawHat(g, L, hx, hy, r) {
   const c = L.hatCol || '#7A5236', top = hy - r * 0.97;
   g.strokeStyle = INK; g.lineWidth = LW; g.fillStyle = c;
   const band = (y, w, col) => { g.fillStyle = col; g.fillRect(hx - w, y - 12, w * 2, 24); g.strokeRect(hx - w, y - 12, w * 2, 24); };
-  if (L.hat === 'hardhat') {                              // construction hard hat (kept inside the canvas: tallest point ~top-36)
+  if (L.hat === 'knight') {                               // steel knight's helmet worn over the beanie spot: dome + rim + nose guard + red plume (inside the canvas)
+    const steel = '#B9C2CE'; g.fillStyle = steel;
+    g.beginPath(); g.ellipse(hx, top + 70, r * 1.04, 86, 0, Math.PI, 0); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = shadeOf(steel, 0.78); g.beginPath(); g.ellipse(hx, top + 72, r * 1.1, 20, 0, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = '#FFFFFF'; g.globalAlpha = 0.55; g.beginPath(); g.ellipse(hx - r * 0.45, top + 10, 18, 46, 0.4, 0, 7); g.fill(); g.globalAlpha = 1;
+    g.fillStyle = shadeOf(steel, 0.85); g.beginPath(); g.roundRect(hx - 9, top + 70, 18, 70, 6); g.fill(); g.stroke();
+    [-0.6, -0.3, 0, 0.3, 0.6].forEach((k) => { g.fillStyle = '#5A6270'; g.beginPath(); g.arc(hx + k * r, top + 72, 5, 0, 7); g.fill(); });
+    g.fillStyle = L.hatCol || '#D8343F'; g.beginPath(); g.moveTo(hx - 10, top - 10); g.bezierCurveTo(hx - 30, top - 24, hx + 56, top - 26, hx + 80, top + 8); g.bezierCurveTo(hx + 54, top - 6, hx + 20, top - 8, hx + 10, top - 10); g.closePath(); g.fill(); g.stroke();
+  } else if (L.hat === 'hardhat') {                              // construction hard hat (kept inside the canvas: tallest point ~top-36)
     g.beginPath(); g.ellipse(hx, top + 50, r * 1.16, 18, 0, 0, 7); g.fill(); g.stroke();
     g.beginPath(); g.ellipse(hx, top + 46, r * 0.9, 82, 0, Math.PI, 0); g.closePath(); g.fill(); g.stroke();
     g.fillStyle = shadeOf(c, 0.84); g.beginPath(); g.roundRect(hx - 13, top - 30, 26, 74, 10); g.fill(); g.lineWidth = 4; g.stroke();

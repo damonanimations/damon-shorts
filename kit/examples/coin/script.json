@@ -1,0 +1,32 @@
+{
+  "title": "Can a coin dropped from a skyscraper kill you? #shorts",
+  "voice": "ElevenLabs: Akira (eleven_v4, s35 sim75; user's file, natural spacing kept)",
+  "own_audio": true,
+  "music": "none",
+  "sources": [
+    "Sciencing: a penny reaches a terminal velocity of around 50 mph within the first few seconds; being hit would feel like a sharp flick or a heavy raindrop",
+    "Siemens Simcenter simulation: penny terminal velocity about 38 mph (61 km/h)",
+    "Scientific American (2012): depending on their design, pens either spin and flutter or shoot down like an arrow; a pen off the Empire State Building could kill",
+    "Ripley's: a pen could spin, flutter or act as a torpedo, travelling up to 200 mph",
+    "PBS: anything much bigger than a penny definitely could kill someone; don't throw things off buildings"
+  ],
+  "lines": [
+    { "text": "Rex thinks this ONE coin is about to kill him." },
+    { "text": "\"It's falling from a SKYSCRAPER!\"" },
+    { "text": "\"It'll go straight through my head!\"" },
+    { "text": "WRONG!" },
+    { "text": "A coin is so flat and light that the air slows it right down." },
+    { "text": "Instead of shooting down like a bullet..." },
+    { "text": "it flips and flutters... like a leaf." },
+    { "text": "And here's the funny part..." },
+    { "text": "getting hit by one feels like... a flick on the forehead." },
+    { "text": "So what WOULD actually hurt?" },
+    { "text": "Something heavy and pointy... like a pen." },
+    { "text": "It can drop like an arrow, WAY faster." },
+    { "text": "So Rex survives the coin..." },
+    { "text": "tink." },
+    { "text": "He celebrates like he just won the World Cup..." },
+    { "text": "then a pen lands right next to his foot." },
+    { "text": "\"Wrong thing to be scared of.\"" }
+  ]
+}

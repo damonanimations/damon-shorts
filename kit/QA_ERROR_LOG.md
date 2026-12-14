@@ -48,3 +48,11 @@ Now caught: canvas-edge check, plus manual review of every frame at 4 per second
 - My own review used 1-frame-per-second thumbnails and I looked mainly at what the checker flagged.
 - The Haiku viewer pass only saw 2-per-second thumbnails and was asked about the story, not glitches.
 - The checker's "pass" was treated as the finish line. It isn't: it is the first of four gates in [[QA Checklist]].
+
+## Coin (Dec 14) - caught BEFORE delivery by the four gates
+Gate 1 (auto qa, 274 -> 0): knight helmet / hats / raised arms ran off the toon canvas (probe poses with bb before using them: safe raised pose = [100,-110]); bench crossed seated Damon (sit IN FRONT of the seat edge); faces in caption band; cameras inside walls with fitCam in a street (hand-place M() cameras); Rex teleported 9.5 m across cuts; pedestrians wrapped 0.7 m; sprite raycast crash (set ray.camera).
+Gate 2 (4 fps review): flick hand short of Rex's face; race coin half out of frame.
+Gate 3 (glitch hunter): hook coin only a glint, unreadable as a coin (now a big foreground coin); no coin over Rex on "through my head"; bullet and pen looped/respawned (one drop each now); pen landed 1.5 s after "lands"; captions over the macro coin; frying pan vanished mid-video; tink flash above helmet.
+Gate 4 (viewer): hook too static; flick easy to miss; Rex barely reacts to the pen.
+Known, not fixed: the flick still stops just short of Rex's forehead (kid arm length limit of the toon canvas).
+New QA tool: qaCropY (deliberate medium framing: legs may leave the frame bottom, head may not).
