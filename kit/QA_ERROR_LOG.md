@@ -56,3 +56,10 @@ Gate 3 (glitch hunter): hook coin only a glint, unreadable as a coin (now a big 
 Gate 4 (viewer): hook too static; flick easy to miss; Rex barely reacts to the pen.
 Known, not fixed: the flick still stops just short of Rex's forehead (kid arm length limit of the toon canvas).
 New QA tool: qaCropY (deliberate medium framing: legs may leave the frame bottom, head may not).
+
+## Bull (Dec 15) - caught before delivery
+Gate 1: Rex/matador faces in the caption band; matador hidden inside the cape (capes are cloth: start them beside the hand, not on the body); capote shot framed half off-screen.
+Gate 2 (me): bull galloped on the spot after a charge (switch gait to 'stand' when the path ends); cameras looking into the sun (rotate HDRI so its sun matches the key light); bull shown from behind in most shots (stage the bull FACING the camera side: camera -> character -> bull -> far fence).
+Gate 3 (glitch hunter): capes read as stiff boards standing on the ground (smaller, held high, on a muleta stick, waving); bull vanished matador during charges; bull-vision started late; flag insert unreadable; bull barely visible turning; bull teleported to the fence and clipped the rails; Rex blended into a cream barn; Damon cut by frame edge.
+Gate 4 (viewer): bull face read as a teddy bear (pale round muzzle -> dark); eye macro held too long with no context (pull back to show the head); payoff not visible (bull now visibly turns and charges Rex).
+New kit: farm.js (ring, fence, barn, hay, trough, procedural bull with gaits, cloth capes, dust, steam, apple2D).
