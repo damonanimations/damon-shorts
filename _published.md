@@ -26,3 +26,4 @@ One line per video: date | topic | style | title | YouTube link. The daily task 
 2026-12-11 | Could someone really open a plane door mid-flight? (myth-busting #3: 10,000+ kg of cabin-pressure force, plug door bigger than the hole, opens inward first) | Tall Tale 3D, ElevenLabs voice (Akira s50 sim75, user's file), no music, Haiku fresh-viewer pass | Could someone really open a plane door mid-flight? #shorts | https://www.youtube.com/watch?v=tHNzxK5i6FA | public
 - 2026-12-14 coin (skyscraper coin myth) - GHD7EnMzcU8 - public - first quality-pass video, four-gate QA
 - 2026-12-15 bull (do bulls hate red) - MXU2EP1gy-s - scheduled public 21:00 Perth (13:00Z) - farm kit, four-gate QA
+- 2026-12-16 knuckle (cracking knuckles arthritis) - qki7W9TC0EA - public - emoji title, four-gate QA
