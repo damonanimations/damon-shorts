@@ -63,3 +63,9 @@ Gate 2 (me): bull galloped on the spot after a charge (switch gait to 'stand' wh
 Gate 3 (glitch hunter): capes read as stiff boards standing on the ground (smaller, held high, on a muleta stick, waving); bull vanished matador during charges; bull-vision started late; flag insert unreadable; bull barely visible turning; bull teleported to the fence and clipped the rails; Rex blended into a cream barn; Damon cut by frame edge.
 Gate 4 (viewer): bull face read as a teddy bear (pale round muzzle -> dark); eye macro held too long with no context (pull back to show the head); payoff not visible (bull now visibly turns and charges Rex).
 New kit: farm.js (ring, fence, barn, hay, trough, procedural bull with gaits, cloth capes, dust, steam, apple2D).
+
+## Knuckles (Dec 16) - caught before posting
+Gate 1: faces in caption band (two-shots on a bench), trophy phasing through the doctor, push-ins ending too close, frame-edge crops.
+Gate 2 (me): bench backed onto a shop window (flat wall background) -> turn the bench to face across the street for depth; trophy floating by the wall -> on the desk.
+Gate 3: HANDS NEVER VISIBLE - toon pose [40,-100] tucks hands behind the body, so every CRACK! came out of a chest. Use [80,-60] when hands matter and pin effects to tn.hands. Also: x-ray finger unreadable alone (add neighbouring fingers), captions over the key visual (aim the camera so the subject sits below the band), boards/films/ticks cut by frame edges, diploma texture shimmering (no thin lines in small textures), POP! effect away from the bubble.
+Gate 4: count on the board (36,500) did not match "sixty years" -> show as a lower bound "36,500+" (Unger: at least twice a day); straining shots never showed hands; x-ray section too long and static.
