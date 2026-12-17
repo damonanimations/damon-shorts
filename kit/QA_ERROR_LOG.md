@@ -69,3 +69,11 @@ Gate 1: faces in caption band (two-shots on a bench), trophy phasing through the
 Gate 2 (me): bench backed onto a shop window (flat wall background) -> turn the bench to face across the street for depth; trophy floating by the wall -> on the desk.
 Gate 3: HANDS NEVER VISIBLE - toon pose [40,-100] tucks hands behind the body, so every CRACK! came out of a chest. Use [80,-60] when hands matter and pin effects to tn.hands. Also: x-ray finger unreadable alone (add neighbouring fingers), captions over the key visual (aim the camera so the subject sits below the band), boards/films/ticks cut by frame edges, diploma texture shimmering (no thin lines in small textures), POP! effect away from the bubble.
 Gate 4: count on the board (36,500) did not match "sixty years" -> show as a lower bound "36,500+" (Unger: at least twice a day); straining shots never showed hands; x-ray section too long and static.
+
+## Goldfish (Dec 17-18) - caught before posting
+Gate 1 (auto qa): faces in the caption band in almost every bedroom shot; Rex phasing into the chest of drawers when the camera swung round; fish/calendar/tank cut by frame edges; cameras inside walls.
+New tool: tools/camsolve.py - solves each camera so faces sit ABOVE the captions (or the whole group below), props in their own box, camera kept inside a room box, pitch limited. Use it instead of guessing M() cameras.
+Lesson: a face and a prop at the same height can't be split above/below the captions - put them side by side in one band.
+Gate 2 (me, 4 fps): hook static with a small fish; calendar showed "APR MON 0" (fx.calendar cached the key without the previous page); "1 HOUR A DAY"/"WEEKS LATER" tags clipped by their own canvas (tag width now measured from the text); captions sat on the MEMORY LAB sign; S13-15 six-second static hold.
+Gate 3 (glitch hunter): fish facing AWAY from camera/Rex (yaw sign: nose = (cos a, -sin a)); head-on fish read as a blob; lab fish sunk in the gravel (floor clamp 0.22); fish through bowl plants (shorter plants); white maze walls unreadable (blue, taller); lever press never shown (added close-up S07b); fish swam away from the speaker; bowl cut by frame edges.
+Gate 4 (viewer): first second static; middle slow; nothing showed the fish remembering -> added a thought bubble of the wet bed over the fish + a final glare close-up.
