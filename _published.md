@@ -27,3 +27,4 @@ One line per video: date | topic | style | title | YouTube link. The daily task 
 - 2026-12-14 coin (skyscraper coin myth) - GHD7EnMzcU8 - public - first quality-pass video, four-gate QA
 - 2026-12-15 bull (do bulls hate red) - MXU2EP1gy-s - scheduled public 21:00 Perth (13:00Z) - farm kit, four-gate QA
 - 2026-12-16 knuckle (cracking knuckles arthritis) - qki7W9TC0EA - public - emoji title, four-gate QA
+- 2026-12-18 goldfish (3-second memory myth) - q5VSAVq0KYg - public - camsolve.py cameras, memory-bubble payoff, four-gate QA (3 renders)
