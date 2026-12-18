@@ -77,3 +77,12 @@ Lesson: a face and a prop at the same height can't be split above/below the capt
 Gate 2 (me, 4 fps): hook static with a small fish; calendar showed "APR MON 0" (fx.calendar cached the key without the previous page); "1 HOUR A DAY"/"WEEKS LATER" tags clipped by their own canvas (tag width now measured from the text); captions sat on the MEMORY LAB sign; S13-15 six-second static hold.
 Gate 3 (glitch hunter): fish facing AWAY from camera/Rex (yaw sign: nose = (cos a, -sin a)); head-on fish read as a blob; lab fish sunk in the gravel (floor clamp 0.22); fish through bowl plants (shorter plants); white maze walls unreadable (blue, taller); lever press never shown (added close-up S07b); fish swam away from the speaker; bowl cut by frame edges.
 Gate 4 (viewer): first second static; middle slow; nothing showed the fish remembering -> added a thought bubble of the wet bed over the fish + a final glare close-up.
+
+## Spiders (2026-12-19) - caught in QA before posting
+- Tag "8 A YEAR?!" ran off the right edge -> screen-space tags stay within NDC x ±0.6 at scale ≤0.75.
+- Lying cut-out (rotated 90°) poked through a box blanket, head squashed on the headboard -> never rotate a flat toon to lie down; stand it upright behind the blanket so only the head shows above (qaBuryY = blanket top + heave).
+- MADE UP? / FAKE? stickers covered the key screen text -> stickers go on the keyboard or on the wall, never over the text the narration is about.
+- Damon jammed into the corner beside the chest -> keep characters and props side by side in one band, include the body down to the waist in the fit box.
+- "Moved out" ending showed a flat panel that read as a closed door -> show the door frame and the open leaf in frame; the walkers vanish as they cross the threshold, the last one leaves just before the hard cut.
+- Rock metaphor read as a beige egg -> cool grey colour plus a recurring identity prop (Rex's tape and glasses).
+- 5 s static hold (Rex by the laptop) -> pop a sticker on the key word ("100% TRUE!") in any hold over 2.5 s.
