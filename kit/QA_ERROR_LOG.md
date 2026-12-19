@@ -86,3 +86,13 @@ Gate 4 (viewer): first second static; middle slow; nothing showed the fish remem
 - "Moved out" ending showed a flat panel that read as a closed door -> show the door frame and the open leaf in frame; the walkers vanish as they cross the threshold, the last one leaves just before the hard cut.
 - Rock metaphor read as a beige egg -> cool grey colour plus a recurring identity prop (Rex's tape and glasses).
 - 5 s static hold (Rex by the laptop) -> pop a sticker on the key word ("100% TRUE!") in any hold over 2.5 s.
+
+## Lightning (2026-12-19) - caught in QA before posting
+- A set lookup by name (`buildings.find(name)`) returned a duplicate shop 45 m down the street, so characters were placed off-camera -> always filter by side/position, and verify with `capture.mjs eval` when a character goes missing.
+- fitCam with a fixed direction pushed cameras inside building boxes (looking into facades from behind) -> outdoor street shots in tight streets use explicit camera positions checked with a projection script.
+- Ink-outline pass draws scene edges ACROSS 3D text sprites -> all text tags are drawn on the 2D layer after the 3D frame (`ov()` + `drawOV()`).
+- Flashes and smoke sprites attached to a head made faces glow white / look ghostly -> flashes <= 0.5 on shots with faces, no smoke sprites on a moving character's head.
+- Fading lightning bolts lingered as grey translucent tubes -> fast decay (~0.3 s).
+- Rain volume built in world axes put streaks right at the lens -> rain placed in camera space with a 1.8 m minimum distance.
+- Payoff "the exact spot" happened off-frame -> dedicated payoff shot with the spot in the foreground and the characters behind it, plus a 0.45 s tail after the last word.
+- Counters shown as "x 3" read as multiplication -> plain numbers.
