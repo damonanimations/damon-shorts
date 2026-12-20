@@ -107,3 +107,10 @@ Gate 4 (viewer): first second static; middle slow; nothing showed the fish remem
 - A big character entering from the background: plan the path clear of rocks (QA intersects) and so his first screen position doesn't overlap another character.
 - Stray props at frame edges (eye chart post slivers): hide props not needed in a shot.
 - Give the punchline ~1 s of hold after the last word (pad narration tail).
+
+## Engine upgrades from the NoCodeHack animation-engine study (2026-12-20, in faceless-shorts/bats; copy forward)
+- Rim light on Toon cut-outs: Toon.setRim(cam, lightWorldPos, col, str), aimed every frame in M() at the scene's key light (look.rim, look.rimAt, look.rimCol; ?rim=0 off).
+- Crease AO in the ink pass (look.ao, 0..1) and a soft highlight shoulder in the grade (look.shoulder). ?old=1 renders the previous look for A/B.
+- Motion blur: ?mb=6&shutter=0.5 averages 6 sub-frames per frame, never across a cut; captions stay sharp. Costs ~6x render time.
+- New gate: `capture.mjs smooth [from] [to]` measures camera jerk/rotation spikes per shot and foot slip (>2 px) for standing characters. Mark riders with toon.qaRide; impact shakes are exempt automatically.
+- Workflow: build and approve the HARDEST shot first, before the rest of the Short.
