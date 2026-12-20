@@ -96,3 +96,14 @@ Gate 4 (viewer): first second static; middle slow; nothing showed the fish remem
 - Rain volume built in world axes put streaks right at the lens -> rain placed in camera space with a 1.8 m minimum distance.
 - Payoff "the exact spot" happened off-frame -> dedicated payoff shot with the spot in the foreground and the characters behind it, plus a 0.45 s tail after the last word.
 - Counters shown as "x 3" read as multiplication -> plain numbers.
+
+## Bats (2026-12-20)
+- Props held via holdR vanish when the arm pose pushes the hand near the toon canvas edge (arm [40,40]). Keep held-prop arms short ([14,10]) and check the prop is visible in every shot after the grab.
+- Never show a mechanism while the line says it doesn't happen (sonar rings on "don't use echolocation"): stamp the denial tag on the negating word and stop the effect there.
+- Two pop-in tags side by side overlapped; stack them vertically with ~0.18 ny spacing.
+- Background stalagmites can line up with a character's head ("horn"); check silhouettes behind heads.
+- A tint effect meant for a character's vision must have that character in frame (UV shot showed only Rex).
+- Close-ups next to a side character: either fully include the bat's head or leave it out; no half-eye at the frame edge.
+- A big character entering from the background: plan the path clear of rocks (QA intersects) and so his first screen position doesn't overlap another character.
+- Stray props at frame edges (eye chart post slivers): hide props not needed in a shot.
+- Give the punchline ~1 s of hold after the last word (pad narration tail).
