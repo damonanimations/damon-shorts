@@ -123,3 +123,4 @@ Gate 4 (viewer): first second static; middle slow; nothing showed the fish remem
 - An action the dialogue depends on must be SEEN (the 48th gum needed a visible lump going down).
 - Torn calendar pages need their number; lights inside a hole bleach whatever passes through; captions now switch exactly on the cut.
 - Zapier YouTube upload can return 429: check the channel's uploads before every retry.
+- YouTube upload 429s cleared after 4 pm Perth (midnight Pacific quota reset): if it happens again, schedule the retry for 16:10.

@@ -31,3 +31,4 @@ One line per video: date | topic | style | title | YouTube link. The daily task 
 - 2026-12-19 spiders (swallow spiders in sleep myth) - SOKSWcGymE8 - public, Kokoro am_michael voice
 - 2026-12-19 lightning (never strikes the same place twice myth) - 4dUFpVXf3p8 - public, ElevenLabs Akira voice
 - 2026-12-20 bats (are bats blind myth, cave set, Vengeance cameo) - HM-DzEeG96Y - public, ElevenLabs Akira voice
+- 2026-12-22 gum (stays in you 7 years myth, hospital hook, loop ending) - HrVK4T-minQ - public, ElevenLabs Akira voice, upgraded engine
