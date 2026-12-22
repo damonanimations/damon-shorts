@@ -114,3 +114,12 @@ Gate 4 (viewer): first second static; middle slow; nothing showed the fish remem
 - Motion blur: ?mb=6&shutter=0.5 averages 6 sub-frames per frame, never across a cut; captions stay sharp. Costs ~6x render time.
 - New gate: `capture.mjs smooth [from] [to]` measures camera jerk/rotation spikes per shot and foot slip (>2 px) for standing characters. Mark riders with toon.qaRide; impact shakes are exempt automatically.
 - Workflow: build and approve the HARDEST shot first, before the rest of the Short.
+
+## Gum (2026-12-22, first full Short on the upgraded engine)
+- toon.js bug: worried/angry/sad eyebrows slanted the same way (sad looked angry). Fixed: mirrored brows. Copy toon.js from the gum project forward.
+- `mv` now uses a sine ease (cubic ease had a jerk mid-move; the smooth gate caught it).
+- Motion blur per shot: `mb: 1` = default sub-frames, `mb: 9-10` for very fast shots (5 looked stepped). Calm shots render once.
+- Long renders die if the environment restarts: use tools/render_chunks.sh (resumable) and tools/patch.sh for changed shots.
+- An action the dialogue depends on must be SEEN (the 48th gum needed a visible lump going down).
+- Torn calendar pages need their number; lights inside a hole bleach whatever passes through; captions now switch exactly on the cut.
+- Zapier YouTube upload can return 429: check the channel's uploads before every retry.
