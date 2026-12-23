@@ -124,3 +124,12 @@ Gate 4 (viewer): first second static; middle slow; nothing showed the fish remem
 - Torn calendar pages need their number; lights inside a hole bleach whatever passes through; captions now switch exactly on the cut.
 - Zapier YouTube upload can return 429: check the channel's uploads before every retry.
 - YouTube upload 429s cleared after 4 pm Perth (midnight Pacific quota reset): if it happens again, schedule the retry for 16:10.
+
+## Sugar (2026-12-23)
+- Per-shot motion blur now has `sh` (shutter scale): use sh 0.4-0.6 on fast character moves so the face stays readable; full shutter smeared it.
+- Flat labels on round cups must be narrower than the cup, and label planes need depthWrite:false, or the ink outline cuts through the letters.
+- Tags: keep the full width inside the frame and give each at least 0.5 s on screen.
+- Hide a tag before a character flies through it. Keep the hand below a phone's button.
+- Continuity: things dropped in a room (candy) stay there in later shots; a character present in the scene stays in the wide shot.
+- New kit: Toon `suit` (padded bomb suit + helmet, st.fog), hat 'hair' (hairCol, long, bowCol), core/sugar.js rooms. tools/splice.py joins base chunks + patched shots.
+- Channel data (23 Dec): last 10 Shorts all 1.1K-1.4K views at 61-81% watched, 3 shares total. Testing share-bait topics; compare shares first.
