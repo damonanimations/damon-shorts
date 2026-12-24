@@ -33,3 +33,4 @@ One line per video: date | topic | style | title | YouTube link. The daily task 
 - 2026-12-20 bats (are bats blind myth, cave set, Vengeance cameo) - HM-DzEeG96Y - public, ElevenLabs Akira voice
 - 2026-12-22 gum (stays in you 7 years myth, hospital hook, loop ending) - HrVK4T-minQ - public, ElevenLabs Akira voice, upgraded engine
 - 2026-12-23 sugar (makes kids hyper myth, bomb-suit hook, share line, nine coffees callback) - iYQQInMkFU8 - public, ElevenLabs Akira voice, upgraded engine
+- 2026-12-24 carlight (inside car light illegal myth, night drive, cow running gag, share line, OFF/ON loop) - -6dEkzpIv5k - public, ElevenLabs Akira voice, topic + script by Claude

@@ -133,3 +133,12 @@ Gate 4 (viewer): first second static; middle slow; nothing showed the fish remem
 - Continuity: things dropped in a room (candy) stay there in later shots; a character present in the scene stays in the wide shot.
 - New kit: Toon `suit` (padded bomb suit + helmet, st.fog), hat 'hair' (hairCol, long, bowCol), core/sugar.js rooms. tools/splice.py joins base chunks + patched shots.
 - Channel data (23 Dec): last 10 Shorts all 1.1K-1.4K views at 61-81% watched, 3 shares total. Testing share-bait topics; compare shares first.
+
+## 24 Dec 2026 - carlight (all caught before posting)
+- Hats taller than the cap (police, bobby) were sliced flat by the cut-out canvas top: keep every hat above y 8 of 1024 (peak at head top - 30 max).
+- Seated people drawn standing: use legs 'sit' and raise the group ~0.3 m; legs poked out under the car door otherwise.
+- Reveal spoiled early: the cow showed through the windscreen reflection before the light went off. Hide the payoff object until its word.
+- Car parked across the road: when a set is re-used side-on, turn the road and trees too (RD.side).
+- Two backdrop planes meeting at a corner leave a vertical band: turn one plane to face the camera instead.
+- Props in dark colours (torch, hands) vanish against dark cars: use a light prop (white glove thumb) or drop it.
+- "Turn that light..." style lines: prefer a set piece per word (button, cow) over holding on faces.
