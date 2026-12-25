@@ -142,3 +142,11 @@ Gate 4 (viewer): first second static; middle slow; nothing showed the fish remem
 - Two backdrop planes meeting at a corner leave a vertical band: turn one plane to face the camera instead.
 - Props in dark colours (torch, hands) vanish against dark cars: use a light prop (white glove thumb) or drop it.
 - "Turn that light..." style lines: prefer a set piece per word (button, cow) over holding on faces.
+
+## 25 Dec 2026 - lid (all caught before posting)
+- Standing-kid close-ups: head box is y 0.62-1.42 (the 0.80-1.40 box is only for the seated pose), otherwise the face sinks to the bottom of the frame.
+- Reveal junk (flies, slime) was visible before the reveal: gate it at filth > 0.5.
+- Creature rising from the bowl poked through the porcelain: scale it up from the bowl instead of sliding it up from below.
+- Tool in 3D + hand in 2D: check they touch at full size; QA cannot see a hand that misses a handle.
+- Side-by-side tags (LID UP / LID DOWN): nx +-0.49, scale <= 0.88 / 0.74 so neither clips.
+- render_chunks TOTAL = floor(duration*30); one frame too many makes the last chunk "BAD".
