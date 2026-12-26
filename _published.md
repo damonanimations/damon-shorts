@@ -35,3 +35,4 @@ One line per video: date | topic | style | title | YouTube link. The daily task 
 - 2026-12-23 sugar (makes kids hyper myth, bomb-suit hook, share line, nine coffees callback) - iYQQInMkFU8 - public, ElevenLabs Akira voice, upgraded engine
 - 2026-12-24 carlight (inside car light illegal myth, night drive, cow running gag, share line, OFF/ON loop) - -6dEkzpIv5k - public, ElevenLabs Akira voice, topic + script by Claude
 - 2026-12-25 lid (closing the toilet lid stops germs myth, hazmat hook, LID UP vs LID DOWN vote + comment ask, slime beast loop) - r1F96mHgT10 - public, ElevenLabs Akira voice; engagement test: compare comments/shares with carlight (0 comments, 7 shares at 12 h)
+- 2026-12-26 swim (wait 30 minutes after eating myth, pool hook, one chip gag, since-2019 gag, share line, DON'T get in loop) - 3ur6L7cANno - public, ElevenLabs Akira voice
