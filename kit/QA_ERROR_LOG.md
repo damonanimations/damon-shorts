@@ -150,3 +150,12 @@ Gate 4 (viewer): first second static; middle slow; nothing showed the fish remem
 - Tool in 3D + hand in 2D: check they touch at full size; QA cannot see a hand that misses a handle.
 - Side-by-side tags (LID UP / LID DOWN): nx +-0.49, scale <= 0.88 / 0.74 so neither clips.
 - render_chunks TOTAL = floor(duration*30); one frame too many makes the last chunk "BAD".
+
+## 26 Dec 2026 - swim, carrot, wethair (batch of three; all caught before posting)
+- Batch workflow: kit/tmpl/gen.py builds shots.js from shared helpers; gates.sh = qa + smooth + mix; queue.sh renders in turn. Avoid previews while a render runs, they halve its speed. About 60-75 min per video.
+- Scheduling works from the Zapier upload: privacy_status private + publish_at with +08:00; check publishAt in the result.
+- 'jump' legs push a tall character's head off the canvas top: use 'run' legs for airborne Rex.
+- Tinted faces in dark shots turn brown: light them with emissive (glow), do not dim them.
+- People on a sofa: raise ~0.6 m and bring forward, or they sink into the cushions.
+- 2D cloth props clip at the canvas edge: make towels and big props in 3D.
+- Text on papers/books must avoid y 700-862 (caption band): lay the page out around it.
