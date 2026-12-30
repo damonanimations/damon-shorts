@@ -159,3 +159,14 @@ Gate 4 (viewer): first second static; middle slow; nothing showed the fish remem
 - People on a sofa: raise ~0.6 m and bring forward, or they sink into the cushions.
 - 2D cloth props clip at the canvas edge: make towels and big props in 3D.
 - Text on papers/books must avoid y 700-862 (caption band): lay the page out around it.
+
+## 30 Dec 2026 - vending (all caught before posting)
+- Render workers: software GL uses ~1 core per capture, so run render_chunks.sh (front) + render_back.sh (from the end). Never start a second render_back: "Done" in the shell is only the setsid wrapper; check with ps first. Two workers on one file corrupted a chunk, and packet count did not catch it. Decode-test every chunk before joining.
+- Melting drips: one thick drip on a blob read as something rude. Use a wide puddle and 5 thin drips of different lengths.
+- Tags at ny 0.8 covered the machine's eyes: aim the camera higher (at y 1.67, z 3.75) so tags sit above the machine.
+- Key prop (stuck snack) sat under the caption: lower the camera target and crouch the character instead.
+- Queue: line people up on a diagonal so no face is hidden behind Rex.
+- Holds under "And Rex?" froze for 0.8 s: camera drift must cover the whole shot. Run freezedetect (0.4 s) on the final.
+- THREE.Shape holes: absarc(0, 2PI, clockwise=true) draws nothing; use false.
+- align_full.py can fail on long audio: use align_seg.py with groups split at silences.
+- Only fast shots need mb:1; calm shots without it render about 3x faster.
