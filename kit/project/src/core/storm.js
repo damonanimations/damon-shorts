@@ -1,0 +1,3 @@
+// 2D text tags for the overlay
+export function word(text, bg = '#FFFFFF', fg = '#1F1C33', size = 0.12) { const F = '900 120px Inter', m = document.createElement('canvas').getContext('2d'); m.font = F; const w = Math.ceil(m.measureText(text).width), c = document.createElement('canvas'); c.width = w + 120; c.height = 210; const x = c.getContext('2d'), W = c.width, H = 210;
+  x.fillStyle = bg; x.strokeStyle = '#1F1C33'; x.lineWidth = 14; x.beginPath(); x.roundRect(8, 8, W - 16, H - 16, 40); x.fill(); x.stroke(); x.fillStyle = fg; x.font = F; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, W / 2, H / 2 + 6); return { base: size, aspect: W / H, material: { map: { image: c } } }; }

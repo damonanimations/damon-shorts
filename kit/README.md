@@ -189,3 +189,6 @@ Full notes: "claude/monetization-playbook.md" in the claude.ai "Youtube" project
 - Read kit/QA_CHECKLIST.md and kit/QA_ERROR_LOG.md before QA. Four gates on the FINAL render: qa.js (0 failures, nothing silenced), review_sheets.py at 4 fps read sheet by sheet, glitch-hunter agent (GLITCH_HUNTER_PROMPT.md), viewer agent.
 - qa.js new checks: phasing (props count even if noSolid), canvas-edge (drawing cut off by its own cut-out), grips (qa(..., { grips: [{ toon, hand, target }] })), continuity (no jumps between frames / across cuts).
 - Never mark seats, stairs, vehicles, doors or anything a character touches noSolid to get a pass. Keep set colours away from Damon blue (#3C6FB6) and Rex orange (#E07A2E).
+
+## Rebuilding after a workspace reset (added 1 Jan 2027)
+`kit/project/` is the complete current engine (src, tools, index.html). To start: copy the skill's `styles/tall-tale/example` (fonts + vendor) to `/root/faceless-shorts/<name>`, then `kit/project/*` over it, and `kit/tmpl/*` to `/root/faceless-shorts/_tmpl/`. `pip install pocketsphinx scipy`. Each Short = `_tmpl/<name>.py` (gen2) + one kit in `src/core/`.
