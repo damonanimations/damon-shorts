@@ -170,3 +170,11 @@ Gate 4 (viewer): first second static; middle slow; nothing showed the fish remem
 - THREE.Shape holes: absarc(0, 2PI, clockwise=true) draws nothing; use false.
 - align_full.py can fail on long audio: use align_seg.py with groups split at silences.
 - Only fast shots need mb:1; calm shots without it render about 3x faster.
+
+## 2 Jan 2027 - shave (all caught before posting)
+- Workspace was reset and five kit files had never been saved. The whole engine now lives in kit/project: update it after EVERY video.
+- Instanced hair with zero scale = NaN normals, which bloom smears into a grey rectangle. Keep scales >= 0.03. It lasted a few frames in the hook, and only a frame-by-frame look at the final render caught it: always check the first 48 frames of the final file.
+- Never put a // comment in the middle of a one-line function: it swallowed the code after it. Use /* */.
+- Macro props (a thick brown post stroked by a finger) looked rude: make hairs thin, show several, and use Damon for the touch gags.
+- Characters flung by a blast must stay in front (z), or the effect hides them.
+- Brow bug (worried/sad brows slanting the same way) was back because the old toon.js was restored; fixed in kit/project.

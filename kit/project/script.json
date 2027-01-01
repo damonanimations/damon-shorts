@@ -1,0 +1,66 @@
+{
+ "voice": "am_michael",
+ "speed": 1.05,
+ "music": "none",
+ "own_audio": true,
+ "title": "Does shaving make your hair grow back thicker? #shorts",
+ "sources": [
+  "Mayo Clinic: Hair removal - does shaved hair grow back thicker?",
+  "Scientific American: Fact or Fiction - If you shave hair it will grow back thicker",
+  "Trotter 1928, Anatomical Record"
+ ],
+ "lines": [
+  {
+   "text": "I shaved ONCE!"
+  },
+  {
+   "text": "And it grew back THICKER!"
+  },
+  {
+   "text": "WRONG, you idiot!"
+  },
+  {
+   "text": "Your razor only cuts the hair you can see."
+  },
+  {
+   "text": "The part that grows it is hiding under your skin,"
+  },
+  {
+   "text": "and it has no idea you even shaved."
+  },
+  {
+   "text": "So why does it feel thicker?"
+  },
+  {
+   "text": "A hair you've never cut has a soft, pointy tip."
+  },
+  {
+   "text": "Your razor chops it flat."
+  },
+  {
+   "text": "Same hair. Spikier end."
+  },
+  {
+   "text": "Here's the funny part."
+  },
+  {
+   "text": "Scientists tested this in nineteen twenty eight...",
+   "caps": "Scientists | tested | this in | 1928... @nineteen"
+  },
+  {
+   "text": "and your uncle still doesn't believe it."
+  },
+  {
+   "text": "Send this to him."
+  },
+  {
+   "text": "And Rex?"
+  },
+  {
+   "text": "He picked the razor back up."
+  },
+  {
+   "text": "Just one more time..."
+  }
+ ]
+}
