@@ -1,9 +1,9 @@
-// DOES SHAVING MAKE HAIR GROW BACK THICKER? Loop: last frame = first frame (razor on cheek), then BOOM. Hook test: explosion inside 0.1 s, 33 s long.
+// DOES READING IN THE DARK RUIN YOUR EYES? Loop: last frame = first frame (Rex reading, eyes starting to pop). Hook: eyeballs balloon out inside 0.1 s.
 import * as THREE from 'three';
 import { clamp, eio, eo, eob, ctx } from './core/lib.js';
 import { L, Le, Wd, T } from './core/timing.js';
 import { camera } from './core/engine.js';
-import * as K from './core/shave.js';
+import * as K from './core/dark.js';
 import * as ST from './core/storm.js';
 import { Toon } from './core/toon.js';
 import { qa, markToon, fitCam } from './core/qa.js';
@@ -16,9 +16,10 @@ const box8 = (a, b) => [0, 1, 2, 3, 4, 5, 6, 7].map((i) => V3(i & 1 ? b.x : a.x,
 const LOOK = {
   kid: { body: '#3C6FB6', hat: 'cap', hatCol: '#D8343F', kid: true, pattern: 'stripes', patCol: '#5A8FD6', extra: ['freckles'] },
   rex: { body: '#E07A2E', hat: 'none', pattern: 'plain', extra: ['glasses'] },
-  sci: { body: '#F4F7FC', hat: 'bun', hatCol: '#5A3420', kid: true, pattern: 'plain', neck: 'bowtie', neckCol: '#3F8F8A', extra: ['glasses'] },
-  m1: { body: '#7A5C8F', hat: 'none', pattern: 'vest', patCol: '#4A3A5F', neck: 'bowtie', neckCol: '#D8343F' }, m2: { body: '#4F7F9F', hat: 'none', pattern: 'stripes', patCol: '#6C9DBD' }, m3: { body: '#B5683A', hat: 'none', pattern: 'check', patCol: '#8A4A26' }, m4: { body: '#5F8A4F', hat: 'none', pattern: 'plain', neck: 'tie', neckCol: '#F6C93C' },
-  unc: { body: '#F6F1E4', hat: 'none', pattern: 'apron', patCol: '#D8343F', extra: ['mustache', 'blush'] },
+  mum: { body: '#C2477F', hat: 'bow', hatCol: '#F6C93C', hairCol: '#6B3F2A', pattern: 'apron', patCol: '#FFE9F2', extra: ['blush'] },
+  nan: { body: '#8C6FC9', hat: 'bow', hatCol: '#F6C93C', hairCol: '#D9DEE8', pattern: 'apron', patCol: '#FFE9F2', extra: ['glasses', 'blush'] },
+  baby: { body: '#FFD23F', hat: 'none', kid: true, pattern: 'plain', extra: ['blush', 'freckles'] },
+  old: { body: '#3C6FB6', hat: 'cap', hatCol: '#D8343F', kid: true, pattern: 'stripes', patCol: '#5A8FD6', mustacheCol: '#F4F4F8', extra: ['glasses', 'mustache', 'freckles'] },
 };
 const mouth = (t, line, rate = 13) => { const w = T.words.find((w) => w.line === line && t >= w.s - 0.02 && t <= w.e); return w ? Math.round(Math.abs(Math.sin((t - w.s) * rate + 0.6))) : 0; };
 
@@ -28,11 +29,13 @@ export function buildShots(E) {
   const cut = (i) => (i === 0 ? 0 : L(i) - 0.06);
   const cam = camera(50);
   let gt = 0;
-  const BA = K.bathroom(E), SK3 = K.skin(E), MA = K.macro(E), LB = K.lab28(E), YD = K.yard(E), M1 = BA.M, M2 = BA.M2, RT = SK3.roots;
+  const BD = K.bedroom(E), BE = K.bigEye(E), GY = K.gymEyes(E), DS = K.desert(E), BK = K.book(), BX = K.burst(), PB = K.proofBox(), MO = K.moth(), WV = K.waves(), EE = [K.eyeball({ T: 0.55 }), K.eyeball({ T: 0.55 })]; [BK, BX, PB, MO, WV, ...EE].forEach((o) => BD.scene.add(o));
+  const SP = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.CylinderGeometry(1, 0.45, 1, 18, 1, true), new THREE.MeshStandardMaterial({ color: '#FFB3BE', roughness: 0.6, side: THREE.DoubleSide })); m.userData.noSolid = m.userData.noOcclude = true; m.castShadow = true; BD.scene.add(m); return m; });
+  const PI = Math.PI, cane = (g, x, y) => { g.save(); g.lineCap = 'round'; [[24, '#1F1C33'], [12, '#A5602F']].forEach(([w, c]) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(x - 30, y - 4); g.quadraticCurveTo(x - 22, y - 30, x, y - 24); g.quadraticCurveTo(x + 10, y - 18, x + 8, y); g.lineTo(x + 8, 985); g.stroke(); }); g.restore(); };
   const W = (t, bg, fg, sz) => ST.word(t, bg, fg, sz), Y = '#F6E27A', R = '#D8233A', I = '#1F1C33', GR = '#7BD389', BL = '#8FC0FF', OR = '#FFB072';
   const PPL = []; const mk = (look, h, name, sc) => { const t = markToon(new Toon({ ...look, extra: [...(look.extra || [])] }, { height: h }), { ground: 0 }); t.qaName = name; sc.add(t.group); t.group.visible = false; PPL.push(t); return t; };
-  const TAG = { thick: W('THICKER?!', R, '#FFFFFF', 0.115), root: W('THE ROOT', Y, I, 0.12), noi: W('NO IDEA', Y, R, 0.13), scr: W('SCRATCHY!', Y, R, 0.108), soft: W('SOFT', GR, I, 0.145), flat: W('FLAT', R, '#FFFFFF', 0.145), same: W('SAME WIDTH', GR, I, 0.108), ow: W('OW!!', R, '#FFFFFF', 0.15), y28: W('1928', Y, I, 0.16), nope: W('NOPE', R, '#FFFFFF', 0.145), send: W('SEND IT', Y, R, 0.12) };
-  const rex = mk(LOOK.rex, 1.6, 'Rex', BA.scene), dam = mk(LOOK.kid, 1.4, 'Damon', BA.scene), sci = mk(LOOK.sci, 1.45, 'Scientist', LB.scene), men = ['m1', 'm2', 'm3', 'm4'].map((k, i) => mk(LOOK[k], 1.6, 'Man ' + (i + 1), LB.scene)), unc = mk(LOOK.unc, 1.68, 'Uncle', YD.scene), dM = mk(LOOK.kid, 1.4, 'Damon (on skin)', MA.scene);
+  const TAG = { blind: W('BLIND!!', R, '#FFFFFF', 0.14), huge: W('HUGE', Y, R, 0.15), grab: W('MORE LIGHT!', Y, I, 0.1), ok: W('NOT BROKEN', GR, I, 0.1), ot: W('OVERTIME', Y, R, 0.12), ouch: W('OUCH', R, '#FFFFFF', 0.145), bl: W('BLINKS: 0', Y, R, 0.115), dry: W('SO DRY', R, '#FFFFFF', 0.135), gn: W('GOOD AS NEW', GR, I, 0.094), a1: W('AGE 1', Y, I, 0.135), a2: W('AGE 10', Y, I, 0.135), a3: W('AGE 80', Y, I, 0.135), emp: W('EMPTY', R, '#FFFFFF', 0.14), send: W('SEND IT', Y, R, 0.12) };
+  const rex = mk(LOOK.rex, 1.6, 'Rex', BD.scene), dam = mk(LOOK.kid, 1.4, 'Damon', BD.scene), mum = mk(LOOK.mum, 1.6, 'Mum', BD.scene), nan = mk(LOOK.nan, 1.5, 'Old mum', BD.scene), baby = mk(LOOK.baby, 0.98, 'Baby Damon', BD.scene), old = mk(LOOK.old, 1.36, 'Old Damon', BD.scene);
   const RIM = 0.85, RIMAT = V3(-2, 4, 0.5);
   const DAY = { bloom: 0.1, bloomThreshold: 0.95, exposure: 1.0, sat: 1.12, contrast: 0.5, tint: 0.3, ao: 1, shoulder: 1 };
   const M = (id, sc, from, to, at, at2, k, look = {}, ppl = [], det = []) => {
@@ -55,109 +58,114 @@ export function buildShots(E) {
   const drawOV = () => { OVL.forEach(([sp, nx, ny, k, sc]) => { const e = Math.min(1, k / 0.2), pop = 0.55 + 0.45 * e + 0.1 * Math.sin(k * 10) * (1 - e), h = sp.base * 2200 * sc * pop, w = h * sp.aspect, img = sp.material.map.image;
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(img, (nx + 1) / 2 * 1080 - w / 2, (1 - ny) / 2 * 1920 - h / 2, w, h); ctx.restore(); }); OVL.length = 0; };
   const since = (t, t0, dur = 0.4) => (t > t0 ? (t - t0) / dur + 0.001 : 0);
-  const reset = () => { OVL.length = 0; BA.M.set(0); BA.M2.set(0); BA.F.visible = BA.B.visible = BA.st.visible = false; SK3.zzz(gt, 0); SK3.R.visible = false; RT.forEach((r) => { r.top.visible = true; r.top.position.set(0, 0.03, 0.08); r.top.rotation.set(0, 0, 0); r.cap.visible = false; r.eye(1); r.mo.scale.set(1.2, 0.8, 0.4); r.B.scale.setScalar(1); r.B.rotation.z = 0; }); MA.R.visible = MA.FG.visible = MA.top.visible = MA.B.visible = false; MA.A.position.x = 0; MA.rings.forEach((r) => { r.visible = false; }); MA.burst(V3(0, 0, 0), 0); LB.fs.forEach((f) => { f.visible = false; });
+  const reset = () => { OVL.length = 0; [BK, PB, MO, WV, ...EE, ...SP].forEach((o) => { o.visible = false; o.rotation.set(0, 0, 0); }); BX.set(0); EE.forEach((e) => { e.red(0); e.look(0, 0); e.pupil(0.25); }); BD.light(1); BE.hide(); BE.zzz(gt, 0); BE.Ey.red(0); BE.Ey.look(0, 0); BE.lids(1);
     PPL.forEach((p) => { p.group.visible = false; p.group.rotation.set(0, 0, 0); p.qaGround = 0; p.qaAir = false; p.qaCropY = null; p.qaMoveOK = true; p.qaBuryY = null; p.qaRide = false; p.blob.visible = true; p.mesh.rotation.z = 0; p.mat.emissive.set('#FFFFFF'); p.mat.emissiveIntensity = 0.5; }); };
   const stand = (tn, p, st = {}) => { tn.group.visible = true; tn.at(p.x, p.y, p.z); tn.set({ mood: 'neutral', armL: [10, 4], armR: [10, 4], ...st }); };
   const bb = (x, y0, y1, z, w = 0.3) => box8(V3(x - w, y0, z - 0.1), V3(x + w, y1, z + 0.1));
   const C = (v) => v.clone(), LK = { ...DAY, aperture: 0.0003 }, ex = (lt, r = 9) => 1 - Math.exp(-lt * r), pr = (lt, d) => ex(lt) * 0.9 + 0.1 * clamp(lt / d);
   const phone = (k) => (g, x, y) => { g.save(); g.translate(x, y - 66); g.fillStyle = I; g.beginPath(); g.roundRect(-50, -92, 100, 158, 16); g.fill(); g.fillStyle = '#F2F5F7'; g.beginPath(); g.roundRect(-41, -82, 82, 138, 9); g.fill(); g.fillStyle = '#F6C93C'; g.beginPath(); g.roundRect(-33, -70, 66, 72, 8); g.fill(); g.fillStyle = I; g.beginPath(); g.moveTo(-10, -52); g.lineTo(17, -34); g.lineTo(-10, -16); g.fill(); g.fillStyle = k ? '#3FBF6A' : '#5AA9F0'; g.beginPath(); g.roundRect(-33, 14, 66, 32, 14); g.fill(); g.fillStyle = '#FFF'; g.font = '900 20px Inter'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(k ? 'SENT' : 'SEND', 0, 31); g.restore(); };
-  const HL = { ...LK, rimAt: V3(-2.6, 4.5, 1), rimCol: '#FFF0D0' }, MC = { ...LK, ao: 0.8 };
-  const RX = V3(-0.12, 0, 0.1), DX = V3(0.42, 0, -0.15), DP = V3(0.30, 0, 0.25);
-  const headR = (p = RX) => V3(p.x, p.y + 1.338, p.z), CL = (p, y0, y1, w, dx, fov, box, push) => FR(bb(p.x, p.y + y0, p.y + y1, p.z, w), V3(dx, -0.04, -1), fov, box, push);
-  const atHead = (o, p = RX, y = 1.338) => { o.visible = true; o.position.set(p.x, p.y + y, p.z); o.rotation.y = Math.atan2(cam.position.x - p.x, cam.position.z - p.z); };
-  // the loop pose: first frame = last frame
-  const CHEEK = [71, 114], CAM0 = V3(0.06, 1.49, 2.55), AT0 = V3(0.06, 1.49, 0), HOLD = { mood: 'worried', look: [0.55, 0.3], armL: [12, 20], armR: CHEEK, holdR: K.razor2D, v: 'h' }, DH = { mood: 'shock', look: [-0.8, -0.3], armL: [18, 116], armR: [18, 116], v: 'dh' };
+  const NL = 0.28, HL = { ...LK, rimAt: V3(-2.6, 4.5, 1), rimCol: '#FFF0D0' }, NT = { ...LK, exposure: 1.12, rimAt: V3(-2.0, 4.2, 0.6), rimCol: '#BFD0FF' }, MC = { ...LK, ao: 0.8 };
+  const RX = V3(-0.14, 0, 0.1), DX = V3(0.43, 0.20, 0.1), DP = V3(0.30, 0, 1.15);
+  const CL = (p, y0, y1, w, dx, fov, box, push) => FR(bb(p.x, p.y + y0, p.y + y1, p.z, w), V3(dx, -0.04, -1), fov, box, push);
+  const CAM0 = V3(0.10, 1.50, 2.75), AT0 = V3(0.10, 1.50, 0), K0 = 0.10, RD = [8, 60];
+  const bed = (p) => { p.qaAir = p.qaRide = p.qaCrowd = true; p.qaCropY = 0.75; p.qaBuryY = 0.9; p.blob.visible = false; };
+  // eyes bulging out of a face: k 0.1 = popping, 1 = enormous
+  const bulge = (tn, k, t, { red = 0, lx = 0, ly = 0, shrink = 1 } = {}) => EE.forEach((e, i) => { const s = i ? 1 : -1, r = (0.045 + 0.30 * k) * shrink, o = K.toonPt(tn, 256 + s * 46, tn === dam ? 370 : 182), w = 0.035 * k * Math.sin(t * 27 + i * 2), p = V3(o.x + s * (0.26 * k) + w, o.y + 0.10 * k - w, o.z + 0.05 + 0.48 * k); e.visible = true; e.position.copy(p); e.scale.setScalar(r); e.red(red); e.look(lx + 0.3 * k * Math.sin(t * 19 + i), ly); const m = SP[i], d = p.clone().sub(o), l = d.length(); m.visible = k > 0.16; m.position.copy(o).addScaledVector(d, 0.5); m.scale.set(r * 0.5, l, r * 0.5); m.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize()); });
+  const bookAt = (p, sc = 1, rx = -0.25, rz = 0) => { BK.visible = true; BK.position.copy(p); BK.scale.setScalar(sc); BK.rotation.set(rx, 0, rz); };
+  const BP = V3(RX.x, 0.86, 0.40), HOLD = { mood: 'shock', look: [0, 0.8], armL: RD, armR: RD, v: 'h' }, DH = { mood: 'tired', look: [-0.9, 0.1], armL: [6, 6], armR: [6, 6], v: 'dh' };
 
-  // ══ S00 · "I shaved ONCE!" ══ razor touches the cheek; hair detonates, Damon is blasted into the wall
-  const tO = Wd('ONCE', 0), B0 = 0.10;
-  add({ id: 'S00', at: 0, mb: 1, note: 'frame 1: Rex, foam beard, razor on his cheek; 0.1 s later his face explodes into hair and flings Damon into the tiles', draw(lt, d, t, blit) { gt = t; reset(); const q = t - B0, b = q > 0, k = b ? 0.72 * (1 - Math.exp(-q * 5.5)) + 0.28 * eio(clamp((t - tO + 0.12) / 0.35)) : 0; stand(rex, RX, b ? { mood: 'shock', look: [0, t < tO ? -0.5 : 0], talk: mouth(t, 0, 16), armL: [30, 96 + 8 * Math.sin(t * 30)], armR: [30, 96 - 8 * Math.sin(t * 30)], squash: 0.07 * Math.exp(-q * 6) * Math.sin(q * 34), v: 'x' } : HOLD); rex.qaCropY = 0.6; const f = eo(clamp((q - 0.06) / 0.35)); stand(dam, V3(DX.x - 0.07 * f, 0.26 * f - 0.05 * clamp((q - 0.5) / 0.6), DX.z + 0.35 * f), DH); dam.group.rotation.z = -0.13 * f; dam.qaCropY = 0.5; dam.qaAir = dam.qaRide = b; window.SHAKING = true; const sk = SK(t, [B0, tO], 0.045);
-    M('S00', BA.scene, C(CAM0).add(sk), V3(0.06, 1.52, 3.35).add(sk), AT0, V3(0.06, 1.52, 0), b ? eo(clamp(q / 1.2)) : 0, { ...HL, fov: 46, pre: () => { atHead(M1); M1.set(k, t, { keep: [[0.55 + 0.03 * f, -0.42 + 0.23 * f, 0.33]], size: 1.0 }); atHead(BA.F); BA.F.set(b ? Math.min(0.99, q / 0.7) : 0, 1); } }, [rex, dam]); blit(); drawOV(); } });
-  cue(0.0, 'tock', { gain: 0.5 }); cue(B0, 'slam', { gain: 0.8 }); cue(B0 + 0.02, 'whoosh', { dur: 0.5, gain: 0.7 }); cue(B0 + 0.36, 'thud', { gain: 0.6 }); cue(tO, 'boing', { gain: 0.5 });
+  // ══ S00 · "I read in the dark ONCE!" ══ Rex reading in bed; his eyeballs balloon out of his head
+  const tO = Wd('ONCE', 0), B0 = 0.10, tBl = Wd('BLIND', 1);
+  add({ id: 'S00', at: 0, mb: 1, note: 'frame 1: Rex in bed in the moonlight, book open, eyes already popping; 0.1 s later they balloon out at the camera on stalks', draw(lt, d, t, blit) { gt = t; reset(); BD.light(NL); const q = t - B0, b = q > 0, k = b ? K0 + 0.58 * (1 - Math.exp(-q * 7)) + 0.10 * Math.exp(-q * 5) * Math.sin(q * 30) + 0.14 * eob(clamp((t - tO + 0.05) / 0.3)) : K0; stand(rex, RX, b ? { mood: 'shock', look: [0, 0], talk: mouth(t, 0, 16) || mouth(t, 1, 16), armL: [34, 96 + 9 * Math.sin(t * 28)], armR: [34, 96 - 9 * Math.sin(t * 28)], squash: 0.06 * Math.exp(-q * 6) * Math.sin(q * 34), v: 'x' } : HOLD); bed(rex); const j = clamp((q - 0.05) / 0.2); stand(dam, V3(DX.x - 0.03 * j, DX.y + 0.10 * Math.sin(PI * clamp(q / 0.4)), DX.z - 0.05 * j), b ? { mood: 'shock', look: [-0.9, -0.3], armL: [15, 112], armR: [15, 112], v: 'ds' } : DH); bed(dam); const f = clamp(q / 0.7); bookAt(b ? V3(BP.x - 0.5 * f, BP.y + 1.0 * f - 1.9 * f * f, BP.z + 0.3 * f) : BP, 1, -0.25 - 4 * f, 3 * f); BK.visible = f < 0.98; window.SHAKING = true; const sk = SK(t, [B0, tO], 0.04);
+    M('S00', BD.scene, C(CAM0).add(sk), V3(-0.03, 1.52, 3.35).add(sk), AT0, V3(-0.03, 1.52, 0), b ? eo(clamp(q / 1.1)) : 0, { ...NT, fov: 46, pre: () => bulge(rex, k, t) }, [rex, dam]); blit(); drawOV(); } });
+  cue(0.0, 'tock', { gain: 0.4 }); cue(B0, 'boing', { gain: 0.8 }); cue(B0 + 0.02, 'whoosh', { dur: 0.5, gain: 0.7 }); cue(tO - 0.03, 'boing', { gain: 0.7 }); cue(tO, 'slam', { gain: 0.5 });
 
-  // ══ S01 · "And it grew back THICKER!" ══ hair floods the whole room
-  const tT = Wd('THICKER', 1);
-  add({ id: 'S01', at: cut(1), mb: 1, note: 'wide: the hair floods the room, Damon\'s head pops out of it; on "THICKER" it bursts again', draw(lt, d, t, blit) { gt = t; reset(); const k2 = eob(clamp((t - tT + 0.05) / 0.3)), pop = eob(clamp((lt - 0.25) / 0.25)); stand(rex, RX, { mood: 'shock', look: [0.3 * Math.sin(t * 13), 0], talk: mouth(t, 1, 16), armL: [34, 100 + 9 * Math.sin(t * 26)], armR: [34, 100 - 9 * Math.sin(t * 26)], v: 'y' }); rex.qaCropY = 0.6; stand(dam, V3(0.42, 0.16 + 0.12 * pop, 0.2), { mood: t > tT ? 'shock' : 'angry', look: [-0.6, 0], armL: [20, 110], armR: [20, 110], v: 'p' }); dam.group.rotation.z = -0.10; dam.qaCropY = 0.9; dam.qaAir = dam.qaRide = true; window.SHAKING = true; const sk = SK(t, [tT], 0.05), D0 = [0.65, 0.16 + 0.12 * pop + 0.903 - 1.338, 0.36];
-    M('S01', BA.scene, V3(0.10, 1.54, 3.3).add(sk), V3(0.10, 1.56, 3.55).add(sk), V3(0.10, 1.54, 0), V3(0.10, 1.56, 0), mv(lt, d), { ...HL, fov: 46, pre: () => { atHead(M1); M1.set(1, t, { keep: [D0], size: 1.05 + 0.25 * k2 }); M2.position.set(RX.x, 1.338, RX.z - 0.5); M2.visible = true; M2.set(1, t, { keep: [D0], size: 1.25 + 0.5 * k2, R: 0.35 }); ov(TAG.thick, 0, 0.72, since(t, tT)); } }, [rex, dam]); blit(); drawOV(); } });
-  cue(cut(1), 'whoosh', { gain: 0.35 }); cue(cut(1) + 0.28, 'pop', { gain: 0.6 }); cue(tT - 0.02, 'slam', { gain: 0.6 }); cue(tT, 'stamp', { gain: 0.5 });
+  // ══ S01 · "And now I'm BLIND!" ══ they burst like balloons
+  add({ id: 'S01', at: cut(1), mb: 1, note: 'the eyes swell, quiver and POP into confetti on "BLIND"; Rex gropes around with spiral eyes, poking Damon in the face', draw(lt, d, t, blit) { gt = t; reset(); BD.light(NL); const q = t - tBl, b = q > 0; stand(rex, RX, { mood: b ? 'dizzy' : 'shock', talk: mouth(t, 1, 16), armL: b ? [13 + 8 * Math.sin(t * 9), 62] : [34, 100], armR: b ? [13 - 8 * Math.sin(t * 9), 62] : [34, 100], lean: b ? 2 * Math.sin(t * 8) : 0, v: 'y' + (b ? 1 : 0) }); bed(rex); stand(dam, DX, { mood: b && q > 0.35 ? 'angry' : 'shock', look: [-0.9, -0.2], armL: [20, 108], armR: [20, 108], v: 'p' }); bed(dam); BX.position.set(RX.x, 1.45, 0.55); BX.set(b ? q / 0.95 : 0); window.SHAKING = true; const sk = SK(t, [tBl], 0.05);
+    M('S01', BD.scene, V3(-0.02, 1.54, 3.45).add(sk), V3(0.06, 1.53, 3.1).add(sk), V3(-0.02, 1.54, 0), V3(0.06, 1.53, 0), mv(lt, d), { ...NT, fov: 46, pre: () => { if (!b) bulge(rex, 0.82 + 0.14 * clamp(lt / 0.65), t * 1.5, { red: clamp(lt / 0.5) }); ov(TAG.blind, 0, 0.66, since(t, tBl)); } }, [rex, dam]); blit(); drawOV(); } });
+  cue(cut(1), 'zip', { gain: 0.35 }); cue(tBl, 'pop', { gain: 1.0 }); cue(tBl, 'slam', { gain: 0.5 }); cue(tBl + 0.5, 'tock', { gain: 0.4 });
 
   // ══ S02 · "WRONG, you idiot!" ══
   const wW = Wd('WRONG', 2), FR02 = CL(DP, 0.62, 1.42, 0.42, -0.05, 40, [90, 890, 990, 1830], 0.8);
-  add({ id: 'S02', at: wW - 0.10, mb: 7, note: 'slam zoom: Damon furious, a wall of hair behind him', draw(lt, d, t, blit) { gt = t; reset(); const k = eob(clamp(lt / 0.2)); window.SHAKING = lt < 0.5; stand(dam, DP, { mood: 'angry', talk: mouth(t, 2, 16), look: [-0.3, 0], armL: [24 + 22 * k, 60 + 34 * k], armR: [26, 44], squash: 0.05 * (1 - k), v: 'w' }); dam.qaCropY = 0.62; const sk = SK(t, [wW + 0.02], 0.04);
-    M('S02', BA.scene, C(FR02.from).add(sk), C(FR02.to).add(sk), FR02.at, null, ex(lt), { ...HL, fov: 40, pre: () => { M1.visible = true; M1.position.set(-0.55, 1.0, -0.75); M1.set(1, t, { size: 1.35 }); } }, [dam]); blit(); drawOV(); } });
+  add({ id: 'S02', at: wW - 0.10, mb: 7, note: 'lights on, slam zoom: Damon furious', draw(lt, d, t, blit) { gt = t; reset(); const k = eob(clamp(lt / 0.2)); window.SHAKING = lt < 0.5; stand(dam, DP, { mood: 'angry', talk: mouth(t, 2, 16), look: [-0.3, 0], armL: [24 + 22 * k, 60 + 34 * k], armR: [26, 44], squash: 0.05 * (1 - k), v: 'w' }); dam.qaCropY = 0.62; const sk = SK(t, [wW + 0.02], 0.04);
+    M('S02', BD.scene, C(FR02.from).add(sk), C(FR02.to).add(sk), FR02.at, null, ex(lt), { ...HL, fov: 40 }, [dam]); blit(); drawOV(); } });
   cue(wW - 0.10, 'whoosh', { gain: 0.6 }); cue(wW, 'slam', { gain: 0.75 });
 
-  // ══ S03 · "Your razor only cuts the hair you can see." ══ giant razor mows the surface
-  const tCu = Wd('cuts', 3), xs = [-0.72, 0, 0.72];
-  add({ id: 'S03', at: cut(3), mb: 1, note: 'cutaway of skin with three big hairs; a giant razor mows along the surface and the tops topple', draw(lt, d, t, blit) { gt = t; reset(); const x = -1.75 + 1.75 * clamp(t - tCu + 0.45, 0, 9) * 1.25; SK3.R.visible = true; SK3.R.position.set(x, 0.04, 0.0); SK3.R.scale.setScalar(1.45); SK3.R.rotation.z = 0.02 * Math.sin(t * 40); RT.forEach((r, i) => { const e = x + 0.38 - xs[i]; r.eye(1, 0, 0.9); if (e > 0) { const u = Math.min(1.4, e / 1.1); r.top.position.set(0.55 * u, 0.03 + 1.25 * u - 1.35 * u * u, 0.08 + 0.5 * u); r.top.rotation.z = -3.4 * u; r.top.visible = u < 1.35; } else r.top.rotation.z = 0.05 * Math.sin(t * 4 + i); });
-    M('S03', SK3.scene, V3(-0.10, 0.34, 4.1), V3(0.06, 0.30, 3.75), V3(-0.06, 0.24, 0), V3(0.04, 0.20, 0), mv(lt, d), { ...MC, fov: 46 }, []); blit(); drawOV(); } });
-  cue(cut(3), 'slide', { dur: 1.5, gain: 0.45 }); [0, 0.22, 0.44].forEach((q) => cue(tCu - 0.02 + q, 'zip', { gain: 0.35 }));
+  // ══ S03 · "When you turn the lights off," ══
+  const tOf = Wd('off', 3);
+  add({ id: 'S03', at: cut(3), mb: 1, note: 'Damon in bed reaches for the lamp; on "off" it clicks and the room drops into moonlight', draw(lt, d, t, blit) { gt = t; reset(); const off = t >= tOf, r = eio(clamp((t - tOf + 0.6) / 0.45)); BD.light(off ? 0 : 1); stand(dam, V3(DX.x - 0.05, DX.y, DX.z), { mood: off ? 'sly' : 'neutral', look: off ? [0, 0] : [0.9, -0.5], armR: [6 + 96 * r, 6 + 34 * r], armL: [6, 6], v: 'l' }); bed(dam); stand(rex, RX, { mood: off ? 'worried' : 'tired', look: off ? [0.5, -0.4] : [0, 0.5], armL: [6, 6], armR: [6, 6], v: 'm' }); bed(rex);
+    M('S03', BD.scene, V3(0.36, 1.62, 3.35), V3(0.34, 1.60, 3.1), V3(0.36, 1.62, 0), V3(0.34, 1.60, 0), mv(lt, d), { ...(off ? { ...NT, exposure: 0.74 } : HL), fov: 46 }, [rex, dam]); blit(); drawOV(); } });
+  cue(cut(3), 'whoosh', { gain: 0.3 }); cue(tOf, 'tock', { gain: 0.9 });
 
-  // ══ S04 · "The part that grows it is hiding under your skin," ══ dive down the hair to the root
-  const tHi = Wd('hiding', 4);
-  add({ id: 'S04', at: cut(4), mb: 1, note: 'the camera dives down through the skin and finds the hair roots: little pink bulbs peeking out, caught hiding', draw(lt, d, t, blit) { gt = t; reset(); const k = eio(clamp((t - cut(4) - 0.15) / 1.25)), a = t > tHi; RT.forEach((r, i) => { r.top.visible = false; r.eye(a ? 1.15 : 1, a ? Math.sin(t * 7 + i * 2) : 0, a ? 0 : 0.9); r.B.position.y = K.ROOT + 0.015 * Math.sin(t * 8 + i); r.mo.scale.set(a ? 0.9 : 1.2, a ? 1.2 : 0.6, 0.4); }); window.SHAKING = false;
-    M('S04', SK3.scene, V3(0.04, 0.10, 3.7), V3(0.02, -1.36, 3.05), V3(0.04, 0.0, 0), V3(0.02, -1.40, 0), k, { ...MC, fov: 46, pre: () => ov(TAG.root, 0, 0.58, since(t, tHi)) }, []); blit(); drawOV(); } });
-  cue(cut(4) + 0.15, 'whoosh', { dur: 0.9, gain: 0.45 }); cue(tHi, 'pop', { gain: 0.6 });
+  // ══ S04 · "your pupils open up huge," ══ S05 · "grabbing every bit of light they can." ══
+  const tHu = Wd('huge', 4), tOp = Wd('open', 4);
+  add({ id: 'S04', at: cut(4), mb: 1, note: 'one giant eye; the pupil swells from a dot to a black dinner plate; "HUGE"', draw(lt, d, t, blit) { gt = t; reset(); const a = eio(clamp((t - tOp) / 0.4)), b = eob(clamp((t - tHu + 0.05) / 0.3)); BE.Ey.pupil(0.13 + 0.12 * a + 0.20 * b); BE.lids(0.92 + 0.10 * b); BE.Ey.look(0.05 * Math.sin(t * 3), 0);
+    M('S04', BE.scene, V3(0, 0.56, 5.3), V3(0, 0.48, 4.7), V3(0, 0.56, 0), V3(0, 0.48, 0), mv(lt, d), { ...MC, fov: 46, pre: () => ov(TAG.huge, 0, 0.68, since(t, tHu)) }, []); blit(); drawOV(); } });
+  cue(cut(4), 'whoosh', { gain: 0.3 }); cue(tOp, 'slide', { gain: 0.4 }); cue(tHu, 'boing', { gain: 0.6 });
+  const tEv = Wd('every', 5);
+  add({ id: 'S05', at: cut(5), mb: 1, note: 'little gloved arms shoot out of the pupil and snatch floating stars of light; "MORE LIGHT!"', draw(lt, d, t, blit) { gt = t; reset(); BE.Ey.pupil(0.45 + 0.015 * Math.sin(t * 14)); BE.lids(1.02); BE.arms(t, clamp(lt / 0.2)); BE.stars(t, 1);
+    M('S05', BE.scene, V3(0, 0.46, 4.7), V3(0, 0.42, 4.3), V3(0, 0.46, 0), V3(0, 0.42, 0), mv(lt, d), { ...MC, bloom: 0.2, fov: 46, pre: () => ov(TAG.grab, 0, 0.72, since(t, tEv)) }, []); blit(); drawOV(); } });
+  [0.05, 0.35, 0.65, 0.95, 1.25].forEach((q, i) => cue(cut(5) + q, i % 2 ? 'pop' : 'zip', { gain: 0.4 }));
 
-  // ══ S05 · "and it has no idea you even shaved." ══ sound asleep
-  const tNo = Wd('no', 5), tEv = Wd('even', 5);
-  add({ id: 'S05', at: cut(5), note: 'close: the root is fast asleep in a nightcap, snoring; it opens one eye, shrugs, goes back to sleep; "NO IDEA"', draw(lt, d, t, blit) { gt = t; reset(); const pk = clamp((t - tEv) / 0.12) * (1 - clamp((t - tEv - 0.8) / 0.12)), br = 1 + 0.035 * Math.sin(t * 3.4); RT.forEach((r, i) => { r.top.visible = false; r.cap.visible = true; r.eye(i === 1 ? [0, pk] : 0, -0.3, 0.9); r.B.scale.set(br, 2 - br, 1); r.B.rotation.z = (i - 1) * 0.06 + 0.04 * Math.sin(t * 1.7 + i); const o = 0.7 + 0.5 * Math.max(0, Math.sin(t * 3.4)); r.mo.scale.set(o, o, 0.4); }); SK3.zzz(t, 1, 0.30);
-    M('S05', SK3.scene, V3(0.03, -1.40, 2.35), V3(0.03, -1.42, 2.0), V3(0.03, -1.42, 0), V3(0.03, -1.44, 0), mv(lt, d), { ...MC, fov: 46, pre: () => ov(TAG.noi, 0, 0.58, since(t, tNo)) }, []); blit(); drawOV(); } });
-  cue(cut(5) + 0.2, 'inhale', { dur: 0.8, gain: 0.35 }); cue(tNo, 'stamp', { gain: 0.5 }); cue(tEv, 'tock', { gain: 0.6 });
+  // ══ S06 · "They're not breaking." ══ S07 · "They're just working overtime." ══
+  const tNo = Wd('not', 6), tOt = Wd('overtime', 7);
+  add({ id: 'S06', at: 9.98, mb: 1, note: 'the eye looks left, right, blinks, perfectly fine; "NOT BROKEN"', draw(lt, d, t, blit) { gt = t; reset(); BE.Ey.pupil(0.42); const bk = Math.abs((lt - 0.75) / 0.09); BE.lids(bk < 1 ? bk : 1); BE.Ey.look(0.8 * Math.sin(lt * 7), 0.1);
+    M('S06', BE.scene, V3(0, 0.52, 5.1), V3(0, 0.50, 4.8), V3(0, 0.52, 0), V3(0, 0.50, 0), mv(lt, d), { ...MC, fov: 46, pre: () => ov(TAG.ok, 0, 0.70, since(t, tNo)) }, []); blit(); drawOV(); } });
+  cue(tNo, 'stamp', { gain: 0.5 }); cue(9.98 + 0.75, 'tock', { gain: 0.4 });
+  add({ id: 'S07', at: cut(7), mb: 1, note: 'two eyeballs in hard hats pump dumbbells, sweating, under a clock spinning like mad; "OVERTIME"', draw(lt, d, t, blit) { gt = t; reset(); GY.EYS.forEach((e) => { e.set(t); e.e.look(0.3 * Math.sin(t * 5), -0.2); e.e.pupil(0.3); }); GY.clock(t); const sk = V3(0, 0.006 * Math.sin(t * 18), 0);
+    M('S07', GY.scene, V3(0, 1.42, 3.9).add(sk), V3(0, 1.38, 3.5).add(sk), V3(0, 1.38, 0), V3(0, 1.34, 0), mv(lt, d), { ...HL, fov: 46, pre: () => ov(TAG.ot, 0, 0.84, since(t, tOt)) }, []); blit(); drawOV(); } });
+  [0.15, 0.85, 1.5].forEach((q) => cue(cut(7) + q, 'thud', { gain: 0.45 })); cue(tOt, 'stamp', { gain: 0.5 });
 
-  // ══ S06 · "So why does it feel thicker?" ══
-  const tFe = Wd('feel', 6), D6 = V3(0.40, 0.57, 0.02), R6 = V3(-0.10, 0, 0.1);
-  add({ id: 'S06', at: cut(6), mb: 1, note: 'Damon on a stool pokes Rex\'s stubbly chin and snatches his hand back; "SCRATCHY!"', draw(lt, d, t, blit) { gt = t; reset(); BA.st.visible = true; BA.st.position.set(D6.x, 0, D6.z); BA.st.scale.y = 1.213; const r = eio(clamp((t - tFe + 0.45) / 0.3)), o = eob(clamp((t - tFe - 0.10) / 0.18)); stand(rex, R6, { mood: o > 0.5 ? 'smug' : 'worried', look: [0.8, 0.3], armL: [12, 20], armR: [8, 6], sweat: 0, v: 'r' }); stand(dam, D6, { mood: o > 0.5 ? 'shock' : 'neutral', look: o > 0.5 ? [-0.5, 0.6] : [-0.9, 0], armL: o > 0 ? [30 - 4 * o, 80 + 6 * o] : [10 + 20 * r, 20 + 60 * r], armR: [10 + 14 * o, 12 + 80 * o], lean: -1.5 * o, v: 'k' }); dam.qaGround = 0.57; [rex, dam].forEach((p) => { p.qaCropY = 0.7; p.qaCrowd = true; });
-    M('S06', BA.scene, V3(0.13, 1.62, 2.95), V3(0.13, 1.63, 2.75), V3(0.13, 1.62, 0), V3(0.13, 1.63, 0), mv(lt, d), { ...HL, fov: 46, pre: () => { atHead(BA.B, R6); ov(TAG.scr, 0, 0.62, since(t, tFe + 0.12)); } }, [rex, dam]); blit(); drawOV(); } });
-  cue(cut(6), 'whoosh', { gain: 0.3 }); cue(tFe + 0.1, 'zip', { gain: 0.5 }); cue(tFe + 0.14, 'pop', { gain: 0.5 });
+  // ══ S08 · "So why do your eyes hurt?" ══
+  const tHr = Wd('hurt', 8);
+  add({ id: 'S08', at: 12.72, mb: 1, note: 'Rex in bed, eyes red and throbbing; "OUCH"', draw(lt, d, t, blit) { gt = t; reset(); BD.light(NL); const h = t > tHr - 0.05, p = 0.10 + 0.03 * Math.max(0, Math.sin(t * 10)); stand(rex, RX, { mood: 'worried', look: [0, 0], armL: [26, 118 + 5 * Math.sin(t * 9)], armR: [26, 118 - 5 * Math.sin(t * 9)], lean: 1.5 * Math.sin(t * 5), v: 'o' }); bed(rex); stand(dam, DX, { ...DH, look: [-0.9, -0.2] }); bed(dam);
+    M('S08', BD.scene, V3(0.10, 1.50, 2.95), V3(0.10, 1.49, 2.7), V3(0.10, 1.50, 0), V3(0.10, 1.49, 0), mv(lt, d), { ...NT, fov: 46, pre: () => { bulge(rex, p, 0, { red: 1, lx: 0.3 * Math.sin(t * 3) }); ov(TAG.ouch, 0, 0.62, since(t, tHr)); } }, [rex, dam]); blit(); drawOV(); } });
+  cue(12.72, 'whoosh', { gain: 0.3 }); cue(tHr, 'stamp', { gain: 0.5 });
 
-  // ══ S07 · "A hair you've never cut has a soft, pointy tip." ══ Damon, tiny, on the skin; the soft tip tickles him
-  const tSo = Wd('soft', 7), D7 = V3(0.64, 0, 0.05), HH = 1.42, HC = 0.62;
-  add({ id: 'S07', at: cut(7), mb: 1, note: 'tiny Damon on a patch of skin beside one giant uncut hair; it droops over and its fine tip tickles his cheek; "SOFT"', draw(lt, d, t, blit) { gt = t; reset(); const p = eio(clamp((t - tSo + 0.45) / 0.5)), w = Math.sin((t - tSo) * 16) * clamp((t - tSo) / 0.15), g = t > tSo - 0.02; MA.A.set(HH, { bend: 0.05 * Math.sin(t * 2.2) * (1 - p) + p * (0.57 + 0.04 * w) }); stand(dM, D7, { mood: g ? 'laugh' : 'neutral', look: g ? [0, 0] : [-0.8, -0.9], blink: g ? 1 : blink(t), armL: g ? [22, 80 + 9 * Math.sin(t * 15)] : [10, 8], armR: g ? [22, 80 - 9 * Math.sin(t * 15)] : [10, 8], lean: g ? 3 + 1.2 * Math.sin(t * 17) : 0, v: 't' + g }); dM.qaCropY = 0.2;
-    M('S07', MA.scene, V3(0.34, 1.35, 3.3), V3(0.38, 1.32, 2.85), V3(0.34, 1.22, 0), V3(0.38, 1.18, 0), mv(lt, d), { ...MC, fov: 46, pre: () => ov(TAG.soft, 0, 0.62, since(t, tSo)) }, [dM]); blit(); drawOV(); } });
-  cue(cut(7), 'whoosh', { gain: 0.3 }); cue(tSo, 'pop', { gain: 0.5 }); [0.25, 0.5, 0.75].forEach((q) => cue(tSo + q, 'tock', { gain: 0.3 }));
+  // ══ S09 · "You're staring so hard, you forget to blink." ══
+  const tFo = Wd('forget', 9), D9 = V3(0.20, 0.20, 0.1);
+  add({ id: 'S09', at: cut(9), mb: 1, note: 'push in on Damon glued to the book, eyes wide and twitching, never blinking; "BLINKS: 0"', draw(lt, d, t, blit) { gt = t; reset(); BD.light(NL); const k = 0.11 + 0.09 * eio(clamp(lt / d)) + 0.008 * Math.sin(t * 40); stand(dam, D9, { mood: 'shock', look: [0, 0.6], armL: RD, armR: RD, v: 's' }); bed(dam); bookAt(V3(D9.x, 0.72, 0.42), 0.92, -0.3);
+    M('S09', BD.scene, V3(0.20, 1.40, 2.35), V3(0.20, 1.34, 1.88), V3(0.20, 1.38, 0), V3(0.20, 1.31, 0), mv(lt, d), { ...NT, fov: 46, pre: () => { bulge(dam, k, t * 0.5, { ly: 0.5, lx: 0.5 * Math.sin(t * 2.6), red: clamp((lt - 1.2) / 1.2) * 0.8 }); ov(TAG.bl, 0, 0.66, since(t, tFo)); } }, [dam]); blit(); drawOV(); } });
+  cue(cut(9), 'inhale', { dur: 1.2, gain: 0.3 }); cue(tFo, 'stamp', { gain: 0.5 });
 
-  // ══ S08 · "Your razor chops it flat." ══
-  const tCh = Wd('chops', 8), tFl = Wd('flat', 8);
-  add({ id: 'S08', at: cut(8), mb: 1, note: 'the giant razor shears through the hair; the tip spins away, leaving a flat, blunt stump; "FLAT"', draw(lt, d, t, blit) { gt = t; reset(); const x = -2.6 + 2.5 * clamp((t - tCh + 0.42) / 0.5) + 3.4 * clamp((t - tCh - 0.08) / 0.5), c = x > -0.30, q = Math.max(0, (x + 0.30) / 3.4); MA.R.visible = x < 2.6; MA.R.position.set(x, HC, 0); MA.A.set(c ? HC : HH, { cut: c, bend: c ? 0 : 0.04 * Math.sin(t * 2.2) }); MA.top.visible = c && q < 1.1; MA.top.position.set(0.9 * q, HC + 1.9 * q - 1.9 * q * q, 0.5 * q); MA.top.rotation.z = -5 * q; const sk = SK(t, [tCh + 0.05], 0.03);
-    M('S08', MA.scene, V3(0.0, 1.45, 2.9).add(sk), V3(0.0, 1.50, 1.85).add(sk), V3(0.0, 0.98, 0), V3(0.0, 0.76, 0), mv(lt, d), { ...MC, fov: 46, pre: () => ov(TAG.flat, 0, 0.62, since(t, tFl)) }, []); blit(); drawOV(); } });
-  cue(tCh - 0.35, 'slide', { gain: 0.5 }); cue(tCh + 0.05, 'zip', { gain: 0.7 }); cue(tFl, 'stamp', { gain: 0.6 });
+  // ══ S10 · "They dry out." ══
+  const tDr = Wd('dry', 10);
+  add({ id: 'S10', at: cut(10), mb: 1, note: 'smash cut: an eyeball as a cracked desert, cactus on top, tumbleweed rolling past; "SO DRY"', draw(lt, d, t, blit) { gt = t; reset(); DS.Ey.look(0.5 * Math.sin(t * 2), 0.1); DS.Ey.pupil(0.18); const x = -1.5 + 2.5 * lt; DS.TW.position.set(x, 0.2 + 0.16 * Math.abs(Math.sin(t * 7)), 1.05); DS.TW.rotation.z = -x * 5;
+    M('S10', DS.scene, V3(0, 1.35, 4.3), V3(0, 1.30, 3.9), V3(0, 1.12, 0), V3(0, 1.08, 0), mv(lt, d), { ...HL, exposure: 1.02, fov: 46, pre: () => ov(TAG.dry, 0, 0.66, since(t, tDr)) }, []); blit(); drawOV(); } });
+  cue(cut(10), 'sizzle', { dur: 1.1, gain: 0.45 }); cue(tDr, 'stamp', { gain: 0.5 });
 
-  // ══ S09 · "Same hair." ══ S09b · "Spikier end." ══
-  const tSa = Wd('Same', 9), tSp = Wd('Spikier', 9);
-  add({ id: 'S09', at: cut(9), note: 'uncut and cut hair side by side; two identical green rings drop over them: exactly as wide', draw(lt, d, t, blit) { gt = t; reset(); MA.A.position.x = -0.25; MA.A.set(HH, { bend: 0.04 * Math.sin(t * 2) }); MA.B.visible = true; MA.B.position.x = 0.25; MA.B.set(0.72, { cut: true }); const k = eo(clamp((lt - 0.02) / 0.3)); MA.rings.forEach((r, i) => { r.visible = true; r.position.set(i ? 0.25 : -0.25, 1.5 - 1.2 * k, 0); r.rotation.set(Math.PI / 2, 0, 0); });
-    M('S09', MA.scene, V3(0, 1.05, 2.45), V3(0, 1.0, 2.2), V3(0, 0.80, 0), null, mv(lt, d), { ...MC, fov: 46, pre: () => ov(TAG.same, 0, 0.78, since(t, tSa + 0.15)) }, []); blit(); drawOV(); } });
-  cue(cut(9) + 0.25, 'ding', { gain: 0.5 });
-  add({ id: 'S09b', at: tSp - 0.06, mb: 1, note: 'Damon plonks down on the blunt stump like a stool: OW, he rockets off it', draw(lt, d, t, blit) { gt = t; reset(); MA.A.set(HC, { cut: true }); const h = tSp + 0.20, q = t - h, hit = q > 0, y = hit ? 0.56 + 0.15 * Math.abs(Math.sin(q * 9)) * Math.exp(-q * 1.2) + 0.03 : 0.56 + 0.45 * (1 - clamp((lt) / 0.26) ** 2); stand(dM, V3(0, y, 0.12), { legs: hit ? 'run' : 'sit', phase: t * 20, mood: hit ? 'shock' : 'proud', look: [0, hit ? 0.6 : 0], armL: hit ? [36, 92 + 14 * Math.sin(t * 24)] : [12, 20], armR: hit ? [36, 92 - 14 * Math.sin(t * 24)] : [12, 20], bob: 0, v: 'o' + hit }); if (hit) dM.at(0, y - 0.20, 0.12); dM.blob.visible = false; dM.qaAir = dM.qaRide = true; dM.qaCropY = 0.2; dM.qaBuryY = 0.75; MA.burst(V3(0, 0.66, 0.25), hit ? q / 0.35 : 0); const sk = SK(t, [h], 0.04);
-    M('S09b', MA.scene, V3(0, 1.60, 3.4).add(sk), V3(0, 1.60, 3.2).add(sk), V3(0, 1.60, 0), null, mv(lt, d), { ...MC, fov: 46, capOK: ['Damon (on skin)'], pre: () => ov(TAG.ow, 0, 0.76, since(t, h)) }, [dM]); blit(); drawOV(); } });
-  cue(tSp + 0.20, 'pop', { gain: 0.7 }); cue(tSp + 0.22, 'boing', { gain: 0.6 });
+  // ══ S11 · "Sleep it off." ══ S12 · "Good as new." ══
+  const tGo = Wd('Good', 12);
+  add({ id: 'S11', at: cut(11), mb: 1, note: 'the sore red eye droops shut and snores; on "Good" it springs open, white and sparkling; "GOOD AS NEW"', draw(lt, d, t, blit) { gt = t; reset(); const g = t > tGo - 0.03, c = eio(clamp(lt / 0.28)), o = eob(clamp((t - tGo + 0.03) / 0.2)); BE.Ey.red(g ? 0 : 1); BE.Ey.pupil(0.22); BE.lids(g ? o * 1.02 : 0.75 * (1 - c)); BE.zzz(t, !g && c > 0.9 ? 1 : 0); if (g) BE.stars(-(t - tGo) * 0.9 + 0.25, 1);
+    M('S11', BE.scene, V3(0, 0.54, 5.1), V3(0, 0.50, 4.7), V3(0, 0.54, 0), V3(0, 0.50, 0), mv(lt, d), { ...MC, fov: 46, pre: () => ov(TAG.gn, 0, 0.72, since(t, tGo)) }, []); blit(); drawOV(); } });
+  cue(cut(11), 'slide', { gain: 0.35 }); cue(cut(11) + 0.35, 'inhale', { dur: 0.6, gain: 0.35 }); cue(tGo, 'ding', { gain: 0.5 }); cue(tGo, 'pop', { gain: 0.5 });
 
-  // ══ S10 · "Here's the funny part." ══
-  const FR10 = CL(DP, 0.66, 1.42, 0.38, -0.10, 38, [130, 890, 950, 1800], 0.5);
-  add({ id: 'S10', at: 20.88, note: 'Damon leans in, sly, laughing', draw(lt, d, t, blit) { gt = t; reset(); const l = lt < 0.6; stand(dam, DP, { mood: l ? 'laugh' : 'sly', talk: l ? 0 : mouth(t, 10), look: [0.1, 0], armL: [22, 126 + 4 * Math.sin(t * 6)], armR: [14, 20], lean: -3 * eio(clamp(lt / d)), squash: l ? 0.02 * Math.sin(t * 24) : 0, v: 's' + l }); dam.qaCropY = 0.62; MF('S10', BA.scene, FR10, mv(lt, d), HL, [dam]); blit(); drawOV(); } });
-  cue(20.88, 'whoosh', { gain: 0.35 });
+  // ══ S13 · "Here's the funny part." ══
+  const FR13 = CL(DP, 0.66, 1.42, 0.38, -0.10, 38, [130, 890, 950, 1800], 0.5);
+  add({ id: 'S13', at: 20.98, note: 'Damon laughs, then leans in, sly', draw(lt, d, t, blit) { gt = t; reset(); const l = lt < 0.5; stand(dam, DP, { mood: l ? 'laugh' : 'sly', talk: l ? 0 : mouth(t, 13), look: [0.1, 0], armL: [22, 126 + 4 * Math.sin(t * 6)], armR: [14, 20], lean: -3 * eio(clamp(lt / d)), squash: l ? 0.02 * Math.sin(t * 24) : 0, v: 's' + l }); dam.qaCropY = 0.62; MF('S13', BD.scene, FR13, mv(lt, d), HL, [dam]); blit(); drawOV(); } });
+  cue(20.98, 'whoosh', { gain: 0.35 });
 
-  // ══ S11 · "Scientists tested this in 1928..." ══
-  const tYr = Wd('nineteen', 11), TR = V3(-0.05, 1.338, 0);
-  add({ id: 'S11', at: cut(11), note: 'sepia lab: four half-shaved men on a bench; a scientist walks the line with a magnifying glass; "1928"', draw(lt, d, t, blit) { gt = t; reset(); const sx = -0.56 + 1.06 * clamp(lt / d); men.forEach((p, i) => { const x = (i - 1.5) * 0.52; stand(p, V3(x, 0.68, -0.58), { mood: ['neutral', 'worried', 'tired', 'proud'][i], look: [clamp((sx - x) * 1.6, -1, 1), 0.7], blink: blink(t, i * 0.8), armL: [6, 4], armR: [6, 4], sweat: 0, v: 'm' }); p.qaGround = 0.68; p.qaCrowd = true; p.qaCropY = 0.3; LB.fs[i].set(0, 1); }); stand(sci, V3(sx, 0.02 * Math.abs(Math.sin(t * 9)), 0.42), { legs: 'walk', phase: t * 9, mood: 'happy', look: [0.3, -0.9], armR: [60, 112], armL: [14, 40], holdR: K.lens2D, v: 'c' }); sci.qaAir = sci.qaRide = sci.qaCrowd = true; sci.qaCropY = 0.3;
-    M('S11', LB.scene, V3(0, 1.17, 4.4), V3(0, 1.17, 4.2), V3(0, 1.17, 0), null, mv(lt, d), { ...HL, fov: 46, sat: 0.42, warm: 0.10, vignette: 0.45, tintCol: '#4A2F18', rimCol: '#FFE2B0', capOK: [], pre: () => { men.forEach((p, i) => atHead(LB.fs[i], p.group.position)); ov(TAG.y28, 0, 0.82, since(t, tYr)); } }, [...men, sci]); blit(); drawOV(); } });
-  cue(cut(11), 'whoosh', { gain: 0.3 }); cue(tYr, 'stamp', { gain: 0.6 });
+  // ══ S14 · "Your mum has been yelling about this your whole life..." ══ age 1, 10, 80: still yelling
+  const A2 = Wd('yelling', 14) - 0.04, A3 = Wd('whole', 14) - 0.04, MP = V3(-0.34, 0, 1.0), KP = V3(0.35, 0, 1.05);
+  [['a', cut(14), 0], ['b', A2, 1], ['c', A3, 2]].forEach(([n, at, i]) => { add({ id: 'S14' + n, at, mb: 1, note: ['age 1: mum yells at baby Damon', 'age 10: same mum, same yelling', 'age 80: white-moustached Damon with a cane; his tiny grey mum is STILL yelling'][i], draw(lt, d, t, blit) { gt = t; reset(); const m = i === 2 ? nan : mum, k = [baby, dam, old][i], y = Math.abs(Math.sin(t * 15)); stand(m, MP, { mood: 'angry', talk: 0.45 + 0.55 * y, look: [0.9, 0.3], armR: [44, 62 + 14 * Math.sin(t * 17)], armL: [30, -72], lean: 4 + 1.5 * y, v: 'm' }); m.qaCropY = 0.3; stand(k, KP, { mood: ['sad', 'worried', 'tired'][i], look: [-0.5, i === 2 ? 0.2 : -0.3], lean: 3 + Math.sin(t * 20), armL: [8, 8], armR: i === 2 ? [22, 24] : [8, 8], holdR: i === 2 ? cane : undefined, v: 'k' }); k.qaCropY = 0.3; WV.visible = true; WV.position.set(MP.x + 0.14, i === 2 ? 1.13 : 1.2, 1.12); WV.set(t, 1); window.SHAKING = true;
+    M('S14' + n, BD.scene, V3(0.02, 1.48, 4.15), V3(0.02, 1.47, 3.95), V3(0.02, 1.48, 0), V3(0.02, 1.47, 0), mv(lt, d), { ...HL, fov: 46, pre: () => ov(TAG['a' + (i + 1)], 0, 0.62, since(t, at + 0.02)) }, [m, k]); blit(); drawOV(); } }); cue(at, 'stamp', { gain: 0.5 }); cue(at + 0.12, 'alarm', { dur: 0.4, gain: 0.25 }); });
 
-  // ══ S12 · "and your uncle still doesn't believe it." ══
-  const tDo = Wd("doesn't", 12), UP = V3(-0.08, 0, 0.0);
-  add({ id: 'S12', at: cut(12), mb: 1, note: 'your uncle at the barbecue, tongs in hand, shakes his head; "NOPE"', draw(lt, d, t, blit) { gt = t; reset(); YD.smoke(t); const n = t > tDo - 0.05, s = n ? Math.sin((t - tDo) * 15) : 0; stand(unc, UP, { mood: n ? 'proud' : 'smug', look: n ? [s, 0] : [0.2, 0], blink: n ? 1 : 0, lean: 1.6 * s, armR: [30, 96], holdR: K.tongs2D, armL: n ? [34, 92] : [14, 20], v: 'u' }); unc.qaCropY = 0.5; unc.qaCrowd = true;
-    M('S12', YD.scene, V3(0.10, 1.55, 3.15), V3(0.10, 1.54, 2.85), V3(0.10, 1.55, 0), V3(0.10, 1.54, 0), mv(lt, d), { ...HL, fov: 46, pre: () => ov(TAG.nope, 0, 0.56, since(t, tDo)) }, [unc]); blit(); drawOV(); } });
-  cue(cut(12), 'sizzle', { dur: 1.2, gain: 0.35 }); cue(tDo, 'stamp', { gain: 0.6 });
+  // ══ S15 · "and there's no proof it does any lasting damage." ══
+  const tN2 = Wd('no', 15), XB = V3(-0.21, 0.80, 1.12);
+  add({ id: 'S15', at: cut(15), mb: 1, note: 'Damon shakes a box marked PROOF upside down: one moth flutters out; "EMPTY"', draw(lt, d, t, blit) { gt = t; reset(); const f = eio(clamp((t - tN2 + 0.30) / 0.35)), s = f > 0.9 ? Math.sin(t * 26) * 0.5 * (1 - clamp((t - tN2 - 1.3) / 0.3)) : 0, u = clamp((t - tN2 - 0.45) / 1.6); stand(dam, V3(0.26, 0, 1.05), { mood: f > 0.9 ? 'proud' : 'neutral', look: [-0.8, f > 0.9 ? 0.3 : 0], armL: [25 + 2 * s, 78], armR: f > 0.9 ? [22, 88] : [8, 8], v: 'b' }); dam.qaCropY = 0.3; PB.visible = true; PB.position.set(XB.x, XB.y + 0.05 * f + 0.05 * s, XB.z); PB.rotation.z = -PI * 0.86 * f + 0.06 * s; PB.rotation.y = 0.1; PB.scale.setScalar(1.0); MO.visible = u > 0 && u < 1; MO.position.set(XB.x + 0.02 + 0.16 * Math.sin(u * 9), XB.y - 0.12 - 0.26 * Math.sin(u * 2.4) + 0.95 * u * u, XB.z + 0.25); MO.scale.setScalar(0.95); MO.flap(t); MO.rotation.z = 0.4 * Math.sin(u * 12);
+    M('S15', BD.scene, V3(0.02, 1.42, 4.0), V3(0.02, 1.38, 3.6), V3(0.02, 1.42, 0), V3(0.02, 1.38, 0), mv(lt, d), { ...HL, fov: 46, pre: () => ov(TAG.emp, 0, 0.64, since(t, tN2 + 0.15)) }, [dam]); blit(); drawOV(); } });
+  cue(cut(15), 'whoosh', { gain: 0.3 }); cue(tN2 - 0.15, 'slide', { gain: 0.4 }); [0.15, 0.4, 0.65, 0.9].forEach((q) => cue(tN2 + q, 'tock', { gain: 0.4 })); cue(tN2 + 0.17, 'stamp', { gain: 0.45 });
 
-  // ══ S13 · "Send this to him." ══
-  const FR13 = CL(DP, 0.58, 1.42, 0.46, -0.08, 40, [70, 890, 1010, 1800], 0.35);
-  add({ id: 'S13', at: cut(13), note: 'Damon holds up his phone', draw(lt, d, t, blit) { gt = t; reset(); const s = lt > 0.62 ? 1 : 0; stand(dam, DP, { mood: s ? 'laugh' : 'smug', talk: s ? 0 : mouth(t, 13), look: [s ? 0 : 0.6, 0], armR: [26, 100], holdR: phone(s), armL: s ? [24, 128] : [14, 24], v: 'f' + s }); dam.qaCropY = 0.62; MF('S13', BA.scene, FR13, mv(lt, d), { ...HL, pre: () => ov(TAG.send, 0, 0.56, since(t, cut(13) + 0.1)) }, [dam]); blit(); drawOV(); } });
-  cue(cut(13) + 0.1, 'stamp', { gain: 0.5 }); cue(cut(13) + 0.62, 'pop', { gain: 0.6 });
+  // ══ S16 · "Send this to her." ══
+  const FR16 = CL(DP, 0.58, 1.42, 0.46, -0.08, 40, [70, 890, 1010, 1800], 0.35);
+  add({ id: 'S16', at: cut(16), note: 'Damon holds up his phone', draw(lt, d, t, blit) { gt = t; reset(); const s = lt > 0.62 ? 1 : 0; stand(dam, DP, { mood: s ? 'laugh' : 'smug', talk: s ? 0 : mouth(t, 16), look: [s ? 0 : 0.6, 0], armR: [26, 100], holdR: phone(s), armL: s ? [24, 128] : [14, 24], v: 'f' + s }); dam.qaCropY = 0.62; MF('S16', BD.scene, FR16, mv(lt, d), { ...HL, pre: () => ov(TAG.send, 0, 0.56, since(t, cut(16) + 0.1)) }, [dam]); blit(); drawOV(); } });
+  cue(cut(16) + 0.1, 'stamp', { gain: 0.5 }); cue(cut(16) + 0.62, 'pop', { gain: 0.6 });
 
-  // ══ S14 · "And Rex? He picked the razor back up. Just one more time..." ══ one take that lands on frame 1
-  const t14 = 28.55, tPi = Wd('picked', 15), tJu = Wd('Just', 16);
-  add({ id: 'S14', at: t14, mb: 1, note: 'Rex, foam beard back on, checks both ways, lifts the razor; Damon notices, horrified; razor meets cheek = frame 1', draw(lt, d, t, blit) { gt = t; reset(); const up = eio(clamp((t - tPi) / 0.55)), on = eio(clamp((t - tJu + 0.05) / 0.95)), end = on >= 1, A = [10 + 24 * up, 8 + 80 * up], sh = t < tPi - 0.15 ? (Math.floor((t - t14) / 0.42) % 2 ? 0.9 : -0.9) : 0.55; stand(rex, RX, end ? HOLD : { ...HOLD, mood: up > 0.5 && on < 0.3 ? 'sly' : 'worried', look: [sh, t < tPi - 0.15 ? 0 : 0.3], armR: [A[0] + (CHEEK[0] - A[0]) * on, A[1] + (CHEEK[1] - A[1]) * on], holdR: up > 0.02 ? K.razor2D : undefined, v: 'e' + (up > 0.02) }); rex.qaCropY = 0.6; const nt = t > tPi + 0.35; stand(dam, DX, nt ? DH : { mood: 'happy', look: [0.3, 0], armL: [10, 8], armR: [10, 8], blink: blink(t, 0.4), v: 'd0' }); dam.qaCropY = 0.5;
-    M('S14', BA.scene, V3(0.10, 1.52, 3.25), CAM0, V3(0.10, 1.52, 0), AT0, mv(lt, d), { ...HL, fov: 46, pre: () => { atHead(BA.F); BA.F.set(0, 1); } }, [rex, dam]); blit(); drawOV(); } });
-  cue(t14, 'whoosh', { gain: 0.25 }); cue(tPi + 0.1, 'zip', { gain: 0.4 }); cue(tPi + 0.35, 'pop', { gain: 0.5 }); cue(tJu + 0.1, 'heartbeat', { gain: 0.6 });
+  // ══ S17 · "And Rex? He wasn't blind. The book was on his face. Okay... one more page..." ══ one take, lands on frame 1
+  const t17 = 29.75, tBo = Wd('book', 19), tFc = Wd('face', 19), tOk = Wd('Okay', 20), t1 = Wd('one', 21), FP = V3(RX.x, 1.33, 0.20);
+  add({ id: 'S17', at: t17, mb: 1, note: 'Rex flails in bed with the open book stuck on his face; it slides off; silence; he sheepishly opens it again and his eyes start to pop = frame 1', draw(lt, d, t, blit) { gt = t; reset(); BD.light(NL); const dn = eio(clamp((t - tBo - 0.35) / 0.45)), rd = eio(clamp((t - tOk + 0.1) / 0.6)), E1 = T.dur ?? 36.5, kb = K0 * eio(clamp((t - t1 - 0.25) / 0.45)), fl = 1 - clamp((t - tBo + 0.1) / 0.3), on = dn < 0.5; const wv = 12 * Math.sin(t * 9) * fl; stand(rex, RX, kb > 0.02 ? HOLD : { mood: on ? 'worried' : t < tOk ? 'shock' : 'worried', look: on ? [0, 0] : t < tOk - 0.1 ? [Math.sin((t - tFc) * 4) > 0 ? 0 : 0.9, 0] : rd < 0.6 ? [0.9, 0.1] : [0, 0.8], armL: [RD[0] + 8 * fl, RD[1] + 10 * fl + wv], armR: [RD[0] + 8 * fl, RD[1] + 10 * fl - wv], lean: 1.5 * Math.sin(t * 7) * fl, sweat: 0, v: 'z' + on }); bed(rex); stand(dam, DX, { ...DH, blink: blink(t, 0.9) }); bed(dam);
+    M('S17', BD.scene, V3(0.10, 1.53, 3.2), CAM0, V3(0.10, 1.53, 0), AT0, mv(lt, d), { ...NT, fov: 46, pre: () => { const c = K.toonPt(rex, 256, 186), fp = V3(c.x, c.y, c.z + 0.10), p = mix(fp, BP, dn); p.z += 0.12 * Math.sin(PI * dn); bookAt(p, 1.18 - 0.18 * dn, -0.02 - 0.23 * dn, 0.10 * (1 - dn)); if (kb > 0.02) bulge(rex, kb, B0 + (t - E1)); } }, [rex, dam]); blit(); drawOV(); } });
+  cue(t17, 'whoosh', { gain: 0.25 }); [0.5, 1.0, 1.5].forEach((q) => cue(t17 + q, 'thud', { gain: 0.25 })); cue(tBo + 0.38, 'slide', { gain: 0.45 }); cue(tBo + 0.78, 'thud', { gain: 0.5 }); cue(t1 + 0.35, 'heartbeat', { gain: 0.5 });
 
   return { shots: S, cues: CUES };
 }

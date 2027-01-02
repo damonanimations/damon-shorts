@@ -178,3 +178,11 @@ Gate 4 (viewer): first second static; middle slow; nothing showed the fish remem
 - Macro props (a thick brown post stroked by a finger) looked rude: make hairs thin, show several, and use Damon for the touch gags.
 - Characters flung by a blast must stay in front (z), or the effect hides them.
 - Brow bug (worried/sad brows slanting the same way) was back because the old toon.js was restored; fixed in kit/project.
+
+## 3 Jan 2027 - dark (all caught before posting)
+- Kid faces sit at canvas y 370, adults at 182: props pinned to a face must use the right one (Damon's eyeballs first appeared above his hat).
+- Arm reach: keep the hand within ~165 px of the shoulder, or the cut-out edge chops it. Add lean to that budget.
+- Two huge props side by side need the camera centred on them, not on the two characters.
+- A box held in a hand: work out the hand position first, then put the box there.
+- Lights-off needs exposure as well as light intensity, or "off" barely reads. Keep night scenes blue and bright, never black.
+- render_back.sh re-renders a chunk the front worker has already finished if it started first: harmless, stop it when 19/19 exist.

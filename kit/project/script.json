@@ -3,64 +3,77 @@
  "speed": 1.05,
  "music": "none",
  "own_audio": true,
- "title": "Does shaving make your hair grow back thicker? #shorts",
+ "title": "Does reading in the dark ruin your eyes? #shorts",
  "sources": [
-  "Mayo Clinic: Hair removal - does shaved hair grow back thicker?",
-  "Scientific American: Fact or Fiction - If you shave hair it will grow back thicker",
-  "Trotter 1928, Anatomical Record"
+  "WebMD / Cleveland Clinic Cole Eye Institute (Richard Gans MD): reading in dim light",
+  "All About Vision: Is reading in the dark bad for your eyes"
  ],
  "lines": [
   {
-   "text": "I shaved ONCE!"
+   "text": "I read in the dark ONCE!"
   },
   {
-   "text": "And it grew back THICKER!"
+   "text": "And now I'm BLIND!"
   },
   {
    "text": "WRONG, you idiot!"
   },
   {
-   "text": "Your razor only cuts the hair you can see."
+   "text": "When you turn the lights off,"
   },
   {
-   "text": "The part that grows it is hiding under your skin,"
+   "text": "your pupils open up huge,"
   },
   {
-   "text": "and it has no idea you even shaved."
+   "text": "grabbing every bit of light they can."
   },
   {
-   "text": "So why does it feel thicker?"
+   "text": "They're not breaking."
   },
   {
-   "text": "A hair you've never cut has a soft, pointy tip."
+   "text": "They're just working overtime."
   },
   {
-   "text": "Your razor chops it flat."
+   "text": "So why do your eyes hurt?"
   },
   {
-   "text": "Same hair. Spikier end."
+   "text": "You're staring so hard, you forget to blink."
+  },
+  {
+   "text": "They dry out."
+  },
+  {
+   "text": "Sleep it off."
+  },
+  {
+   "text": "Good as new."
   },
   {
    "text": "Here's the funny part."
   },
   {
-   "text": "Scientists tested this in nineteen twenty eight...",
-   "caps": "Scientists | tested | this in | 1928... @nineteen"
+   "text": "Your mum has been yelling about this your whole life..."
   },
   {
-   "text": "and your uncle still doesn't believe it."
+   "text": "and there's no proof it does any lasting damage."
   },
   {
-   "text": "Send this to him."
+   "text": "Send this to her."
   },
   {
    "text": "And Rex?"
   },
   {
-   "text": "He picked the razor back up."
+   "text": "He wasn't blind."
   },
   {
-   "text": "Just one more time..."
+   "text": "The book was on his face."
+  },
+  {
+   "text": "Okay..."
+  },
+  {
+   "text": "one more page..."
   }
  ]
 }
